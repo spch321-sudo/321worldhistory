@@ -149,8 +149,9 @@ def build(conv, lb, ln, out):
     s = '\n'.join(h)
     if conv:
         from opencc import OpenCC
-        s = OpenCC('tw2sp').convert(s)
-        for a, b in [('「加入主画面」', '「添加到主屏幕」'), ('按右上角的「加入」', '按右上角的「添加」'), ('「加到主画面」或「安装应用程序」', '「添加到主屏幕」或「安装应用」'), ('「安装」或「新增」', '「安装」或「添加」'), ('手机桌面', '手机桌面')]: s = s.replace(a, b)
+        import sys; sys.path.insert(0, ROOT + '/tools'); import sc321
+        s = sc321.convert(s)
+        for a, b in [('「加入主画面」', '「添加到主屏幕」'), ('按右上角的「加入」', '按右上角的「添加」'), ('「加到主画面」或「安装应用程序」', '「添加到主屏幕」或「安装应用」'), ('「安装」或「新增」', '「安装」或「添加」'), ('加到主画面', '添加到主屏幕'), ('手机桌面', '手机桌面')]: s = s.replace(a, b)
     s = s.replace('@@LB@@', lb).replace('@@LN@@', ln)
     open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(s)
 build(False, '简', '簡體版', 'manual.html')

@@ -276,10 +276,10 @@ tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@
 ufiles = ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))
 open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGBTN@@', '简').replace('@@LANGURL@@', 'sc/'))
 open(ROOT + '/sw.js', 'w', encoding='utf-8').write(open(ROOT + '/tools/sw.js', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ufiles))
-# ── 簡體版：整份資料與介面用 OpenCC（tw2sp）轉換，放在 sc/ ──
+# ── 簡體版：整份資料與介面用 OpenCC（只轉字，見 tools/sc321.py）轉換，放在 sc/ ──
 try:
     from opencc import OpenCC
-    cc = OpenCC('tw2sp')
+    sys.path.insert(0, ROOT + '/tools'); import sc321 as cc
     os.makedirs(ROOT + '/sc/data', exist_ok=True)
     def dump(name, obj):
         txt = cc.convert(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
