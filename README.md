@@ -10,3 +10,7 @@
 - 署名：貴格會新埔教會 · 國度321空中團契
 - 簡體版在 `sc/`，由 `tools/build.py` 用 OpenCC（tw2sp）從繁體資料與介面自動轉出，不另外維護；`SC_SKIP` 列出簡體版暫不收的單元
 - 主題線（`THEMES`）與書卷背景（`BOOKERA`）也定義在 `tools/build.py`
+
+## 歷史地圖
+
+內容在 `src/maps_src.py`。海岸線取自 Natural Earth（公有領域，經 npm 套件 world-atlas），由 `tools/mapland.py` 產生後存成 `src/mapland.json`；只有改了地圖範圍才需要重跑。不使用任何線上地圖服務，離線也能看。

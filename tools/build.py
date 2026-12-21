@@ -2,7 +2,7 @@
 """321世界歷史 資料建置：src/*.txt, src/u*.json -> data/*.json
 用法：python3 tools/build.py [和合本資料夾]   （預設 /home/claude/cuv，取自 321互動聖經 repo 的 bible.zh.*.json 與 toc.json）
 經文一律由和合本資料機械取出，不手打。"""
-import json, re, os, sys, glob, time
+import sys, json, re, os, sys, glob, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUV = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/cuv'
 VER = os.environ.get('WH_VER') or ('1.0.' + time.strftime('%Y%m%d%H%M'))
@@ -231,6 +231,27 @@ for pp in PEOPLE:
 for k in TODAY:
     for t in TODAY[k]:
         if t[4] and t[4] not in ids: print('!! 今天找不到單元', k, t[2], t[4])
+# ── 歷史地圖 ──
+import math
+sys.path.insert(0, ROOT + '/src'); import maps_src as MS
+MLAND = json.load(open(ROOT + '/src/mapland.json'))
+MAPS = []
+for m in MS.M:
+    w_, s_, e_, n_ = m['bb']; c_ = math.cos(math.radians((s_ + n_) / 2)); k_ = 600.0 / ((e_ - w_) * c_)
+    def pj(lon, lat, w_=w_, n_=n_, c_=c_, k_=k_): return [round((lon - w_) * c_ * k_, 1), round((n_ - lat) * k_, 1)]
+    def ll(q): return MS.P[q][1:] if isinstance(q, str) else q
+    def path(seq, pj=pj, ll=ll): return 'M' + 'L'.join('%s,%s' % tuple(pj(*ll(q))) for q in seq)
+    pts = []
+    for q, a, note, ref, yr in m['pts']:
+        x, y = pj(*MS.P[q][1:]); rk = getref(ref) if ref else ''
+        pts.append([x, y, MS.P[q][0], a, note, rk or '', yr])
+    for u in m['us']:
+        if u not in ids: print('!! 地圖找不到單元', m['id'], u)
+    MAPS.append({'id': m['id'], 'g': m['g'], 't': m['t'], 'one': m['one'], 'h': round((n_ - s_) * k_), 'land': MLAND[m['id']],
+                 'rv': [path(r) for r in m['rivers']], 'lk': [pj(a, b) + [round(rx * c_ * k_, 1), round(ry * k_, 1)] for a, b, rx, ry in m['lakes']],
+                 'lb': [[t] + pj(a, b) for t, a, b in m['labels']], 'rt': [[l, nm, path(seq), d] for l, nm, seq, d in m['routes']],
+                 'pts': pts, 'us': m['us'], 'tip': m['tip'], 'big': 1 if m['id'] in ('world', 'east') else 0})
+json.dump(MAPS, open(ROOT + '/data/maps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 EMP = {'s': [], 'e': [], 'l': []}
 for ln in open(ROOT + '/src/empires.txt', encoding='utf-8'):
     ln = ln.strip()
@@ -264,7 +285,7 @@ try:
         json.loads(txt)
         open(ROOT + '/sc/data/' + name, 'w', encoding='utf-8').write(txt)
     m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
-    dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES)
+    dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES); dump('maps.json', [dict(m, us=[u for u in m['us'] if u not in SC_SKIP]) for m in MAPS])
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [u for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
         dump(os.path.basename(f), us)
