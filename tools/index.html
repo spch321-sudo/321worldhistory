@@ -130,10 +130,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people')?'eras':(cur==='ref'?'year':cur);
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today')?'eras':(cur==='ref'?'year':cur);
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -178,6 +178,7 @@ function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
 function shut(){$('ov').className=''}
 /* ── 時代 ── */
 function vEras(){var h='<div class="card"><h3>十二個時代，一個故事</h3>歷史不是一堆年代，是「祂的故事」。每個時代都有一句話，說出神在那時候作什麼。</div>';
+ h=tdCard()+h;
  h+='<div class="acts"><button class="btn" onclick="go(\'people\')">👤 人物卡（'+(META.people||[]).length+' 位）</button></div>';
  h+='<h3>五條主題線</h3><div class="sub">跨越時代，把同一個主題的故事串起來讀。</div>';(META.themes||[]).forEach(function(T,i){var us=T.u.filter(function(id){return UIX[id]}),dn=us.filter(function(id){return ST.done[id]}).length;h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'theme\','+i+')"><em>'+dn+' / '+us.length+' 篇</em><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></button>'});h+='<h3>十二個時代</h3>';
  META.eras.forEach(function(E){var us=META.units.filter(function(u){return u.e===E.n}),dn=us.filter(function(u){return ST.done[u.id]}).length;
@@ -238,6 +239,25 @@ function qNext(){QZ.i++;if(QZ.i<QZ.n){qShow();return}
  sheet('<button class="x" onclick="shut();vUnit()">✕</button><div style="text-align:center"><div style="font-size:64px">'+(pass?'🏅':'📖')+'</div><h3>答對 '+QZ.ok+' / '+QZ.n+' 題</h3><p>'+(pass?'通過了！這一篇你讀進去了。':'再讀一遍故事，然後再試一次，一定可以。')+'</p>'+(pass&&all?'<p style="font-weight:700;color:var(--gold)">「'+esc(META.eras[en-1].t)+'」這個時代的故事全部通過，得到時代獎章！</p>':'')+'<div class="acts" style="justify-content:center">'+(pass?'':'<button class="btn" onclick="quiz()">再試一次</button>')+'<button class="btn g" onclick="shut();vUnit()">好</button></div></div>')}
 function qPassed(id){var u=UIX[id],n=5;return (ST.quiz||{})[id]!=null&&ST.quiz[id]>=n-1}
 function eraPassed(en){var us=META.units.filter(function(u){return u.e===en});return us.length>0&&us.every(function(u){return qPassed(u.id)})}
+/* ── 歷史上的今天 ── */
+function p2(n){return (n<10?'0':'')+n}
+function tdKey(d){return p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function tdDate(k){var a=k.split('-');return new Date(2024,+a[0]-1,+a[1])}
+function tdName(k){var a=k.split('-');return (+a[0])+' 月 '+(+a[1])+' 日'}
+function tdYl(y){return y<0?'主前 '+(-y)+' 年':'主後 '+y+' 年'}
+function tdAgo(y){var n=new Date().getFullYear();return y<0?n-y-1:n-y}
+function tdNear(k,dir){var T=META.today||{},d=tdDate(k),i;for(i=0;i<366;i++){d.setDate(d.getDate()+dir);if(T[tdKey(d)])return tdKey(d)}return null}
+function tdCard(){var T=META.today||{},k=tdKey(new Date()),it=T[k],nk;
+ if(it)return '<button class="ec" style="border-left-color:var(--gold)" onclick="go(\'today\')"><em>歷史上的今天 · '+tdName(k)+'</em><b>'+esc(it[0][2])+'</b><span>'+tdYl(it[0][0])+(it.length>1?'；這一天還有 '+(it.length-1)+' 件事':'')+'</span></button>';
+ nk=tdNear(k,1);if(!nk)return '';
+ return '<button class="ec" style="border-left-color:var(--gold)" onclick="go(\'today\',\''+nk+'\')"><em>歷史上的這幾天 · '+tdName(nk)+'</em><b>'+esc(T[nk][0][2])+'</b><span>'+tdYl(T[nk][0][0])+'</span></button>'}
+function vToday(){var T=META.today||{},now=tdKey(new Date()),k=/^\d\d-\d\d$/.test(arg)?arg:now,it=T[k],pv=tdNear(k,-1),nx=tdNear(k,1),h;
+ h='<div class="card"><h3>歷史上的今天</h3><div style="font-size:1.5em;font-weight:700;color:var(--gold)">'+tdName(k)+(k===now?'（今天）':'')+'</div><div class="sub">同一個日子，神在不同的年代作事。</div></div>';
+ if(!it)h+='<div class="card">這一天還沒有收錄到日期確定的事。可以看前後最近的日子。</div>';
+ else it.forEach(function(t){var u=t[4]?UIX[t[4]]:null;
+  h+='<div class="card" style="border-left:5px solid var(--'+t[1]+')"><div class="sub" style="color:var(--'+t[1]+');font-weight:700">'+LN[t[1]][0]+'線 · '+tdYl(t[0])+' · 距今 '+tdAgo(t[0])+' 年</div><h3>'+esc(t[2])+'</h3>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+'<div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">讀故事：'+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+t[0]+')">看那一年的世界</button></div></div>'});
+ h+='<div class="acts">'+(pv?'<button class="btn o" onclick="go(\'today\',\''+pv+'\')">‹ '+tdName(pv)+'</button>':'')+(k!==now?'<button class="btn" onclick="go(\'today\')">回到今天</button>':'')+(nx?'<button class="btn o" onclick="go(\'today\',\''+nx+'\')">'+tdName(nx)+' ›</button>':'')+'</div>';
+ app.innerHTML=h;window.scrollTo(0,0)}
 /* ── 人物卡 ── */
 function vPeople(){var ps=META.people||[];vPeople.l=vPeople.l||'';
  var h='<div class="card"><h3>人物卡</h3>'+ps.length+' 位在這條長河裡出現的人。點一下看他是誰、活在什麼時候。<input id="pq" type="search" placeholder="找一個人，例如：保羅、孔子" style="margin-top:8px" oninput="pList()"><div class="chips"><button class="chip'+(vPeople.l===''?' on':'')+'" onclick="vPeople.l=\'\';vPeople()">全部</button>'+LO.split('').filter(function(l){return l!=='p'}).map(function(l){return '<button class="chip'+(vPeople.l===l?' on':'')+'" style="--c:var(--'+l+')" onclick="vPeople.l=\''+l+'\';vPeople()">'+LN[l][0]+'</button>'}).join('')+'</div></div><div id="pl"></div><div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 回到時代</button></div>';
@@ -343,7 +363,7 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>我的畫線（'+hs.length+'）</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">匯出我的畫線</button></div>':'<span class="sub">讀故事的時候，點任何一句就可以畫線、寫下領受。</span>')+'</div>';
  h+='<div class="card"><h3>設定</h3><p>字的大小</p><div class="chips">'+['標準','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>畫面</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">淺色</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">深色</button></div><p>朗讀的聲音</p><div class="chips">'+[['xc','曉辰'],['tw','雲哲'],['cn','雲帆']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>朗讀的速度</p><div class="chips">'+[[-2,'慢'],[0,'適中'],[2,'快']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 朗讀背景音樂</button></div></div>';
  h+='<div class="card"><h3>相關的 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321教會歷史</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321互動聖經</a></div></div>';
- h+='<div class="card"><h3>關於</h3>貴格會新埔教會 · 國度321空中團契<br><span class="sub">經文：和合本。年代採學界通用的說法；標「約」的是約略年代，標「？」的是學者有不同看法。發現錯誤，歡迎告訴我們。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn o" onclick="chkUpd(true)">檢查更新</button></div></div>';
+ h+='<div class="card"><h3>關於</h3>貴格會新埔教會 · 國度321空中團契<br><span class="sub">經文：和合本。年代採學界通用的說法；標「約」的是約略年代，標「？」的是學者有不同看法。發現錯誤，歡迎告訴我們。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手冊</button><button class="btn o" onclick="chkUpd(true)">檢查更新</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321世界歷史 · 我的畫線\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='【'+r.u+'】'+r.t+(r.n?'\n　✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'我的畫線',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('已複製')})}

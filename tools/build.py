@@ -75,7 +75,7 @@ _be('徒', 7, 30, '從五旬節到保羅抵達羅馬。')
 _be('羅 林前 林後 加 弗 腓 西 帖前 帖後 提前 提後 多 門', 7, 49, '保羅在旅行佈道與被囚期間所寫的書信。')
 _be('來 雅 彼前 彼後 約一 約二 約三 猶', 7, 62, '使徒時代後期寫給各地教會的書信。')
 _be('啟', 7, 95, '約翰在拔摩島所見的異象。')
-SC_SKIP = ['12-5']   # 簡體版暫不收，待主耀決定
+SC_SKIP = ['12-5']   # 簡體版不放（主耀 2026-12-22 決定）
 toc = json.load(open(CUV + '/toc.json', encoding='utf-8'))
 AB = {}
 for b in toc:
@@ -173,6 +173,13 @@ for ln in open(ROOT + '/src/people.txt', encoding='utf-8'):
     p = [x.strip() for x in ln.split('|')]
     if len(p) != 7: print('!! 人物格式', ln); continue
     PEOPLE.append([p[0], p[1], p[2], int(p[3]) if p[3] else None, p[4], p[5], p[6]])
+TODAY = {}
+for ln in open(ROOT + '/src/today.txt', encoding='utf-8'):
+    ln = ln.strip()
+    if not ln or ln.startswith('#'): continue
+    p = [x.strip() for x in ln.split('|')]
+    if len(p) != 6 or not re.match(r'^\d\d-\d\d$', p[0]) or p[2] not in 'mipwe': print('!! 今天格式', ln); continue
+    TODAY.setdefault(p[0], []).append([int(p[1]), p[2], p[3], p[4], p[5]])
 PH = re.compile(r'\{\{([^}]+)\}\}')
 def expand(s):
     def rep(m):
@@ -221,7 +228,10 @@ for t, d, c, us in THEMES:
     themes.append({'t': t, 'd': d, 'c': c, 'u': us.split()})
 for pp in PEOPLE:
     if pp[6] not in ids: print('!! 人物卡找不到單元', pp[0], pp[6])
-meta = {'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+for k in TODAY:
+    for t in TODAY[k]:
+        if t[4] and t[4] not in ids: print('!! 今天找不到單元', k, t[2], t[4])
+meta = {'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -240,7 +250,7 @@ try:
         txt = cc.convert(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
         json.loads(txt)
         open(ROOT + '/sc/data/' + name, 'w', encoding='utf-8').write(txt)
-    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p for p in PEOPLE if p[6] not in SC_SKIP]
+    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
     dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES)
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [u for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
