@@ -1,5 +1,5 @@
-var V='wh321-1.0.202612212306';
-var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json','data/u05.json','data/u06.json','data/u07.json','manifest.json','icon-192.png','img/cover-tc.jpg'];
+var V='wh321-1.0.202612212310';
+var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json','data/u04.json','data/u05.json','data/u06.json','data/u07.json','manifest.json','icon-192.png','img/cover-tc.jpg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
