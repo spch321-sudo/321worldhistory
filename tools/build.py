@@ -162,7 +162,7 @@ open(ROOT + '/version.json', 'w').write('{"v":"%s"}' % VER)
 for name in ('index.html', 'sw.js'):
     src = ROOT + '/tools/' + name
     if os.path.exists(src):
-        open(ROOT + '/' + name, 'w', encoding='utf-8').write(open(src, encoding='utf-8').read().replace('@@VER@@', VER))
+        open(ROOT + '/' + name, 'w', encoding='utf-8').write(open(src, encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))))
 from collections import Counter
 print('版本', VER, '事件', len(events), dict(Counter(e['l'] for e in events)), '經文', len(VERSES))
 print('各時代', sorted(Counter(e['e'] for e in events).items()))
