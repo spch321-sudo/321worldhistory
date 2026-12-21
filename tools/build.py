@@ -75,7 +75,8 @@ _be('徒', 7, 30, '從五旬節到保羅抵達羅馬。')
 _be('羅 林前 林後 加 弗 腓 西 帖前 帖後 提前 提後 多 門', 7, 49, '保羅在旅行佈道與被囚期間所寫的書信。')
 _be('來 雅 彼前 彼後 約一 約二 約三 猶', 7, 62, '使徒時代後期寫給各地教會的書信。')
 _be('啟', 7, 95, '約翰在拔摩島所見的異象。')
-SC_SKIP = ['12-5']   # 簡體版不放（主耀 2026-12-22 決定）
+SC_SKIP = []   # 簡體版不放的單元（目前沒有）
+# 簡體版另用保守寫法的內容：src/sc_override.json（主耀 2026-12-22：簡體版放 12-5，只敘述事實，不作評論）
 toc = json.load(open(CUV + '/toc.json', encoding='utf-8'))
 AB = {}
 for b in toc:
@@ -284,10 +285,20 @@ try:
         txt = cc.convert(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
         json.loads(txt)
         open(ROOT + '/sc/data/' + name, 'w', encoding='utf-8').write(txt)
-    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
-    dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES); dump('maps.json', [dict(m, us=[u for u in m['us'] if u not in SC_SKIP]) for m in MAPS])
+    SCO = json.load(open(ROOT + '/src/sc_override.json', encoding='utf-8'))
+    SCU = {}
+    for k, u in SCO['units'].items():
+        u = dict(u); u['story'] = [expand(x) for x in u['story']]
+        for kk in ('god', 'light'): u[kk] = expand(u[kk])
+        u['refs'] = [r for r in (getref(r) for r in u['refs']) if r]
+        if len(u['q']) != 5: print('!! 簡體題數', k)
+        SCU[k] = u
+    events_sc = [dict(ev, **SCO['events'][ev['t']]) if ev.get('t') in SCO['events'] else ev for ev in events]
+    if sum(1 for ev in events if ev.get('t') in SCO['events']) != len(SCO['events']): print('!! 簡體事件對不上')
+    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p[:5] + [SCO['people'].get(p[0], p[5])] + p[6:] for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
+    dump('meta.json', m2); dump('events.json', events_sc); dump('verses.json', VERSES); dump('maps.json', [dict(m, us=[u for u in m['us'] if u not in SC_SKIP]) for m in MAPS])
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
-        us = [u for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
+        us = [SCU.get(u['id'], u) for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
         dump(os.path.basename(f), us)
     h = cc.convert(tpl).replace('@@LANGBTN@@', '繁').replace('@@LANGURL@@', '../')
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
