@@ -299,8 +299,7 @@ function chkUpd(manual){var x=new XMLHttpRequest();x.open('GET','version.json?t=
 /* ── 啟動 ── */
 function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML='<img src="img/cover-tc.jpg" alt="321世界歷史"><p>歷史不是一堆年代，是「祂的故事」。<br>五條線並排：救恩主軸、以色列、預言、世界、東方。</p><button class="btn g" style="font-size:20px;padding:12px 40px">進入</button>';d.onclick=function(){d.parentNode.removeChild(d)};document.body.appendChild(d)}
 load();skin();
-var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=null});
- getj('data/u07.json',function(d){if(d){UN[7]=d;d.forEach(function(u){UNR[u.id]=u.range})}});
+var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=u.r||null});
  if(!ST.seen&&!location.hash)splash();route();setTimeout(chkUpd,3000)}
 getj('data/meta.json',function(d){META=d||{eras:[],units:[]};ready()});
 getj('data/events.json',function(d){EV=d||[];ready()});

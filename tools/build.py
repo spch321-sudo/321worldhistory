@@ -147,7 +147,7 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         u['story'] = [expand(x) for x in u['story']]
         for k in ('god', 'light'): u[k] = expand(u[k])
         u['refs'] = [k for k in (getref(r) for r in u['refs']) if k]
-        units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one']})
+        units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range']})
         n = sum(len(x) for x in u['story'])
         print(u['id'], u['t'], '故事', n, '字')
     json.dump(us, open(ROOT + '/data/u%02d.json' % en, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -167,5 +167,5 @@ from collections import Counter
 print('版本', VER, '事件', len(events), dict(Counter(e['l'] for e in events)), '經文', len(VERSES))
 print('各時代', sorted(Counter(e['e'] for e in events).items()))
 if BAD: print('!! 取不到的出處：', sorted(set(BAD)))
-left = [u for u in open(ROOT + '/data/u07.json', encoding='utf-8').read().split('{{')[1:]]
+left = [1 for f in glob.glob(ROOT + '/data/u*.json') if '{{' in open(f, encoding='utf-8').read()]
 if left: print('!! 未展開：', len(left))
