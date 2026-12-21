@@ -215,7 +215,7 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         print(u['id'], u['t'], '故事', n, '字')
     json.dump(us, open(ROOT + '/data/u%02d.json' % en, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-for r in ('太 24:36', '賽 46:10'): getref(r)
+for r in ('太 24:36', '賽 46:10', '但 2:21', '賽 40:15', '啟 11:15', '但 2:44'): getref(r)
 books = []
 for b in toc:
     if b['azh'] not in BOOKERA: print('!! 沒有背景的書卷', b['azh']); continue
@@ -231,7 +231,20 @@ for pp in PEOPLE:
 for k in TODAY:
     for t in TODAY[k]:
         if t[4] and t[4] not in ids: print('!! 今天找不到單元', k, t[2], t[4])
-meta = {'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+EMP = {'s': [], 'e': [], 'l': []}
+for ln in open(ROOT + '/src/empires.txt', encoding='utf-8'):
+    ln = ln.strip()
+    if not ln or ln.startswith('#'): continue
+    p = [x.strip() for x in ln.split('|')]
+    if p[0] == 'S' and len(p) == 7:
+        EMP['s'].append([p[1], p[2], p[3], p[4], p[5], [k for k in (getref(r) for r in p[6].split(',')) if k]])
+    elif p[0] == 'E' and len(p) == 11:
+        if p[10] not in ids: print('!! 帝國找不到單元', p[1], p[10])
+        EMP['e'].append([p[1], p[2], int(p[3]), int(p[4]), p[5], p[6], p[7], p[8], getref(p[9]), p[10]])
+    elif p[0] == 'L' and len(p) == 6:
+        EMP['l'].append([p[1], int(p[2]), int(p[3]), p[4], p[5]])
+    else: print('!! 帝國格式', ln)
+meta = {'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

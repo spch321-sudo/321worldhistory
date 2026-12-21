@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界歷史">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612220718">
+<link rel="stylesheet" href="spk.css?v=1.0.202612220737">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -91,6 +91,8 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 .hasn{border-bottom:2px dashed var(--gold)}
 .qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:52px}
 .qo.ok{border-color:#1e8a5a;background:#d9f2e4;color:#123}.qo.no{border-color:#b3324a;background:#f9dfe4;color:#123}
+.stt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:3px 0;text-align:left;color:inherit}.stt i{flex:0 0 96px;display:flex;justify-content:center;gap:10px}.stt i u{display:block;text-decoration:none;box-shadow:inset 0 -6px 10px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.25)}.stt span{flex:1;border-bottom:1px dashed var(--line);padding:6px 0}.stt span b{display:block}.stt span small{color:var(--sub,#777)}
+.eb{position:relative;height:12px;background:var(--bg);border-radius:6px;margin:8px 0 2px;overflow:hidden}.eb u{position:absolute;top:0;bottom:0;border-radius:6px;min-width:4px}.eb s{position:absolute;top:0;bottom:0;left:44.44%;width:2px;background:var(--gold)}
 .medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.74em}.medals div{padding:8px 2px;border-radius:12px;background:var(--bg);opacity:.45}.medals div.on{opacity:1;background:#fff3cf;color:#5a4300}.medals b{display:block;font-size:2em;font-weight:400}
 @media(min-width:700px){.cs{grid-template-columns:repeat(5,1fr)}.cs .ev.lm{grid-column:1}.cs .ev.li{grid-column:2}.cs .ev.lp{grid-column:3}.cs .ev.lw{grid-column:4}.cs .ev.le{grid-column:5}}
 </style>
@@ -107,11 +109,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612220718"></script>
-<script src="bgm321.js?v=1.0.202612220718"></script>
+<script src="tts321.js?v=1.0.202612220737"></script>
+<script src="bgm321.js?v=1.0.202612220737"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220718',KEY='wh321';
+var APPVER='1.0.202612220737',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主軸','聖經與教會'],i:['以色列','以色列民族'],p:['預言','預言與應驗'],w:['世界','近東與西方'],e:['東方','中國與亞洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -130,10 +132,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today')?'eras':(cur==='ref'?'year':cur);
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp')?'eras':(cur==='ref'?'year':cur);
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -179,7 +181,7 @@ function shut(){$('ov').className=''}
 /* ── 時代 ── */
 function vEras(){var h='<div class="card"><h3>十二個時代，一個故事</h3>歷史不是一堆年代，是「祂的故事」。每個時代都有一句話，說出神在那時候作什麼。</div>';
  h=tdCard()+h;
- h+='<div class="acts"><button class="btn" onclick="go(\'people\')">👤 人物卡（'+(META.people||[]).length+' 位）</button></div>';
+ h+='<div class="acts"><button class="btn" onclick="go(\'people\')">👤 人物卡（'+(META.people||[]).length+' 位）</button><button class="btn" onclick="go(\'emp\')">🏛 帝國興衰</button></div>';
  h+='<h3>五條主題線</h3><div class="sub">跨越時代，把同一個主題的故事串起來讀。</div>';(META.themes||[]).forEach(function(T,i){var us=T.u.filter(function(id){return UIX[id]}),dn=us.filter(function(id){return ST.done[id]}).length;h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'theme\','+i+')"><em>'+dn+' / '+us.length+' 篇</em><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></button>'});h+='<h3>十二個時代</h3>';
  META.eras.forEach(function(E){var us=META.units.filter(function(u){return u.e===E.n}),dn=us.filter(function(u){return ST.done[u.id]}).length;
   h+='<button class="ec" onclick="go(\'era\','+E.n+')"><em>'+(us.length?dn+' / '+us.length+' 篇':(E.n<13?'故事陸續上線':''))+'</em><small>'+(E.n<13?'第 '+E.n+' 個時代 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></button>'});
@@ -258,6 +260,33 @@ function vToday(){var T=META.today||{},now=tdKey(new Date()),k=/^\d\d-\d\d$/.tes
   h+='<div class="card" style="border-left:5px solid var(--'+t[1]+')"><div class="sub" style="color:var(--'+t[1]+');font-weight:700">'+LN[t[1]][0]+'線 · '+tdYl(t[0])+' · 距今 '+tdAgo(t[0])+' 年</div><h3>'+esc(t[2])+'</h3>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+'<div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">讀故事：'+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+t[0]+')">看那一年的世界</button></div></div>'});
  h+='<div class="acts">'+(pv?'<button class="btn o" onclick="go(\'today\',\''+pv+'\')">‹ '+tdName(pv)+'</button>':'')+(k!==now?'<button class="btn" onclick="go(\'today\')">回到今天</button>':'')+(nx?'<button class="btn o" onclick="go(\'today\',\''+nx+'\')">'+tdName(nx)+' ›</button>':'')+'</div>';
  app.innerHTML=h;window.scrollTo(0,0)}
+/* ── 帝國興衰 ── */
+var SCOL={head:'#d4a017',chest:'#b9c0c9',belly:'#b0703a',legs:'#5f6670',feet:'repeating-linear-gradient(45deg,#5f6670 0 6px,#b58d6a 6px 12px)',stone:'#8d8d86'};
+function sShape(k){var c='background:'+SCOL[k]+';';
+ if(k==='head')return '<u style="'+c+'width:50px;height:50px;border-radius:50%"></u>';
+ if(k==='chest')return '<u style="'+c+'width:96px;height:58px;border-radius:14px 14px 6px 6px"></u>';
+ if(k==='belly')return '<u style="'+c+'width:66px;height:50px;border-radius:4px 4px 12px 12px"></u>';
+ if(k==='legs')return '<u style="'+c+'width:24px;height:70px;border-radius:4px"></u><u style="'+c+'width:24px;height:70px;border-radius:4px"></u>';
+ if(k==='feet')return '<u style="'+c+'width:36px;height:20px;border-radius:4px 10px 4px 4px"></u><u style="'+c+'width:36px;height:20px;border-radius:10px 4px 4px 4px"></u>';
+ return '<u style="'+c+'width:58px;height:44px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%"></u>'}
+function eDur(a,b){return b-a-(a<0&&b>0?1:0)}
+function eBar(a,b,l){var x=(a+1600)/36,w=(b-a)/36;return '<div class="eb"><u style="left:'+x.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background:var(--'+l+')"></u><s></s></div>'}
+function vsBox(k){return VS[k]?'<blockquote style="margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:8px">'+esc(VS[k].t)+'<br><small>（'+esc(VS[k].n)+'）</small></blockquote>':''}
+function vEmp(){var E=META.emp||{s:[],e:[],l:[]},h;
+ h='<div class="card"><h3>帝國興衰</h3>每一個帝國都以為自己會存到永遠。把它們排在同一條線上，就看見一件事：<b>沒有一個存到今天。</b>'+vsBox('但 2:21')+'</div>';
+ h+='<div class="card"><h3>王夢見的大像</h3><div class="sub" style="margin-bottom:8px">主前六百年左右，巴比倫王尼布甲尼撒作了一個夢。神藉著但以理告訴他：這是「日後必有的事」（但以理書二章）。點一下每一段，看經文怎麼說。</div>';
+ E.s.forEach(function(p,i){if(p[0]==='stone')h+='<div class="sub" style="text-align:center;margin:8px 0 2px">⬇ 然後，有一塊石頭打在腳上</div>';
+  h+='<button class="stt" onclick="showSt('+i+')"><i>'+sShape(p[0])+'</i><span><b>'+esc(p[1])+' · '+esc(p[2])+'</b><small>'+(p[3]?esc(p[3]):(p[0]==='stone'?'神所立的國，存到永遠':'經文沒有指名'))+' ›</small></span></button>'});
+ h+='</div>';
+ h+='<h3>聖經裡的六個帝國</h3><div class="sub">神的百姓先後活在這六個帝國底下。橫條是它存在的年代，金色直線是主耶穌降生。</div>';
+ E.e.forEach(function(e,i){h+='<button class="ec" style="border-left-color:var(--'+e[4]+')" onclick="showEm('+i+')"><em>存在 '+eDur(e[2],e[3])+' 年</em><b>'+esc(e[0])+'</b><small>'+tdYl(e[2]).replace(' 年','')+' – '+tdYl(e[3])+'</small>'+eBar(e[2],e[3],e[4])+'<span>'+esc(e[7])+'</span></button>'});
+ h+='<h3>後來的帝國</h3><div class="sub">聖經寫完以後，帝國還是一個一個起來，一個一個過去。</div><div class="card">';
+ E.l.forEach(function(e){h+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(e[0])+'</b> <small class="sub">'+tdYl(e[1]).replace(' 年','')+' – '+((e[1]<0)!==(e[2]<0)?tdYl(e[2]):(e[2]<0?'主前 ':'')+Math.abs(e[2])+' 年')+' · 共 '+eDur(e[1],e[2])+' 年</small>'+eBar(e[1],e[2],e[3])+'<div>'+esc(e[4])+'</div><div class="acts" style="margin-top:4px"><button class="btn o" onclick="go(\'year\','+e[1]+')">看那時候的世界</button></div></div>'});
+ h+='</div><div class="card" style="border-left:5px solid var(--gold)"><h3>存到永遠的國</h3>'+vsBox('賽 40:15')+vsBox('但 2:44')+vsBox('啟 11:15')+'<p>帝國靠刀劍和高牆要人記得它的名；神的國從一個馬槽、一個十字架開始，卻一直長到今天。我們的盼望不在哪一個國興起，在那位作王直到永永遠遠的主。</p><div class="acts"><button class="btn g" onclick="go(\'proph\')">看預言時間線</button><button class="btn o" onclick="go(\'eras\')">‹ 回到時代</button></div></div>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+function showSt(i){var p=META.emp.s[i];sheet('<button class="x" onclick="shut()">✕</button><div style="display:flex;gap:10px;justify-content:center;margin-bottom:6px">'+sShape(p[0])+'</div><div class="sub">'+esc(p[1])+' · '+esc(p[2])+'</div><h3>'+(p[3]?esc(p[3]):(p[0]==='stone'?'神所立的國':'那國將來也必分開'))+'</h3><p>'+esc(p[4])+'</p>'+p[5].map(vsBox).join(''))}
+function showEm(i){var e=META.emp.e[i],u=UIX[e[9]];
+ sheet('<button class="x" onclick="shut()">✕</button><div class="sub">'+esc(e[1])+' · '+tdYl(e[2]).replace(' 年','')+' – '+tdYl(e[3])+' · 存在 '+eDur(e[2],e[3])+' 年</div><h3>'+esc(e[0])+'</h3><p><b>它說：</b>'+esc(e[5])+'</p>'+vsBox(e[8])+'<p><b>它遇見神的百姓：</b>'+esc(e[6])+'</p><p><b>它的結局：</b>'+esc(e[7])+'</p><div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">讀故事：'+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+e[2]+')">看那時候的世界</button></div>')}
 /* ── 人物卡 ── */
 function vPeople(){var ps=META.people||[];vPeople.l=vPeople.l||'';
  var h='<div class="card"><h3>人物卡</h3>'+ps.length+' 位在這條長河裡出現的人。點一下看他是誰、活在什麼時候。<input id="pq" type="search" placeholder="找一個人，例如：保羅、孔子" style="margin-top:8px" oninput="pList()"><div class="chips"><button class="chip'+(vPeople.l===''?' on':'')+'" onclick="vPeople.l=\'\';vPeople()">全部</button>'+LO.split('').filter(function(l){return l!=='p'}).map(function(l){return '<button class="chip'+(vPeople.l===l?' on':'')+'" style="--c:var(--'+l+')" onclick="vPeople.l=\''+l+'\';vPeople()">'+LN[l][0]+'</button>'}).join('')+'</div></div><div id="pl"></div><div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 回到時代</button></div>';
