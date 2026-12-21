@@ -156,6 +156,23 @@ def skey(ev):
 events.sort(key=skey)
 for n, ev in enumerate(events): ev['id'] = n
 
+QUIZ = {}
+for f in sorted(glob.glob(ROOT + '/src/quiz*.txt')):
+    cur = None
+    for ln in open(f, encoding='utf-8'):
+        ln = ln.strip()
+        if not ln or ln.startswith('# '): continue
+        if ln.startswith('##'): cur = ln[2:].strip(); QUIZ[cur] = []; continue
+        p = [x.strip() for x in ln.split('|')]
+        if len(p) != 4 or len(set(p[1:])) != 3: print('!! 題目格式', cur, ln)
+        QUIZ[cur].append(p)
+PEOPLE = []
+for ln in open(ROOT + '/src/people.txt', encoding='utf-8'):
+    ln = ln.strip()
+    if not ln or ln.startswith('#'): continue
+    p = [x.strip() for x in ln.split('|')]
+    if len(p) != 7: print('!! 人物格式', ln); continue
+    PEOPLE.append([p[0], p[1], p[2], int(p[3]) if p[3] else None, p[4], p[5], p[6]])
 PH = re.compile(r'\{\{([^}]+)\}\}')
 def expand(s):
     def rep(m):
@@ -184,6 +201,8 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         u['story'] = [expand(x) for x in u['story']]
         for k in ('god', 'light'): u[k] = expand(u[k])
         u['refs'] = [k for k in (getref(r) for r in u['refs']) if k]
+        u['q'] = QUIZ.get(u['id'], [])
+        if len(u['q']) != 5: print('!! 題數不是五題', u['id'], len(u['q']))
         units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range'], 'rf': u['refs']})
         n = sum(len(x) for x in u['story'])
         print(u['id'], u['t'], '故事', n, '字')
@@ -200,7 +219,9 @@ for t, d, c, us in THEMES:
     miss = [x for x in us.split() if x not in ids]
     if miss: print('!! 主題線找不到單元', t, miss)
     themes.append({'t': t, 'd': d, 'c': c, 'u': us.split()})
-meta = {'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+for pp in PEOPLE:
+    if pp[6] not in ids: print('!! 人物卡找不到單元', pp[0], pp[6])
+meta = {'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -219,7 +240,7 @@ try:
         txt = cc.convert(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
         json.loads(txt)
         open(ROOT + '/sc/data/' + name, 'w', encoding='utf-8').write(txt)
-    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]
+    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p for p in PEOPLE if p[6] not in SC_SKIP]
     dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES)
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [u for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]

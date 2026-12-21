@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界历史">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612220520">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612220600">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -89,6 +89,9 @@ textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:
 .hl-0{background:#ffe08a}.hl-1{background:#bfe8c8}.hl-2{background:#bcdcf7}.hl-3{background:#f9c9da}.hl-4{background:#dccbf5}.hl-5{background:#f3c0c0}.hl-6{background:#e4d3b8}.hl-7{background:#d5d5d5}
 body.dark .ms[class*=hl-]{color:#1a1a1a}
 .hasn{border-bottom:2px dashed var(--gold)}
+.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:52px}
+.qo.ok{border-color:#1e8a5a;background:#d9f2e4;color:#123}.qo.no{border-color:#b3324a;background:#f9dfe4;color:#123}
+.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.74em}.medals div{padding:8px 2px;border-radius:12px;background:var(--bg);opacity:.45}.medals div.on{opacity:1;background:#fff3cf;color:#5a4300}.medals b{display:block;font-size:2em;font-weight:400}
 @media(min-width:700px){.cs{grid-template-columns:repeat(5,1fr)}.cs .ev.lm{grid-column:1}.cs .ev.li{grid-column:2}.cs .ev.lp{grid-column:3}.cs .ev.lw{grid-column:4}.cs .ev.le{grid-column:5}}
 </style>
 </head>
@@ -104,11 +107,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612220520"></script>
-<script src="../bgm321.js?v=1.0.202612220520"></script>
+<script src="../tts321.js?v=1.0.202612220600"></script>
+<script src="../bgm321.js?v=1.0.202612220600"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220520',KEY='wh321';
+var APPVER='1.0.202612220600',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主轴','圣经与教会'],i:['以色列','以色列民族'],p:['预言','预言与应验'],w:['世界','近东与西方'],e:['东方','中国与亚洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -127,10 +130,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'将来':(ev.e===1?'太初':'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme')?'eras':(cur==='ref'?'year':cur);
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people')?'eras':(cur==='ref'?'year':cur);
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -175,6 +178,7 @@ function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
 function shut(){$('ov').className=''}
 /* ── 时代 ── */
 function vEras(){var h='<div class="card"><h3>十二个时代，一个故事</h3>历史不是一堆年代，是「祂的故事」。每个时代都有一句话，说出神在那时候作什么。</div>';
+ h+='<div class="acts"><button class="btn" onclick="go(\'people\')">👤 人物卡（'+(META.people||[]).length+' 位）</button></div>';
  h+='<h3>五条主题线</h3><div class="sub">跨越时代，把同一个主题的故事串起来读。</div>';(META.themes||[]).forEach(function(T,i){var us=T.u.filter(function(id){return UIX[id]}),dn=us.filter(function(id){return ST.done[id]}).length;h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'theme\','+i+')"><em>'+dn+' / '+us.length+' 篇</em><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></button>'});h+='<h3>十二个时代</h3>';
  META.eras.forEach(function(E){var us=META.units.filter(function(u){return u.e===E.n}),dn=us.filter(function(u){return ST.done[u.id]}).length;
   h+='<button class="ec" onclick="go(\'era\','+E.n+')"><em>'+(us.length?dn+' / '+us.length+' 篇':(E.n<13?'故事陆续上线':''))+'</em><small>'+(E.n<13?'第 '+E.n+' 个时代 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></button>'});
@@ -209,7 +213,7 @@ function vUnit(){var id=arg,en=+id.split('-')[0];
  h+='<h3>小家讨论</h3>'+u.discuss.map(function(q,i){return '<p>'+(i+1)+'. '+esc(q)+'</p>'}).join('');
  h+='<h3>祷告</h3><p>'+esc(u.pray)+'</p></div>';
  h+='<h3>经文</h3><div>'+u.refs.map(function(k){return VS[k]?'<button class="vs" onclick="showVs(\''+k+'\')">'+esc(VS[k].n)+'</button>':''}).join('')+'</div>';
- h+='<div class="acts"><button class="btn'+(ST.done[u.id]?' o':' g')+'" onclick="done1(\''+u.id+'\')">'+(ST.done[u.id]?'✓ 已经读过':'读完了，打个勾')+'</button><button class="btn o" onclick="shareU()">分享讨论题</button></div>';
+ h+='<div class="acts"><button class="btn'+(ST.done[u.id]?' o':' g')+'" onclick="done1(\''+u.id+'\')">'+(ST.done[u.id]?'✓ 已经读过':'读完了，打个勾')+'</button><button class="btn o" onclick="shareU()">分享讨论题</button>'+(u.q&&u.q.length?'<button class="btn" onclick="quiz()">'+((ST.quiz||{})[u.id]!=null?'🏅 小测验 '+ST.quiz[u.id]+' / '+u.q.length+'，再试一次':'✎ 小测验（'+u.q.length+' 题）')+'</button>':'')+'</div>';
  h+='<div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\'u\',\''+us[ix-1].id+'\')">‹ 上一篇</button>':'')+(ix<us.length-1?'<button class="btn" onclick="go(\'u\',\''+us[ix+1].id+'\')">下一篇：'+esc(us[ix+1].t)+' ›</button>':'<button class="btn" onclick="go(\'era\','+en+')">回到这个时代</button>');
  if(en>=7&&en<=12)h+='<a class="btn o" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CFG.hist+'" target="_blank" rel="noopener">在 321教会历史 深入学习 ›</a>';
  h+='</div></div>';
@@ -218,6 +222,35 @@ function done1(id){ST.done[id]=ST.done[id]?0:Date.now();save();var y=window.page
 function showVs(k){sheet('<button class="x" onclick="shut()">✕</button><h3>'+esc(VS[k].n)+'</h3>'+verseBox(k))}
 function shareU(){var u=UCUR,t='【321世界历史】'+u.t+'\n'+u.one+'\n\n小家讨论：\n'+u.discuss.map(function(q,i){return (i+1)+'. '+q}).join('\n')+'\n\n'+location.href;
  if(navigator.share){navigator.share({title:'321世界历史',text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('已拷贝，可以贴到小家群组')})}else toast('这台设备不支持分享')}
+/* ── 小测验 ── */
+var QZ=null;
+function quiz(){var u=UCUR;if(!u||!u.q||!u.q.length)return;stopSpeak();QZ={i:0,ok:0,n:u.q.length};qShow()}
+function qShow(){var u=UCUR,q=u.q[QZ.i],o=[[q[1],1],[q[2],0],[q[3],0]],j,k,t;
+ for(j=o.length-1;j>0;j--){k=Math.floor(Math.random()*(j+1));t=o[j];o[j]=o[k];o[k]=t}
+ QZ.o=o;QZ.done=0;
+ sheet('<button class="x" onclick="shut()">✕</button><div class="sub">小测验 · 第 '+(QZ.i+1)+' / '+QZ.n+' 题</div><h3 style="margin:8px 0 12px">'+esc(q[0])+'</h3>'+o.map(function(x,ix){return '<button class="qo" id="qo'+ix+'" onclick="qPick('+ix+')">'+esc(x[0])+'</button>'}).join('')+'<div id="qnx"></div>')}
+function qPick(ix){if(QZ.done)return;QZ.done=1;var i,good=QZ.o[ix][1];if(good)QZ.ok++;
+ for(i=0;i<QZ.o.length;i++){if(QZ.o[i][1])$('qo'+i).className='qo ok';else if(i===ix)$('qo'+i).className='qo no'}
+ $('qnx').innerHTML='<p style="font-weight:700;color:'+(good?'#1e8a5a':'#b3324a')+'">'+(good?'答对了！':'正确答案已经用绿色标出来。')+'</p><div class="acts"><button class="btn g" onclick="qNext()">'+(QZ.i+1<QZ.n?'下一题':'看结果')+'</button></div>'}
+function qNext(){QZ.i++;if(QZ.i<QZ.n){qShow();return}
+ var u=UCUR,pass=QZ.ok>=QZ.n-1;if(!ST.quiz)ST.quiz={};if(ST.quiz[u.id]==null||QZ.ok>ST.quiz[u.id])ST.quiz[u.id]=QZ.ok;if(pass&&!ST.done[u.id])ST.done[u.id]=Date.now();save();
+ var en=+u.id.split('-')[0],all=eraPassed(en);
+ sheet('<button class="x" onclick="shut();vUnit()">✕</button><div style="text-align:center"><div style="font-size:64px">'+(pass?'🏅':'📖')+'</div><h3>答对 '+QZ.ok+' / '+QZ.n+' 题</h3><p>'+(pass?'通过了！这一篇你读进去了。':'再读一遍故事，然后再试一次，一定可以。')+'</p>'+(pass&&all?'<p style="font-weight:700;color:var(--gold)">「'+esc(META.eras[en-1].t)+'」这个时代的故事全部通过，得到时代奖章！</p>':'')+'<div class="acts" style="justify-content:center">'+(pass?'':'<button class="btn" onclick="quiz()">再试一次</button>')+'<button class="btn g" onclick="shut();vUnit()">好</button></div></div>')}
+function qPassed(id){var u=UIX[id],n=5;return (ST.quiz||{})[id]!=null&&ST.quiz[id]>=n-1}
+function eraPassed(en){var us=META.units.filter(function(u){return u.e===en});return us.length>0&&us.every(function(u){return qPassed(u.id)})}
+/* ── 人物卡 ── */
+function vPeople(){var ps=META.people||[];vPeople.l=vPeople.l||'';
+ var h='<div class="card"><h3>人物卡</h3>'+ps.length+' 位在这条长河里出现的人。点一下看他是谁、活在什么时候。<input id="pq" type="search" placeholder="找一个人，例如：保罗、孔子" style="margin-top:8px" oninput="pList()"><div class="chips"><button class="chip'+(vPeople.l===''?' on':'')+'" onclick="vPeople.l=\'\';vPeople()">全部</button>'+LO.split('').filter(function(l){return l!=='p'}).map(function(l){return '<button class="chip'+(vPeople.l===l?' on':'')+'" style="--c:var(--'+l+')" onclick="vPeople.l=\''+l+'\';vPeople()">'+LN[l][0]+'</button>'}).join('')+'</div></div><div id="pl"></div><div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 回到时代</button></div>';
+ app.innerHTML=h;pList()}
+function pList(){var ps=META.people||[],q=($('pq')?$('pq').value:'').replace(/^\s+|\s+$/g,'').toLowerCase(),h='';
+ ps.forEach(function(p,i){if(vPeople.l&&p[4]!==vPeople.l)return;if(q&&(p[0]+p[1]+p[5]).toLowerCase().indexOf(q)<0)return;h+=pBtn(p,i)});
+ $('pl').innerHTML=h||'<div class="card sub">找不到这个人。</div>'}
+function pBtn(p,i){return '<button class="ec" style="border-left-color:var(--'+p[4]+')" onclick="showP('+i+')"><em>'+esc(p[2])+'</em><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small><span>'+esc(p[5])+'</span></button>'}
+function showP(i){var p=META.people[i],u=UIX[p[6]];
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub" style="color:var(--'+p[4]+');font-weight:700">'+LN[p[4]][0]+'线 · '+esc(p[2])+'</div><h3>'+esc(p[0])+'</h3><div class="sub">'+esc(p[1])+'</div><p>'+esc(p[5])+'</p><div class="acts">';
+ if(u)h+='<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">读故事：'+esc(u.t)+'</button>';
+ if(p[3]!=null)h+='<button class="btn" onclick="go(\'year\','+p[3]+')">看他那个时候的世界</button>';
+ sheet(h+'</div>')}
 /* ── 逐句、画线 ── */
 var UNITS=[];
 function wrapMs(){var root=$('read');UNITS=[];if(!root||!window.TTS321)return;try{UNITS=TTS321.fromDOM(root,{sel:'p,h3',punct:'。！？；'})}catch(e){}
@@ -298,13 +331,15 @@ function vSearch(){app.innerHTML='<div class="card"><input id="q" type="search" 
 function doSearch(){var q=$('q').value.replace(/^\s+|\s+$/g,''),h='';if(!q){$('sr').innerHTML='';return}
  var us=META.units.filter(function(u){return (u.t+u.one).indexOf(q)>=0});
  us.forEach(function(u){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>故事</em><b>'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'});
+ (META.people||[]).forEach(function(p,i){if((p[0]+p[1]).toLowerCase().indexOf(q.toLowerCase())>=0)h+=pBtn(p,i)});
  var es=EV.filter(function(ev){return (ev.t+(ev.n||'')+(ev.r&&VS[ev.r]?VS[ev.r].n:'')).indexOf(q)>=0}).slice(0,80);
- h+=es.length?rows(es):(us.length?'':'<div class="card sub">找不到「'+esc(q)+'」。换个说法试试。</div>');$('sr').innerHTML=h}
+ h+=es.length?rows(es):((us.length||h)?'':'<div class="card sub">找不到「'+esc(q)+'」。换个说法试试。</div>');$('sr').innerHTML=h}
 /* ── 我的 ── */
 function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return ST.done[u.id]}).length,hs=[],id,s;
  for(id in ST.hl)for(s in ST.hl[id])hs.push({id:id,s:s,r:ST.hl[id][s]});hs.sort(function(a,b){return b.r.at-a.r.at});
  var h='<div class="card" style="text-align:center"><img src="../img/cover-sc.jpg" alt="321世界历史" style="width:min(70%,300px);border-radius:16px"><div class="sub">看见神在人类历史中的作为</div></div>';
- h+='<div class="card"><h3>我的进度</h3>已读 '+dn+' / '+tot+' 篇故事；年表共 '+EV.length+' 件事。</div>';
+ h+='<div class="card"><h3>我的进度</h3>已读 '+dn+' / '+tot+' 篇故事；小测验通过 '+META.units.filter(function(u){return qPassed(u.id)}).length+' / '+tot+' 篇；年表共 '+EV.length+' 件事。</div>';
+ h+='<div class="card"><h3>时代奖章</h3><div class="sub" style="margin-bottom:8px">一个时代的小测验全部通过（每篇答对四题以上），就得到那个时代的奖章。</div><div class="medals">'+META.eras.filter(function(E){return E.n<13}).map(function(E){var ok=eraPassed(E.n),us=META.units.filter(function(u){return u.e===E.n}),k=us.filter(function(u){return qPassed(u.id)}).length;return '<div class="'+(ok?'on':'')+'" onclick="go(\'era\','+E.n+')"><b>'+(ok?'🏅':'○')+'</b>'+esc(E.t)+'<br>'+k+' / '+us.length+'</div>'}).join('')+'</div></div>';
  h+='<div class="card"><h3>我的画线（'+hs.length+'）</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">导出我的画线</button></div>':'<span class="sub">读故事的时候，点任何一句就可以画线、写下领受。</span>')+'</div>';
  h+='<div class="card"><h3>设置</h3><p>字的大小</p><div class="chips">'+['标准','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>画面</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">浅色</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">深色</button></div><p>朗读的声音</p><div class="chips">'+[['xc','晓辰'],['tw','云哲'],['cn','云帆']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>朗读的速度</p><div class="chips">'+[[-2,'慢'],[0,'适中'],[2,'快']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 朗读背景音乐</button></div></div>';
  h+='<div class="card"><h3>相关的 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321教会历史</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321交互圣经</a></div></div>';
