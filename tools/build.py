@@ -132,11 +132,19 @@ def expand(s):
     def rep(m):
         k = getref(m.group(1))
         if not k: return m.group(0)
-        v = VERSES[k]; t = v['t'].replace('「', '『').replace('」', '』')
-        if t.count('『') > t.count('』'): t += '』'
-        while t.count('』') > t.count('『'): t = t[::-1].replace('』', '', 1)[::-1]
+        v = VERSES[k]; src = v['t']; out = []; d = 1; st = []
+        for ch in src:
+            if ch in '「『':
+                c = '『' if d % 2 else '「'; out.append(c); st.append(c); d += 1
+            elif ch in '」』':
+                if st:
+                    o = st.pop(); d -= 1; out.append('』' if o == '『' else '」')
+            else: out.append(ch)
+        while st:
+            o = st.pop(); out.append('』' if o == '『' else '」')
+        t = ''.join(out)
         t = re.sub(r'[，；：、]$', '。', t)
-        t = re.sub(r'[，；：、]』$', '。』', t)
+        t = re.sub(r'[，；：、]([』」]+)$', r'。\1', t)
         return '「%s」（%s）' % (t, v['n'])
     return PH.sub(rep, s)
 units_idx = []
