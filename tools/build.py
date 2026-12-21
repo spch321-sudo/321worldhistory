@@ -47,6 +47,35 @@ TO_I = ['掃羅作王', '大衛作王', '大衛定都耶路撒冷', '所羅門�
 DROP = ['耶路撒冷與聖殿被毀', '1859|m|3|馬雅各之前']   # 與 events4 重複或待查的條目
 RENAME = {'俄國革命；貝爾福宣言': ('俄國革命', '沙皇政權被推翻，十月布爾什維克奪權。')}
 
+THEMES = [
+ ('聖經怎樣傳到我們手中', '從西奈山的石版，到你手機裡的和合本。', 'm', '3-5 4-10 6-2 6-4 6-7 8-4 9-2 9-8 9-10 10-3 10-4 10-10 11-6 12-3 12-9'),
+ ('福音怎樣傳到華人', '四次來到中國，前三次都沒有留下。', 'e', '7-9 8-9 9-3 9-9 10-9 11-6 11-9 11-10 12-3 12-5 12-8'),
+ ('帝國的興衰', '一個一個興起，一個一個過去。', 'w', '1-6 1-8 3-9 4-7 5-4 5-5 6-3 6-8 7-7 8-7 8-8 9-4 11-7 12-6'),
+ ('逼迫與復興', '教會在壓力下成長，在禱告中復興。', 'p', '5-3 6-5 6-6 7-5 8-2 8-3 8-10 9-8 10-6 11-2 11-3 11-10 12-2 12-4 12-5'),
+ ('以色列的路', '從亞伯拉罕的呼召，到今天。', 'i', '2-1 3-1 3-3 4-1 4-3 4-5 4-10 5-1 5-6 5-7 5-8 6-5 6-6 6-8 7-8 12-7'),
+]
+# 每卷書的背景：時代、長河上的年份、一句說明
+BOOKERA = {}
+def _be(names, era, year, note):
+    for n in names.split(): BOOKERA[n] = (era, year, note)
+_be('創', 2, -2091, '一至十一章是太初與列國；十二章起是列祖時代。')
+_be('出 利 民 申', 3, -1446, '出埃及、西奈立約、曠野四十年。')
+_be('書 士 得', 3, -1406, '進迦南，以及士師的時代。')
+_be('撒上 撒下 代上', 4, -1050, '從撒母耳到大衛作王。')
+_be('王上 王下 代下', 4, -970, '所羅門、王國分裂，直到兩國滅亡。')
+_be('拉 尼 斯', 5, -538, '被擄歸回，重建聖殿與城牆。')
+_be('伯', 2, None, '多數學者認為約伯生活在列祖時期前後。')
+_be('詩 箴 傳 歌', 4, -1000, '多半出於大衛、所羅門的時代，也有後來的詩。')
+_be('賽 何 摩 彌 拿', 4, -760, '主前八世紀，亞述興起、北國將亡的時候。')
+_be('耶 鴻 哈 番 珥 俄', 4, -627, '猶大末年，巴比倫興起的時候。約珥書、俄巴底亞書的年代有不同看法。')
+_be('哀 結 但', 5, -605, '被擄到巴比倫的日子。')
+_be('該 亞 瑪', 5, -520, '歸回以後。瑪拉基是舊約最後的先知。')
+_be('太 可 路 約', 7, -5, '耶穌降生、傳道、受死、復活。')
+_be('徒', 7, 30, '從五旬節到保羅抵達羅馬。')
+_be('羅 林前 林後 加 弗 腓 西 帖前 帖後 提前 提後 多 門', 7, 49, '保羅在旅行佈道與被囚期間所寫的書信。')
+_be('來 雅 彼前 彼後 約一 約二 約三 猶', 7, 62, '使徒時代後期寫給各地教會的書信。')
+_be('啟', 7, 95, '約翰在拔摩島所見的異象。')
+SC_SKIP = ['12-5']   # 簡體版暫不收，待主耀決定
 toc = json.load(open(CUV + '/toc.json', encoding='utf-8'))
 AB = {}
 for b in toc:
@@ -155,22 +184,61 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         u['story'] = [expand(x) for x in u['story']]
         for k in ('god', 'light'): u[k] = expand(u[k])
         u['refs'] = [k for k in (getref(r) for r in u['refs']) if k]
-        units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range']})
+        units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range'], 'rf': u['refs']})
         n = sum(len(x) for x in u['story'])
         print(u['id'], u['t'], '故事', n, '字')
     json.dump(us, open(ROOT + '/data/u%02d.json' % en, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 for r in ('太 24:36', '賽 46:10'): getref(r)
-meta = {'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+books = []
+for b in toc:
+    if b['azh'] not in BOOKERA: print('!! 沒有背景的書卷', b['azh']); continue
+    e, y, note = BOOKERA[b['azh']]; books.append([b['azh'], b['zh'], e, y, note])
+ids = set(u['id'] for u in units_idx)
+themes = []
+for t, d, c, us in THEMES:
+    miss = [x for x in us.split() if x not in ids]
+    if miss: print('!! 主題線找不到單元', t, miss)
+    themes.append({'t': t, 'd': d, 'c': c, 'u': us.split()})
+meta = {'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 open(ROOT + '/version.json', 'w').write('{"v":"%s"}' % VER)
-for name in ('index.html', 'sw.js'):
-    src = ROOT + '/tools/' + name
-    if os.path.exists(src):
-        open(ROOT + '/' + name, 'w', encoding='utf-8').write(open(src, encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))))
+tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@', VER)
+ufiles = ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))
+open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGBTN@@', '简').replace('@@LANGURL@@', 'sc/'))
+open(ROOT + '/sw.js', 'w', encoding='utf-8').write(open(ROOT + '/tools/sw.js', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ufiles))
+# ── 簡體版：整份資料與介面用 OpenCC（tw2sp）轉換，放在 sc/ ──
+try:
+    from opencc import OpenCC
+    cc = OpenCC('tw2sp')
+    os.makedirs(ROOT + '/sc/data', exist_ok=True)
+    def dump(name, obj):
+        txt = cc.convert(json.dumps(obj, ensure_ascii=False, separators=(',', ':')))
+        json.loads(txt)
+        open(ROOT + '/sc/data/' + name, 'w', encoding='utf-8').write(txt)
+    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]
+    dump('meta.json', m2); dump('events.json', events); dump('verses.json', VERSES)
+    for f in sorted(glob.glob(ROOT + '/data/u*.json')):
+        us = [u for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
+        dump(os.path.basename(f), us)
+    h = cc.convert(tpl).replace('@@LANGBTN@@', '繁').replace('@@LANGURL@@', '../')
+    for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
+                 ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
+                 ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
+                 ("register('sw.js')", "register('../sw.js')"), ("REF321.init({lang:'tc'})", "REF321.init({lang:'sc'})"), ("script:'tc'", "script:'sc'"), ("lang:'zh-TW'", "lang:'zh-CN'")]:
+        if x not in h: print('!! 簡體版樣板找不到', x)
+        h = h.replace(x, y)
+    open(ROOT + '/sc/index.html', 'w', encoding='utf-8').write(h)
+    man = json.load(open(ROOT + '/manifest.json', encoding='utf-8'))
+    man.update({'name': '321世界历史', 'short_name': '321世界历史', 'description': '看见神在人类历史中的作为', 'lang': 'zh-CN', 'start_url': './index.html', 'scope': './'})
+    for ic in man['icons']: ic['src'] = '../' + ic['src'].replace('../', '')
+    json.dump(man, open(ROOT + '/sc/manifest.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    print('簡體版', len(m2['units']), '篇')
+except ImportError:
+    print('!! 沒有 opencc，略過簡體版（pip install opencc-python-reimplemented）')
 from collections import Counter
 print('版本', VER, '事件', len(events), dict(Counter(e['l'] for e in events)), '經文', len(VERSES))
 print('各時代', sorted(Counter(e['e'] for e in events).items()))

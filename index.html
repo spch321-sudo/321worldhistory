@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界歷史">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612212352">
+<link rel="stylesheet" href="spk.css?v=1.0.202612220520">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -93,7 +93,7 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </style>
 </head>
 <body>
-<div id="top"><h1 id="ttl">321世界歷史</h1><button onclick="go('search')" aria-label="搜尋">🔍</button><button onclick="fsz()" aria-label="字級">Aa</button></div>
+<div id="top"><h1 id="ttl">321世界歷史</h1><button onclick="go('search')" aria-label="搜尋">🔍</button><button onclick="fsz()" aria-label="字級">Aa</button><button onclick="swLang()" aria-label="語言">简</button></div>
 <div id="app"></div>
 <div id="nav">
 <button data-t="river" onclick="go('river')"><b>🌊</b>長河</button>
@@ -104,11 +104,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612212352"></script>
-<script src="bgm321.js?v=1.0.202612212352"></script>
+<script src="tts321.js?v=1.0.202612220520"></script>
+<script src="bgm321.js?v=1.0.202612220520"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612212352',KEY='wh321';
+var APPVER='1.0.202612220520',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主軸','聖經與教會'],i:['以色列','以色列民族'],p:['預言','預言與應驗'],w:['世界','近東與西方'],e:['東方','中國與亞洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -127,10 +127,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u')?'eras':cur;
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme')?'eras':(cur==='ref'?'year':cur);
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -147,7 +147,11 @@ function vRiver(){
   var list=EV.filter(function(ev){return ev.e===E.n&&ST.on[ev.l]&&ev.i<=ST.zoom});
   h+='<div class="eh" id="era'+E.n+'" onclick="go(\'era\','+E.n+')"><small>'+(E.n<13?'第 '+E.n+' 個時代 · ':'')+E.yr+'</small><b>'+E.t+' ›</b><span>'+E.one+'</span></div>'+rows(list)});
  app.innerHTML=h;
- if(!vRiver.first){vRiver.first=1;setTimeout(toJesus,120)}}
+ if(RTGT){vRiver.first=1;var tg=RTGT;RTGT=null;setTimeout(function(){toTarget(tg)},120)}else if(!vRiver.first){vRiver.first=1;setTimeout(toJesus,120)}}
+var RTGT=null;
+function toRiver(e,y){RTGT={e:e,y:y};ST.zoom=3;LO.split('').forEach(function(l){ST.on[l]=1});save();if(cur==='river')vRiver();else go('river')}
+function toTarget(tg){var el=null,i,ev;for(i=0;i<EV.length;i++){ev=EV[i];if(ev.e===tg.e&&(tg.y==null||(ev.y!=null&&ev.y>=tg.y))){el=$('ev'+ev.id);if(el)break}}if(!el)el=$('era'+tg.e);if(!el)return;var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.3));if(el.classList.contains('ev')){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},7000)}}
+function swLang(){location.href='sc/index.html'+(location.hash||'')}
 function toJesus(){var ev=null,i;for(i=0;i<EV.length;i++)if(EV[i].t.indexOf('耶穌降生')===0){ev=EV[i];break}
  var el=ev&&$('ev'+ev.id);if(!el)el=$('era7');if(!el)return;
  var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.38));
@@ -171,6 +175,7 @@ function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
 function shut(){$('ov').className=''}
 /* ── 時代 ── */
 function vEras(){var h='<div class="card"><h3>十二個時代，一個故事</h3>歷史不是一堆年代，是「祂的故事」。每個時代都有一句話，說出神在那時候作什麼。</div>';
+ h+='<h3>五條主題線</h3><div class="sub">跨越時代，把同一個主題的故事串起來讀。</div>';(META.themes||[]).forEach(function(T,i){var us=T.u.filter(function(id){return UIX[id]}),dn=us.filter(function(id){return ST.done[id]}).length;h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'theme\','+i+')"><em>'+dn+' / '+us.length+' 篇</em><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></button>'});h+='<h3>十二個時代</h3>';
  META.eras.forEach(function(E){var us=META.units.filter(function(u){return u.e===E.n}),dn=us.filter(function(u){return ST.done[u.id]}).length;
   h+='<button class="ec" onclick="go(\'era\','+E.n+')"><em>'+(us.length?dn+' / '+us.length+' 篇':(E.n<13?'故事陸續上線':''))+'</em><small>'+(E.n<13?'第 '+E.n+' 個時代 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></button>'});
  app.innerHTML=h}
@@ -250,7 +255,7 @@ function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}
 /* ── 那一年 ── */
 var QUICK=[['大衛作王',-1010],['但以理',-600],['孔子',-551],['亞歷山大',-333],['秦始皇',-221],['耶穌降生',-5],['保羅',50],['尼西亞會議',325],['唐太宗',635],['馬丁路德',1517],['馬禮遜來華',1807],['和合本',1919]];
 function vYear(){var y=arg!==''?+arg:null,span=+(vYear.span||25);
- var h='<div class="card"><h3>那一年，世界上正在發生什麼？</h3><div class="yi"><select id="ybc"><option value="-1"'+(y!=null&&y<0?' selected':'')+'>主前</option><option value="1"'+(y==null||y>=0?' selected':'')+'>主後</option></select><input id="yin" type="number" inputmode="numeric" min="1" max="4000" placeholder="輸入年份" value="'+(y!=null?Math.abs(y):'')+'"><button class="btn g" onclick="yGo()">查</button></div><div class="chips">'+QUICK.map(function(q){return '<button class="chip" onclick="go(\'year\','+q[1]+')">'+q[0]+'</button>'}).join('')+'</div></div>';
+ var h='<div class="acts"><button class="btn o" onclick="go(\'ref\')">📖 從經文進來：這卷書在歷史的哪裡？</button></div><div class="card"><h3>那一年，世界上正在發生什麼？</h3><div class="yi"><select id="ybc"><option value="-1"'+(y!=null&&y<0?' selected':'')+'>主前</option><option value="1"'+(y==null||y>=0?' selected':'')+'>主後</option></select><input id="yin" type="number" inputmode="numeric" min="1" max="4000" placeholder="輸入年份" value="'+(y!=null?Math.abs(y):'')+'"><button class="btn g" onclick="yGo()">查</button></div><div class="chips">'+QUICK.map(function(q){return '<button class="chip" onclick="go(\'year\','+q[1]+')">'+q[0]+'</button>'}).join('')+'</div></div>';
  if(y!=null&&!isNaN(y)){
   h+='<div class="chips">'+[10,25,50,100].map(function(s){return '<button class="chip'+(span===s?' on':'')+'" onclick="vYear.span='+s+';vYear()">前後 '+s+' 年</button>'}).join('')+'</div>';
   var hit=EV.filter(function(ev){if(ev.y==null)return false;var a=ev.y,z=ev.z!=null?ev.z:ev.y;return a<=y+span&&z>=y-span});
@@ -267,6 +272,27 @@ function vProph(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)})
  var h='<div class="card"><h3>預言線</h3>神在事情發生以前先說出來，為要叫我們在事情成就的時候可以信。'+verseBox('賽 46:10')+'</div>';
  g.forEach(function(li,k){h+='<div class="eh"><b>'+T[k][0]+'</b><span>'+T[k][1]+'</span></div>'+rows(li)});
  app.innerHTML=h}
+/* ── 主題線 ── */
+var UIX={};
+function vTheme(){var T=(META.themes||[])[+arg];if(!T){go('eras');return}var us=T.u.filter(function(id){return UIX[id]});
+ var h='<div class="eh"><small>主題線</small><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></div><div class="card sub">照著次序讀，就是一條從古到今的線。讀過的會打勾。</div>';
+ us.forEach(function(id,i){var u=UIX[id];h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'u\',\''+id+'\')"><em>'+(ST.done[id]?'✓ 讀過':esc(META.eras[u.e-1].t))+'</em><b>'+(i+1)+'　'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 回到時代</button></div>';app.innerHTML=h}
+/* ── 從經文進來 ── */
+function vRef(){var a=decodeURIComponent(arg||'').split('.'),bk=a[0]||'',ch=+a[1]||0,B=null,i,bs=META.books||[];
+ for(i=0;i<bs.length;i++)if(bs[i][0]===bk)B=bs[i];
+ var h='<div class="card"><h3>從經文進來</h3>讀到哪一卷書，就選哪一卷，看它在歷史長河的什麼地方。<div class="yi" style="margin-top:8px"><select id="rbk" style="flex:1"><option value="">選一卷書</option>'+bs.map(function(b,ix){return (ix===0?'<optgroup label="舊約">':'')+(ix===39?'</optgroup><optgroup label="新約">':'')+'<option value="'+b[0]+'"'+(b[0]===bk?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</optgroup></select><input id="rch" type="number" inputmode="numeric" min="1" placeholder="章" style="flex:0 0 4.5em" value="'+(ch||'')+'"><button class="btn g" onclick="refGo()">看</button></div></div>';
+ if(B){var E=META.eras[B[2]-1];
+  h+='<div class="eh"><small>'+esc(B[1])+(ch?' 第 '+ch+' 章':'')+' 的背景</small><b>'+esc(E.t)+'</b><span>'+esc(B[4]||E.one)+'</span></div><div class="acts"><button class="btn g" onclick="toRiver('+B[2]+','+(B[3]==null?'null':B[3])+')">在長河上看這個時候</button><button class="btn o" onclick="go(\'era\','+B[2]+')">讀這個時代的故事</button></div>';
+  var pre=bk+' ',cn=function(k){return +k.slice(pre.length).split(':')[0]};
+  var es=EV.filter(function(ev){return ev.r&&ev.r.indexOf(pre)===0});
+  if(ch)es.sort(function(x,y){return Math.abs(cn(x.r)-ch)-Math.abs(cn(y.r)-ch)});
+  if(es.length){h+='<h3>年表裡引用這卷書的事</h3>'+es.slice(0,24).map(function(ev){return '<button class="ev i'+ev.i+'" style="--c:var(--'+ev.l+');margin:5px 0" onclick="showEv('+ev.id+')"><i>'+esc(VS[ev.r]?VS[ev.r].n:'')+' · '+yr(ev)+'</i>'+esc(ev.t)+'</button>'}).join('')}
+  var us=META.units.filter(function(u){return (u.rf||[]).some(function(k){return k.indexOf(pre)===0})});
+  if(us.length){h+='<h3>引用這卷書的故事</h3>';us.slice(0,30).forEach(function(u){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>'+esc(META.eras[u.e-1].t)+'</em><b>'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'})}
+  if(!es.length&&!us.length)h+='<div class="card sub">年表和故事裡還沒有直接引用這卷書的地方，可以先從上面的時代看起。</div>'}
+ app.innerHTML=h}
+function refGo(){var b=$('rbk').value,c=parseInt($('rch').value,10);if(!b){toast('請先選一卷書');return}go('ref',encodeURIComponent(b+(c>0?'.'+c:'')))}
 /* ── 搜尋 ── */
 function vSearch(){app.innerHTML='<div class="card"><input id="q" type="search" placeholder="搜尋人名、事件、經文，例如：大衛、羅馬、但以理" oninput="doSearch()"></div><div id="sr"></div>';setTimeout(function(){try{$('q').focus()}catch(e){}},50)}
 function doSearch(){var q=$('q').value.replace(/^\s+|\s+$/g,''),h='';if(!q){$('sr').innerHTML='';return}
@@ -299,7 +325,7 @@ function chkUpd(manual){var x=new XMLHttpRequest();x.open('GET','version.json?t=
 /* ── 啟動 ── */
 function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML='<img src="img/cover-tc.jpg" alt="321世界歷史"><p>歷史不是一堆年代，是「祂的故事」。<br>五條線並排：救恩主軸、以色列、預言、世界、東方。</p><button class="btn g" style="font-size:20px;padding:12px 40px">進入</button>';d.onclick=function(){d.parentNode.removeChild(d)};document.body.appendChild(d)}
 load();skin();
-var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=u.r||null});
+var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=u.r||null;UIX[u.id]=u});
  if(!ST.seen&&!location.hash)splash();route();setTimeout(chkUpd,3000)}
 getj('data/meta.json',function(d){META=d||{eras:[],units:[]};ready()});
 getj('data/events.json',function(d){EV=d||[];ready()});

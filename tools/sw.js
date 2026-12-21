@@ -1,5 +1,6 @@
 var V='wh321-@@VER@@';
 var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json',@@UFILES@@'manifest.json','icon-192.png','img/cover-tc.jpg'];
+function NK(u){var p=u.pathname;if(p.slice(-1)==='/')p+='index.html';return /\/sc\/index\.html$/.test(p)?'sc/index.html':'index.html'}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
@@ -9,7 +10,7 @@ self.addEventListener('fetch',function(e){
  if(/version\.json$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-store'}).catch(function(){return new Response('{}',{headers:{'Content-Type':'application/json'}})}));return}
  var fresh=r.mode==='navigate'||/\.(html|js|json|css)$/i.test(u.pathname)||u.pathname.slice(-1)==='/';
  if(fresh){
-  e.respondWith(fetch(r,{cache:'no-cache'}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(V).then(function(c){c.put(r.mode==='navigate'?'index.html':r,cp)})}return res}).catch(function(){return caches.open(V).then(function(c){return c.match(r.mode==='navigate'?'index.html':r,{ignoreSearch:true}).then(function(h){return h||c.match('index.html')})})}));
+  e.respondWith(fetch(r,{cache:'no-cache'}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(V).then(function(c){c.put(r.mode==='navigate'?NK(u):r,cp)})}return res}).catch(function(){return caches.open(V).then(function(c){return c.match(r.mode==='navigate'?NK(u):r,{ignoreSearch:true}).then(function(h){return h||c.match('index.html')})})}));
   return;
  }
  e.respondWith(caches.open(V).then(function(c){return c.match(r,{ignoreSearch:true}).then(function(hit){return hit||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res})})}));
