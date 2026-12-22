@@ -103,11 +103,14 @@ def verse(b, c, v):
     return clean(''.join(out)) if out else None
 REF = re.compile(r'^(\S+?) ?(\d+):(\d+)(?:-(\d+))?$')
 VERSES = {}; BAD = []
-# ── 塞魯士（古列）：經文資料用新標點和合本的「塞魯士」，後面加註傳統和合本的「古列」。每段文字只註第一次，一篇故事的正文也只註第一次 ──
+# ── 塞魯士（古列）、泰爾（推羅）：經文資料用新標點和合本的譯名，後面加註傳統和合本的名字（要再加別的名字，加在 GLOSS）。每段文字只註第一次，一篇故事的正文也只註第一次 ──
+GLOSS = [('塞魯士', '古列'), ('泰爾', '推羅')]
 def _gl1(x):
-    i = x.find('塞魯士')
-    if i < 0 or x[i + 3:i + 4] == '（': return x
-    return x[:i + 3] + '（古列）' + x[i + 3:]
+    for a, b in GLOSS:
+        i = x.find(a)
+        if i < 0 or x[i + len(a):i + len(a) + 1] == '（': continue
+        x = x[:i + len(a)] + '（' + b + '）' + x[i + len(a):]
+    return x
 def gulie(o, skip=()):
     if isinstance(o, str): return _gl1(o)
     if isinstance(o, list): return [gulie(x, skip) for x in o]
@@ -115,9 +118,13 @@ def gulie(o, skip=()):
     if isinstance(o, dict): return dict((k, (v if k in skip else gulie(v, skip))) for k, v in o.items())
     return o
 def gulie_unit(u):
-    st = u.get('story') or []; done = False; out = []
+    st = u.get('story') or []; done = set(); out = []
     for p in st:
-        if not done and '塞魯士' in p: p = _gl1(p); done = True
+        for a, b in GLOSS:
+            i = p.find(a)
+            if a in done or i < 0: continue
+            done.add(a)
+            if p[i + len(a):i + len(a) + 1] != '（': p = p[:i + len(a)] + '（' + b + '）' + p[i + len(a):]
         out.append(p)
     v = gulie(u, skip=('story', 'id', 'refs', 'k'))
     v['story'] = out
