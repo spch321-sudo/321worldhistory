@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界歷史">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612220755">
+<link rel="stylesheet" href="spk.css?v=1.0.202612220814">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612220755"></script>
-<script src="bgm321.js?v=1.0.202612220755"></script>
+<script src="tts321.js?v=1.0.202612220814"></script>
+<script src="bgm321.js?v=1.0.202612220814"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220755',KEY='wh321';
+var APPVER='1.0.202612220814',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主軸','聖經與教會'],i:['以色列','以色列民族'],p:['預言','預言與應驗'],w:['世界','近東與西方'],e:['東方','中國與亞洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -193,7 +193,7 @@ function cmpBox(arr){return '<div class="cmp">'+arr.map(function(a){return '<div
 function vEra(){var n=+arg||1,E=META.eras[n-1],us=META.units.filter(function(u){return u.e===n});
  var KN={o:'總覽',m:'主軸',i:'以色列',w:'世界',e:'東方',g:'神的手',p:'預言'};
  var h='<div class="eh"><small>'+(n<13?'第 '+n+' 個時代 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></div>';
- h+='<div class="card"><h3>同一個時候</h3>'+cmpBox(E.open)+'</div>';
+ h+='<div class="card"><h3>同一個時候</h3>'+cmpBox(E.open)+'<div class="acts"><button class="btn o" onclick="cardE('+n+')">🖼 做成圖片分享</button></div></div>';
  if(us.length){h+='<h3>故事</h3>';us.forEach(function(u,i){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>'+(ST.done[u.id]?'✓ 讀過':KN[u.k])+'</em><b>'+(i+1)+'　'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'})}
  else if(n<13)h+='<div class="card sub">這個時代的故事正在撰寫，會隨更新陸續上線。下面的大事年表已經可以看。</div>';
  else h+='<div class="card">聖經清楚告訴我們主必再來，卻沒有告訴我們日子。這裡只列出聖經明說還要成就的事，不排先後的時間表；各事的次序，歷代敬虔的信徒有不同的領受。'+verseBox('太 24:36')+'</div>';
@@ -208,10 +208,10 @@ function vUnit(){var id=arg,en=+id.split('-')[0];
  var u=us[ix];UCUR=u;
  var near=EV.filter(function(ev){return ev.y!=null&&ev.y>=u.range[0]&&ev.y<=u.range[1]&&ev.i<=2&&ev.e===en}),by={},arr=[];
  near.forEach(function(ev){(by[ev.l]=by[ev.l]||[]).push(ev)});
- LO.split('').forEach(function(l){(by[l]||[]).slice(0,3).forEach(function(ev){arr.push([l,yshort(ev)+'　'+ev.t])})});
+ LO.split('').forEach(function(l){var b=by[l]||[],n=b.length;(n>3?[b[0],b[Math.floor((n-1)/2)],b[n-1]]:b).forEach(function(ev){arr.push([l,yshort(ev)+'　'+ev.t])})});
  var h='<div class="unit" id="unit"><div class="sub">'+esc(META.eras[en-1].t)+' · 第 '+(ix+1)+' 篇</div><h2>'+esc(u.t)+'</h2><p class="one">'+esc(u.one)+'</p>';
  h+='<div class="acts" data-noread><button class="btn g" onclick="speak()">▶ 朗讀這一篇</button><button class="btn o" onclick="BGM321.open()">🎵 背景音樂</button></div>';
- h+='<div class="card" data-noread><h3>同一個時候</h3>'+cmpBox(arr)+'</div>';
+ h+='<div class="card" data-noread><h3>同一個時候</h3>'+cmpBox(arr)+'<div class="acts"><button class="btn o" onclick="cardU()">🖼 做成圖片分享</button></div></div>';CARD_ARR=arr;
  h+='<div id="read"><h3>故事</h3>'+u.story.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
  h+='<h3>神的作為</h3><p>'+esc(u.god)+'</p>';
  h+='<h3>321 亮光</h3><p>'+esc(u.light)+'</p>';
@@ -244,6 +244,34 @@ function qNext(){QZ.i++;if(QZ.i<QZ.n){qShow();return}
  sheet('<button class="x" onclick="shut();vUnit()">✕</button><div style="text-align:center"><div style="font-size:64px">'+(pass?'🏅':'📖')+'</div><h3>答對 '+QZ.ok+' / '+QZ.n+' 題</h3><p>'+(pass?'通過了！這一篇你讀進去了。':'再讀一遍故事，然後再試一次，一定可以。')+'</p>'+(pass&&all?'<p style="font-weight:700;color:var(--gold)">「'+esc(META.eras[en-1].t)+'」這個時代的故事全部通過，得到時代獎章！</p>':'')+'<div class="acts" style="justify-content:center">'+(pass?'':'<button class="btn" onclick="quiz()">再試一次</button>')+'<button class="btn g" onclick="shut();vUnit()">好</button></div></div>')}
 function qPassed(id){var u=UIX[id],n=5;return (ST.quiz||{})[id]!=null&&ST.quiz[id]>=n-1}
 function eraPassed(en){var us=META.units.filter(function(u){return u.e===en});return us.length>0&&us.every(function(u){return qPassed(u.id)})}
+/* ── 對照卡存圖 ── */
+var CARD_ARR=[],CARD_URL='',CARD_BLOB=null,CARD_NAME='',LCOL={m:'#b8860b',i:'#7b4bb3',p:'#b3324a',w:'#1f6fb5',e:'#1e8a5a'};
+function cWrap(c,t,w){var out=[],ln='',i,ch,no='，。、；：！？」』）》';t=String(t);for(i=0;i<t.length;i++){ch=t.charAt(i);if(c.measureText(ln+ch).width>w&&ln&&no.indexOf(ch)<0){out.push(ln);ln=ch}else ln+=ch}if(ln)out.push(ln);return out}
+function cRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
+function cardMake(kick,title,sub,arr,name){var W=1080,P=64,F='"PingFang TC","PingFang SC","Noto Sans TC","Noto Sans SC","Microsoft JhengHei","Microsoft YaHei",sans-serif',cv=document.createElement('canvas'),c,pass,y,H=1080,FH=250,i,ls,g,bh,rows,nr;
+ for(pass=0;pass<2;pass++){cv.width=W;cv.height=H;c=cv.getContext('2d');c.textBaseline='top';
+  g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1640');g.addColorStop(1,'#1c2f78');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#f0d68a';c.font='700 38px '+F;c.fillText(kick,P,P);c.fillRect(P,P+58,96,6);y=P+92;
+  c.fillStyle='#fff';c.font='700 68px '+F;ls=cWrap(c,title,W-P*2);for(i=0;i<ls.length;i++){c.fillText(ls[i],P,y);y+=88}
+  if(sub){y+=6;c.fillStyle='#f0d68a';c.font='400 38px '+F;ls=cWrap(c,sub,W-P*2);for(i=0;i<ls.length&&i<4;i++){c.fillText(ls[i],P,y);y+=56}}
+  y+=30;
+  arr.forEach(function(r){c.font='500 42px '+F;rows=cWrap(c,r[1],W-P*2-76);c.font='400 32px '+F;nr=r[2]?cWrap(c,r[2],W-P*2-76):[];bh=70+rows.length*60+nr.length*46+(nr.length?10:0)+22;
+   c.fillStyle='#fbf7ee';cRR(c,P,y,W-P*2,bh,22);c.fill();c.fillStyle=LCOL[r[0]]||'#b8860b';cRR(c,P,y,16,bh,8);c.fill();
+   c.font='700 32px '+F;c.fillText(LN[r[0]]?LN[r[0]][0]:'',P+44,y+22);
+   c.fillStyle='#1b2140';c.font='500 42px '+F;for(i=0;i<rows.length;i++)c.fillText(rows[i],P+44,y+70+i*60);c.fillStyle='#5b6078';c.font='400 32px '+F;for(i=0;i<nr.length;i++)c.fillText(nr[i],P+44,y+70+rows.length*60+8+i*46);y+=bh+20});
+  if(pass===0&&y+FH>H){H=y+FH;continue}
+  y=H-FH+24;c.fillStyle='rgba(255,255,255,.25)';c.fillRect(P,y,W-P*2,2);y+=28;
+  c.fillStyle='#fff';c.font='700 40px '+F;c.fillText('321世界歷史',P,y);c.fillStyle='#f0d68a';c.font='400 30px '+F;c.fillText('歷史不是一堆年代，是「祂的故事」。',P,y+58);
+  c.fillStyle='rgba(255,255,255,.7)';c.font='400 26px '+F;c.fillText('貴格會新埔教會 · 國度321空中團契',P,y+108);break}
+ CARD_NAME=name+'.jpg';CARD_BLOB=null;try{CARD_URL=cv.toDataURL('image/jpeg',.9)}catch(e){toast('這支手機沒有辦法做圖');return}
+ try{var b=atob(CARD_URL.split(',')[1]),n=b.length,u8=new Uint8Array(n);while(n--)u8[n]=b.charCodeAt(n);CARD_BLOB=new Blob([u8],{type:'image/jpeg'})}catch(e2){}
+ sheet('<button class="x" onclick="shut()">✕</button><h3>做好了</h3><img src="'+CARD_URL+'" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"><div class="acts"><button class="btn g" onclick="cardShare()">分享到群組</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CARD_URL+'" download="'+esc(CARD_NAME)+'">存到手機</a></div><div class="sub">如果按了沒有反應，用手指按住圖片不放，選「儲存影像」或「分享」。</div>')}
+function cardShare(){var f=null;try{if(CARD_BLOB&&window.File)f=new File([CARD_BLOB],CARD_NAME,{type:'image/jpeg'})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'321世界歷史'})['catch'](function(){});return}
+ toast('請用手指按住圖片不放，選「分享」或「儲存影像」')}
+function cardU(){var u=UCUR;if(!u)return;if(!CARD_ARR.length){toast('這一篇沒有對照的事件');return}cardMake('同一個時候',u.t,u.one,CARD_ARR,'321世界歷史-'+u.id)}
+function cardE(n){var E=META.eras[n-1];cardMake('同一個時候 · '+E.yr,E.t,E.one,E.open,'321世界歷史-時代'+n)}
+function cardT(k){var it=(META.today||{})[k];if(!it)return;cardMake('歷史上的今天',tdName(k),'同一個日子，神在不同的年代作事。',it.map(function(t){return [t[1],tdYl(t[0])+'　'+t[2],t[3]]}),'321世界歷史-'+k)}
 /* ── 歷史上的今天 ── */
 function p2(n){return (n<10?'0':'')+n}
 function tdKey(d){return p2(d.getMonth()+1)+'-'+p2(d.getDate())}
@@ -261,6 +289,7 @@ function vToday(){var T=META.today||{},now=tdKey(new Date()),k=/^\d\d-\d\d$/.tes
  if(!it)h+='<div class="card">這一天還沒有收錄到日期確定的事。可以看前後最近的日子。</div>';
  else it.forEach(function(t){var u=t[4]?UIX[t[4]]:null;
   h+='<div class="card" style="border-left:5px solid var(--'+t[1]+')"><div class="sub" style="color:var(--'+t[1]+');font-weight:700">'+LN[t[1]][0]+'線 · '+tdYl(t[0])+' · 距今 '+tdAgo(t[0])+' 年</div><h3>'+esc(t[2])+'</h3>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+'<div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">讀故事：'+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+t[0]+')">看那一年的世界</button></div></div>'});
+ if(it)h+='<div class="acts"><button class="btn o" onclick="cardT(\''+k+'\')">🖼 做成圖片分享</button></div>';
  h+='<div class="acts">'+(pv?'<button class="btn o" onclick="go(\'today\',\''+pv+'\')">‹ '+tdName(pv)+'</button>':'')+(k!==now?'<button class="btn" onclick="go(\'today\')">回到今天</button>':'')+(nx?'<button class="btn o" onclick="go(\'today\',\''+nx+'\')">'+tdName(nx)+' ›</button>':'')+'</div>';
  app.innerHTML=h;window.scrollTo(0,0)}
 /* ── 帝國興衰 ── */

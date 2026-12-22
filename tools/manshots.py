@@ -19,6 +19,8 @@ SH = [
  ('maps', "shut();go('maps')", 900),
  ('map', "go('map','paul2')", 900),
  ('map2', "mapSel(3,1)", 500),
+ ('card', "shut();location.hash='#/u/7-2'", 1200),
+ ('card', "cardU()", 700),
  ('today', "shut();go('today','10-31')", 600),
  ('proph', "go('proph')", 800),
  ('year', "go('year',-538)", 800),
