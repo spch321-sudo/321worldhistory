@@ -85,9 +85,9 @@ sec('j', 'That Year: what was happening in the world',
  ('i', 'year', 'Tap “That Year” at the bottom.'),
  ('s', ['Choose “BC” or “AD,” type a year, and tap “Go.”', 'If you do not know a year, use the ready-made buttons below, such as the reign of David, Confucius, the birth of Jesus or Martin Luther.', 'Use the ± buttons (10, 25, 50 or 100 years) to decide how wide a span to see.', '“📖 Start from Scripture” at the top: choose a book and a chapter to see where that passage sits in history.']))
 
-sec('k', 'Prophecy: past, present and future',
+sec('k', 'Prophecy and fulfillment',
  ('i', 'proph', 'Tap “Prophecy” at the bottom.'),
- ('s', ['Past: God spoke, and it was done. Prophecies of the Bible and how they were fulfilled.', 'Present: the time we are living in.', 'Future: what the Bible says is still to come.']),
+ ('s', ['Three numbers at the top show how many entries are fulfilled, being fulfilled and still to come.', 'The row of buttons below chooses a theme: Israel’s path, nations and empires, the birth, ministry and passion of Christ, resurrection and ascension, the Spirit, the church and the gospel, present, and future.', 'Tap any entry to open the comparison: “What was said beforehand” (the prophecy, with its verse and date) above, and “What came to pass” (the fulfillment, with its verse, date and a short note) below.', 'Tap “See that year” to see what was happening in the world in the year of fulfillment; “Previous” and “Next” let you read one entry after another.', '“See the prophecy line on the timeline” at the bottom shows the prophecies in order of date.']),
  ('t', 'The “Future” section lists only what the Bible plainly says and sets out no timetable. “But no one knows of that day and hour, not even the angels of heaven, but my Father only.” (Matthew 24:36)'))
 
 sec('l', 'Searching, text size and language',

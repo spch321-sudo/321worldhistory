@@ -266,6 +266,34 @@ for ln in open(ROOT + '/src/empires.txt', encoding='utf-8'):
     elif p[0] == 'L' and len(p) == 6:
         EMP['l'].append([p[1], int(p[2]), int(p[3]), p[4], p[5]])
     else: print('!! 帝國格式', ln)
+# ── 預言與應驗對照：src/proph.txt ──
+PGROUPS = [('isr', '以色列的道路', '神對祂的百姓先說了什麼，後來怎樣一一成就。', "Israel's path", 'What God told his people beforehand, and how it came true step by step.'),
+           ('nat', '列國與帝國', '尼尼微、巴比倫、泰爾、波斯、希臘。興起以前，倒下以前，話已經先說了。', 'Nations and empires', 'Nineveh, Babylon, Tyre, Persia, Greece. Before they rose and before they fell, the word had been spoken.'),
+           ('birth', '基督的降生', '從女人的後裔到伯利恆的馬槽。', 'The birth of Christ', 'From the offspring of the woman to the manger in Bethlehem.'),
+           ('min', '基督的事奉', '祂在哪裡傳道、怎樣待人，先知都說過。', 'The ministry of Christ', 'Where he would preach and how he would treat people, the prophets had said.'),
+           ('pas', '基督的受難', '十字架上的一天，應驗了幾百年前、一千年前寫下的話。', 'The passion of Christ', 'One day at the cross fulfilled words written hundreds, even a thousand, years before.'),
+           ('res', '復活與升天', '墳墓留不住祂。', 'Resurrection and ascension', 'The grave could not hold him.'),
+           ('ch', '聖靈、教會與福音', '五旬節以後的事，也是照著所說的成就。', 'The Spirit, the church and the gospel', 'What happened after Pentecost also came about as had been said.'),
+           ('now', '現在：正在成就', '我們正活在這些話成就的過程裡。', 'Present: being fulfilled', 'We are living in the middle of these words coming true.'),
+           ('fut', '將來：還要成就', '從前所說的既然都成就了，還沒有成就的也必成就。日子、時辰，沒有人知道。', 'Future: still to be fulfilled', 'Since all that was said before has come true, what remains will come true as well. No one knows the day or the hour.')]
+PROPH = []; PROPH_EN = []
+def _pyr(s):
+    s = s.strip()
+    if not s: return None, 0
+    c = 1 if s[0] == '~' else (2 if s[0] == '?' else 0)
+    return int(s.lstrip('~?')), c
+for ln in open(ROOT + '/src/proph.txt', encoding='utf-8'):
+    ln = ln.rstrip('\n')
+    if not ln.strip() or ln.startswith('#'): continue
+    p = [x.strip() for x in ln.split('|')]
+    if len(p) != 10 or p[0] not in [g[0] for g in PGROUPS]: print('!! 預言格式', ln[:40]); continue
+    pk = [k for k in (getref(r) for r in p[2].split(',')) if k]
+    if not pk: print('!! 預言經文', p[1])
+    fk = getref(p[4]) if p[4] else ''
+    if p[4] and not fk: print('!! 應驗經文', p[1])
+    py, pc = _pyr(p[3]); fy, fc = _pyr(p[5])
+    d = {'g': p[0], 't': p[1], 'p': pk, 'py': py, 'pc': pc, 'f': fk or '', 'fy': fy, 'fc': fc, 's': int(p[6]), 'n': p[7]}
+    PROPH.append(d); PROPH_EN.append(dict(d, t=p[8], n=p[9]))
 # ── 專名發音表：src/say.txt → 朗讀規則（WH_SAY）與試聽頁資料（meta.say） ──
 def _say():
     rows, rules = [], []
@@ -296,7 +324,7 @@ def _say():
     for a, b in rules: re.compile(a)
     return rows, js
 SAYROWS, SAYJS = _say()
-meta = {'say': SAYROWS, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+meta = {'say': SAYROWS, 'proph': {'g': [[g[0], g[1], g[2]] for g in PGROUPS], 'l': PROPH}, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

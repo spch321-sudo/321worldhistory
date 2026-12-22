@@ -122,6 +122,7 @@ def _en_build():
     m3['emp'] = {'s': [[s[0], tr(s[1]), tr(s[2]), tr(s[3]), tr(s[4]), s[5]] for s in EMP['s']],
                  'e': [[e[1], '', e[2], e[3], e[4], tr(e[5]), tr(e[6]), tr(e[7]), e[8], ok(e[9])] for e in EMP['e']],
                  'l': [[tr(l[0]), l[1], l[2], l[3], tr(l[4])] for l in EMP['l']]}
+    m3['proph'] = {'g': [[g[0], g[3], g[4]] for g in PGROUPS], 'l': PROPH_EN}
     for p in m3['people']:
         if CJK.search(p[2]): miss.append('人物年代 ' + p[2])
     m3.pop('say', None)

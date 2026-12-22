@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界历史">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612221851">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612222141">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nav button{flex:1;border:0;background:none;padding:7px 0 6px;font-size:13px;color:var(--sub);display:flex;flex-direction:column;align-items:center;line-height:1.3}
 #nav button b{font-size:24px;font-weight:400}
 #nav button.on{color:var(--gold);font-weight:700}
+.pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
 .chip.on{background:var(--c,var(--gold));color:#fff}
@@ -112,11 +113,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612221851"></script>
-<script src="../bgm321.js?v=1.0.202612221851"></script>
+<script src="../tts321.js?v=1.0.202612222141"></script>
+<script src="../bgm321.js?v=1.0.202612222141"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612221851',KEY='wh321';
+var APPVER='1.0.202612222141',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主轴','圣经与教会'],i:['以色列','以色列民族'],p:['预言','预言与应验'],w:['世界','近东与西方'],e:['东方','中国与亚洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -418,12 +419,29 @@ function vYear(){var y=arg!==''?+arg:null,span=+(vYear.span||25);
  app.innerHTML=h}
 function yGo(){var v=parseInt($('yin').value,10);if(!v||v<1){toast('请输入年份');return}go('year',v*(+$('ybc').value))}
 /* ── 预言 ── */
-function vProph(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
+function vProphLine(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
  ps.forEach(function(ev){if(ev.e===13)g[2].push(ev);else if(ev.t.indexOf('正在应验')===0)g[1].push(ev);else g[0].push(ev)});
  var T=[['过去：说了，就成了','先知说话的时候，事情还没有发生。这里列出圣经自己指明、或历史清楚可见的应验。'],['现在：正在成就','我们正活在这些话成就的过程里。'],['将来：还要成就','圣经明说的事。日子与次序，我们不替神定。']];
  var h='<div class="card"><h3>预言线</h3>神在事情发生以前先说出来，为要叫我们在事情成就的时候可以信。'+verseBox('赛 46:10')+'</div>';
  g.forEach(function(li,k){h+='<div class="eh"><b>'+T[k][0]+'</b><span>'+T[k][1]+'</span></div>'+rows(li)});
- app.innerHTML=h}
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\')">‹ 回到预言与应验</button></div>';app.innerHTML=h}
+var PF='all';
+function pyr(y,c){return y==null?'':yshort({y:y,c:c,e:0})}
+function pfSet(g){PF=g;vProph();window.scrollTo(0,0)}
+function vProph(){if(arg==='line'){vProphLine();return}var P=META.proph||{g:[],l:[]},n=[0,0,0,0],h,ST3=['','✓ 已经应验','◐ 正在应验','○ 还要成就'];
+ P.l.forEach(function(p){n[p.s]++});
+ h='<div class="card"><h3>预言与应验</h3>神在事情发生以前先说出来，为要叫我们在事情成就的时候可以信。'+verseBox('赛 46:10')+'<div class="pst"><span><b>'+n[1]+'</b>已经应验</span><span><b>'+n[2]+'</b>正在应验</span><span><b>'+n[3]+'</b>还要成就</span></div><div class="sub">这里只列圣经自己指明应验的，或历史清楚可见的。点开每一则，预言和应验的经文放在一起看。</div></div>';
+ h+='<div class="chips"><button class="chip'+(PF==='all'?' on':'')+'" onclick="pfSet(\'all\')">全部</button>'+P.g.map(function(g){return '<button class="chip'+(PF===g[0]?' on':'')+'" onclick="pfSet(\''+g[0]+'\')">'+esc(g[1])+'</button>'}).join('')+'</div>';
+ P.g.forEach(function(g){if(PF!=='all'&&PF!==g[0])return;var li=[];P.l.forEach(function(p,i){if(p.g===g[0])li.push(i)});if(!li.length)return;
+  h+='<div class="eh"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></div>';
+  li.forEach(function(i){var p=P.l[i];h+='<button class="ec pf s'+p.s+'" onclick="showPf('+i+')"><em>'+ST3[p.s]+(p.fy!=null&&p.s===1?' · '+pyr(p.fy,p.fc):'')+'</em><b>'+esc(p.t)+'</b><span>'+esc(VS[p.p[0]]?VS[p.p[0]].n:'')+(p.f&&VS[p.f]?' → '+esc(VS[p.f].n):'')+'</span></button>'})});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\',\'line\')">在年表上看预言线 ›</button></div>';app.innerHTML=h}
+function showPf(i){var L=(META.proph||{l:[]}).l,p=L[i];if(!p)return;
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub">'+['','✓ 已经应验','◐ 正在应验','○ 还要成就'][p.s]+'</div><h3>'+esc(p.t)+'</h3>';
+ h+='<div class="pfl"><b>先说的话</b>'+(p.py!=null?'<i>'+pyr(p.py,p.pc)+'</i>':'')+'</div>'+p.p.map(vsBox).join('');
+ h+='<div class="pfl g"><b>'+(p.s===1?'后来成就的事':(p.s===2?'正在成就的事':'我们所等候的'))+'</b>'+(p.fy!=null&&p.s===1?'<i>'+pyr(p.fy,p.fc)+'</i>':'')+'</div>'+(p.f?vsBox(p.f):'')+'<p>'+esc(p.n)+'</p>';
+ h+='<div class="acts">'+(i>0?'<button class="btn o" onclick="showPf('+(i-1)+')">‹ 上一则</button>':'')+(p.fy!=null&&p.s===1?'<button class="btn g" onclick="shut();go(\'year\','+p.fy+')">看那一年</button>':'')+(i<L.length-1?'<button class="btn o" onclick="showPf('+(i+1)+')">下一则 ›</button>':'')+'</div>';
+ sheet(h);try{$('sheet').scrollTop=0}catch(e){}}
 /* ── 主题线 ── */
 var UIX={};
 function vTheme(){var T=(META.themes||[])[+arg];if(!T){go('eras');return}var us=T.u.filter(function(id){return UIX[id]});

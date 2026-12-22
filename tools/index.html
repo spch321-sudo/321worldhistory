@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nav button{flex:1;border:0;background:none;padding:7px 0 6px;font-size:13px;color:var(--sub);display:flex;flex-direction:column;align-items:center;line-height:1.3}
 #nav button b{font-size:24px;font-weight:400}
 #nav button.on{color:var(--gold);font-weight:700}
+.pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
 .chip.on{background:var(--c,var(--gold));color:#fff}
@@ -418,12 +419,29 @@ function vYear(){var y=arg!==''?+arg:null,span=+(vYear.span||25);
  app.innerHTML=h}
 function yGo(){var v=parseInt($('yin').value,10);if(!v||v<1){toast('請輸入年份');return}go('year',v*(+$('ybc').value))}
 /* ── 預言 ── */
-function vProph(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
+function vProphLine(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
  ps.forEach(function(ev){if(ev.e===13)g[2].push(ev);else if(ev.t.indexOf('正在應驗')===0)g[1].push(ev);else g[0].push(ev)});
  var T=[['過去：說了，就成了','先知說話的時候，事情還沒有發生。這裡列出聖經自己指明、或歷史清楚可見的應驗。'],['現在：正在成就','我們正活在這些話成就的過程裡。'],['將來：還要成就','聖經明說的事。日子與次序，我們不替神定。']];
  var h='<div class="card"><h3>預言線</h3>神在事情發生以前先說出來，為要叫我們在事情成就的時候可以信。'+verseBox('賽 46:10')+'</div>';
  g.forEach(function(li,k){h+='<div class="eh"><b>'+T[k][0]+'</b><span>'+T[k][1]+'</span></div>'+rows(li)});
- app.innerHTML=h}
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\')">‹ 回到預言與應驗</button></div>';app.innerHTML=h}
+var PF='all';
+function pyr(y,c){return y==null?'':yshort({y:y,c:c,e:0})}
+function pfSet(g){PF=g;vProph();window.scrollTo(0,0)}
+function vProph(){if(arg==='line'){vProphLine();return}var P=META.proph||{g:[],l:[]},n=[0,0,0,0],h,ST3=['','✓ 已經應驗','◐ 正在應驗','○ 還要成就'];
+ P.l.forEach(function(p){n[p.s]++});
+ h='<div class="card"><h3>預言與應驗</h3>神在事情發生以前先說出來，為要叫我們在事情成就的時候可以信。'+verseBox('賽 46:10')+'<div class="pst"><span><b>'+n[1]+'</b>已經應驗</span><span><b>'+n[2]+'</b>正在應驗</span><span><b>'+n[3]+'</b>還要成就</span></div><div class="sub">這裡只列聖經自己指明應驗的，或歷史清楚可見的。點開每一則，預言和應驗的經文放在一起看。</div></div>';
+ h+='<div class="chips"><button class="chip'+(PF==='all'?' on':'')+'" onclick="pfSet(\'all\')">全部</button>'+P.g.map(function(g){return '<button class="chip'+(PF===g[0]?' on':'')+'" onclick="pfSet(\''+g[0]+'\')">'+esc(g[1])+'</button>'}).join('')+'</div>';
+ P.g.forEach(function(g){if(PF!=='all'&&PF!==g[0])return;var li=[];P.l.forEach(function(p,i){if(p.g===g[0])li.push(i)});if(!li.length)return;
+  h+='<div class="eh"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></div>';
+  li.forEach(function(i){var p=P.l[i];h+='<button class="ec pf s'+p.s+'" onclick="showPf('+i+')"><em>'+ST3[p.s]+(p.fy!=null&&p.s===1?' · '+pyr(p.fy,p.fc):'')+'</em><b>'+esc(p.t)+'</b><span>'+esc(VS[p.p[0]]?VS[p.p[0]].n:'')+(p.f&&VS[p.f]?' → '+esc(VS[p.f].n):'')+'</span></button>'})});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\',\'line\')">在年表上看預言線 ›</button></div>';app.innerHTML=h}
+function showPf(i){var L=(META.proph||{l:[]}).l,p=L[i];if(!p)return;
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub">'+['','✓ 已經應驗','◐ 正在應驗','○ 還要成就'][p.s]+'</div><h3>'+esc(p.t)+'</h3>';
+ h+='<div class="pfl"><b>先說的話</b>'+(p.py!=null?'<i>'+pyr(p.py,p.pc)+'</i>':'')+'</div>'+p.p.map(vsBox).join('');
+ h+='<div class="pfl g"><b>'+(p.s===1?'後來成就的事':(p.s===2?'正在成就的事':'我們所等候的'))+'</b>'+(p.fy!=null&&p.s===1?'<i>'+pyr(p.fy,p.fc)+'</i>':'')+'</div>'+(p.f?vsBox(p.f):'')+'<p>'+esc(p.n)+'</p>';
+ h+='<div class="acts">'+(i>0?'<button class="btn o" onclick="showPf('+(i-1)+')">‹ 上一則</button>':'')+(p.fy!=null&&p.s===1?'<button class="btn g" onclick="shut();go(\'year\','+p.fy+')">看那一年</button>':'')+(i<L.length-1?'<button class="btn o" onclick="showPf('+(i+1)+')">下一則 ›</button>':'')+'</div>';
+ sheet(h);try{$('sheet').scrollTop=0}catch(e){}}
 /* ── 主題線 ── */
 var UIX={};
 function vTheme(){var T=(META.themes||[])[+arg];if(!T){go('eras');return}var us=T.u.filter(function(id){return UIX[id]});
