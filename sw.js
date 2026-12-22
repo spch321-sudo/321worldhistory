@@ -1,4 +1,4 @@
-var V='wh321-1.0.202612230438';
+var V='wh321-1.0.202612230449';
 var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json','data/maps.json','data/u01.json','data/u02.json','data/u03.json','data/u04.json','data/u05.json','data/u06.json','data/u07.json','data/u08.json','data/u09.json','data/u10.json','data/u11.json','data/u12.json','manifest.json','icon-192.png','img/cover-tc.jpg'];
 function NK(u){var p=u.pathname,m;if(p.slice(-1)==='/')p+='index.html';m=p.match(/\/(sc|en)\/(index|manual)\.html$/);if(m)return m[1]+'/'+m[2]+'.html';return /manual\.html$/.test(p)?'manual.html':'index.html'}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});

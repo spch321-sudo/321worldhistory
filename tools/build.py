@@ -137,16 +137,27 @@ def gulie(o, skip=()):
     if isinstance(o, tuple): return tuple(gulie(x, skip) for x in o)
     if isinstance(o, dict): return dict((k, (v if k in skip else gulie(v, skip))) for k, v in o.items())
     return o
-def gulie_unit(u):
-    st = u.get('story') or []; done = set(); out = []
+# 只在聖經相關的段落加註：經文一律加；聖經時代（時代一至七）主線、以色列線、預言線的故事與年表加；
+# 世界線的故事、時代八以後的故事、沒有經文出處的世界大事，要那一段文字本身提到聖經的人、事、地才加（BIBLEMARK）。
+BIBLEMARK = re.compile(r'聖經|經上|先知|以色列|猶太|耶和華|耶穌|基督|保羅|使徒|門徒|福音|但以理|以賽亞|耶利米|以西結|以斯拉|尼希米|亞伯拉罕|聖殿|耶路撒冷|被擄|歸回|（[^（）]{1,8}\d+:\d+')
+def gulie_need(o, skip=()):
+    if isinstance(o, str): return _gl1(o) if BIBLEMARK.search(o) else o.replace('撒瑪利亞', '撒馬利亞')
+    if isinstance(o, list): return [gulie_need(x, skip) for x in o]
+    if isinstance(o, tuple): return tuple(gulie_need(x, skip) for x in o)
+    if isinstance(o, dict): return dict((k, (v if k in skip else gulie_need(v, skip))) for k, v in o.items())
+    return o
+def gulie_unit(u, era=1):
+    strict = u.get('k') == 'w' or era >= 8
+    st = [p.replace('撒瑪利亞', '撒馬利亞') for p in (u.get('story') or [])]; done = set(); out = []
+    # 世界線或時代八以後的故事：某個名字要有一段同時提到它和聖經的人事地，才在全篇第一次出現的地方加註
+    ok = set(a for a, b, sc in GLOSS if sc != 'v' and (not strict or any(_glfind(p, a) >= 0 and BIBLEMARK.search(p) for p in st)))
     for p in st:
-        p = p.replace('撒瑪利亞', '撒馬利亞')
         for a, b, sc in GLOSS:
-            if sc == 'v' or a in done: continue
+            if a not in ok or a in done: continue
             p, hit = _glput(p, a, b)
             if hit: done.add(a)
         out.append(p)
-    v = gulie(u, skip=('story', 'id', 'refs', 'k'))
+    v = (gulie_need if strict else gulie)(u, skip=('story', 'id', 'refs', 'k'))
     v['story'] = out
     return v
 def getref(r):
@@ -260,7 +271,7 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range'], 'rf': u['refs']})
         n = sum(len(x) for x in u['story'])
         print(u['id'], u['t'], '故事', n, '字')
-    us[:] = [gulie_unit(u) for u in us]
+    us[:] = [gulie_unit(u, en) for u in us]
     json.dump(us, open(ROOT + '/data/u%02d.json' % en, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 for r in ('太 24:36', '賽 46:10', '但 2:21', '賽 40:15', '啟 11:15', '但 2:44'): getref(r)
@@ -374,8 +385,11 @@ def _say():
 SAYROWS, SAYJS = _say()
 meta = {'say': SAYROWS, 'names': NAMEROWS, 'proph': {'g': [[g[0], g[1], g[2]] for g in PGROUPS], 'l': PROPH}, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
-meta = gulie(meta, skip=('say', 'names', 'units', 'v'))
-events[:] = gulie(events, skip=('r',))
+_td = meta['today']; _er = meta['eras']
+meta = gulie(meta, skip=('say', 'names', 'units', 'v', 'today', 'eras'))
+meta['today'] = dict((k, [(gulie(list(t)) if BIBLEMARK.search(str(t[2]) + str(t[3])) else list(t)) for t in v]) for k, v in _td.items())
+meta['eras'] = gulie_need(_er)
+events[:] = [(gulie(e, skip=('r',)) if (e.get('r') or (e['l'] in 'mip' and e['e'] <= 7) or BIBLEMARK.search(e['t'] + e.get('n', ''))) else gulie_need(e, skip=('r',))) for e in events]
 for _k in list(VERSES): VERSES[_k] = dict(VERSES[_k], t=_gl1(VERSES[_k]['t'], True))
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
