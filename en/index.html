@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 World History">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612220959">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612221000">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612220959"></script>
-<script src="../bgm321.js?v=1.0.202612220959"></script>
+<script src="../tts321.js?v=1.0.202612221000"></script>
+<script src="../bgm321.js?v=1.0.202612221000"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220959',KEY='wh321';
+var APPVER='1.0.202612221000',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfillment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -366,7 +366,7 @@ function showP(i){var p=META.people[i],u=UIX[p[6]];
 var UNITS=[];
 function wrapMs(){var root=$('read');UNITS=[];if(!root||!window.TTS321)return;enWrap(root);try{UNITS=TTS321.fromDOM(root,{sel:'p,h3',punct:'.!?'})}catch(e){}
  root.onclick=function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ms'))hlPanel(t.getAttribute('data-s'))}}
-function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\s*\d+\.$/.test(buf)||/(^|[\s(“‘])([A-Z]|Dr|St|Mr|Mrs|Ms|Rev|Jr|Sr|vs)$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}
+function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if((nx&&/[a-z]/.test(nx))||(ch==='.'&&(/^\s*\d+\.$/.test(buf)||/(^|[\s(“‘])([A-Z]|Dr|St|Mr|Mrs|Ms|Rev|Jr|Sr|vs)$/.test(buf.slice(0,-1)))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}
 function hlOf(){var id='en:'+UCUR.id;return ST.hl[id]||(ST.hl[id]={})}
 function paintHl(){var o=hlOf(),els=document.querySelectorAll('#read .ms'),i,s,r;for(i=0;i<els.length;i++){s=els[i].getAttribute('data-s');r=o[s];els[i].className='ms'+(r?(' hl-'+r.c+(r.n?' hasn':'')):'')}}
 function msText(s){var el=document.querySelector('#read .ms[data-s="'+s+'"]');return el?el.textContent:''}
