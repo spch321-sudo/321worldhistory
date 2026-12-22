@@ -1,0 +1,170 @@
+[
+[
+"function hlOf(){var id=UCUR.id;",
+"function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\\s*\\d+\\.$/.test(buf)||/(^|[\\s(“‘])[A-Z]$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}\nfunction hlOf(){var id=UCUR.id;"
+],
+[
+"UNITS=[];if(!root||!window.TTS321)return;try{",
+"UNITS=[];if(!root||!window.TTS321)return;enWrap(root);try{"
+],
+[
+"+(ch?' 第 '+ch+' 章':'')+' 的背景</small>",
+"+(ch?' '+ch:'')+': background</small>"
+],
+[
+"placeholder=\"章\"",
+"placeholder=\"Ch.\""
+],
+[
+"onclick=\"refGo()\">看</button>",
+"onclick=\"refGo()\">Go</button>"
+],
+[
+"<button class=\"btn\" onclick=\"location.href=\\'manual.html\\'\">📘 使用手冊</button>",
+""
+],
+[
+"esc(v.t)+'<small>'",
+"esc(v.t)+' <small>'"
+],
+[
+"function y1(y){return y<0?'主前 '+(-y):(y<1000?'主後 '+y:''+y)}",
+"function y1(y){return y<0?(-y)+' BC':(y<1000?'AD '+y:''+y)}\nfunction eSpan(a,b){return a<0&&b<0?(-a)+'–'+(-b)+' BC':(a<0?(-a)+' BC–AD '+b:(a<1000?'AD ':'')+a+'–'+b)}"
+],
+[
+"function yr(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'年代不詳');var s=y1(ev.y);if(ev.z!=null)s+='–'+(ev.z<0?(-ev.z):ev.z);s+=' 年';if(ev.c===1)s='約'+s;return s}",
+"function yr(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?'Primeval':'Date unknown');var s=ev.z!=null?eSpan(ev.y,ev.z):y1(ev.y);if(ev.c===1)s='c. '+s;return s}"
+],
+[
+"function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'？');var s=(ev.c===1?'約':'')+(ev.y<0?'前'+(-ev.y):(ev.y<1000?'後'+ev.y:ev.y));if(ev.z!=null)s+='–'+(ev.z<0?-ev.z:ev.z);return s+(ev.c===2?'？':'')}",
+"function yshort(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?'Primeval':'?');return yr(ev)+(ev.c===2?'?':'')}"
+],
+[
+"function tdName(k){var a=k.split('-');return (+a[0])+' 月 '+(+a[1])+' 日'}",
+"function tdName(k){var a=k.split('-');return (+a[1])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+a[0]-1]}"
+],
+[
+"function tdYl(y){return y<0?'主前 '+(-y)+' 年':'主後 '+y+' 年'}",
+"function tdYl(y){return y1(y)}"
+],
+[
+"function cWrap(c,t,w){var out=[],ln='',i,ch,no='，。、；：！？」』）》';t=String(t);for(i=0;i<t.length;i++){ch=t.charAt(i);if(c.measureText(ln+ch).width>w&&ln&&no.indexOf(ch)<0){out.push(ln);ln=ch}else ln+=ch}if(ln)out.push(ln);return out}",
+"function cWrap(c,t,w){var out=[],ln='',ws=String(t).split(' '),i,x;for(i=0;i<ws.length;i++){x=ln?ln+' '+ws[i]:ws[i];if(c.measureText(x).width>w&&ln){out.push(ln);ln=ws[i]}else ln=x}if(ln)out.push(ln);return out}"
+],
+[
+"第 '+(i+1)+' 站，共 '+n+' 站'",
+"Stop '+(i+1)+' of '+n+''"
+],
+[
+"(Math.abs(p[6])<100||p[6]<0?'約 ':'')",
+"(Math.abs(p[6])<100||p[6]<0?'c. ':'')"
+],
+[
+"· 距今 '+tdAgo(t[0])+' 年</div>",
+"· '+tdAgo(t[0])+' years ago</div>"
+],
+[
+"<em>存在 '+eDur(e[2],e[3])+' 年</em>",
+"<em>Lasted '+eDur(e[2],e[3])+' years</em>"
+],
+[
+"<small>'+tdYl(e[2]).replace(' 年','')+' – '+tdYl(e[3])+'</small>",
+"<small>'+eSpan(e[2],e[3])+'</small>"
+],
+[
+"tdYl(e[1]).replace(' 年','')+' – '+((e[1]<0)!==(e[2]<0)?tdYl(e[2]):(e[2]<0?'主前 ':'')+Math.abs(e[2])+' 年')+' · 共 '+eDur(e[1],e[2])+' 年</small>'",
+"eSpan(e[1],e[2])+' · '+eDur(e[1],e[2])+' years</small>'"
+],
+[
+"'+esc(e[1])+' · '+tdYl(e[2]).replace(' 年','')+' – '+tdYl(e[3])+' · 存在 '+eDur(e[2],e[3])+' 年</div>",
+"'+eSpan(e[2],e[3])+' · lasted '+eDur(e[2],e[3])+' years</div>"
+],
+[
+">前後 '+s+' 年</button>",
+">± '+s+' years</button>"
+],
+[
+"'<h3>'+y1(y)+' 年前後</h3>'",
+"'<h3>Around '+y1(y)+'</h3>'"
+],
+[
+"<em>'+m.pts.length+' 站</em>",
+"<em>'+m.pts.length+' stops</em>"
+],
+[
+"function hlOf(){var id=UCUR.id;",
+"function hlOf(){var id='en:'+UCUR.id;"
+],
+[
+"punct:'。！？；'",
+"punct:'.!?'"
+],
+[
+"function ttsClean(t){t=String(t==null?'':t);try{t=TTS321.stripOriginal(t)}catch(e){}\n t=t.replace(/[「」『』《》【】]/g,'').replace(/321/g,'三二一').replace(/主前 ?(\\d+)/g,'主前$1').replace(/[—─–]+/g,'，');\n try{t=REF321.speak(t)}catch(e){}return t}",
+"function ttsClean(t){t=String(t==null?'':t).replace(/[“”‘’]/g,'').replace(/\\s*[—–]\\s*/g,', ');try{t=REF321.speak(t)}catch(e){}return t}"
+],
+[
+"REF321.init({lang:'tc'})",
+"REF321.init({lang:'en'})"
+],
+[
+"voices:{xc:{name:'zh-CN-Xiaochen:DragonHDLatestNeural',label:'曉辰'},tw:{name:'zh-TW-YunJheNeural',label:'雲哲'},cn:{name:'zh-CN-Yunfan:DragonHDLatestNeural',label:'雲帆'}},\n  defaultVoice:'xc',lang:'zh-TW',say:say,script:'tc',",
+"voices:{andrew:{name:'en-US-AndrewMultilingualNeural',label:'Andrew'},ava:{name:'en-US-AvaMultilingualNeural',label:'Ava'},ryan:{name:'en-GB-RyanNeural',label:'Ryan'}},\n  defaultVoice:'andrew',lang:'en-US',say:[],chunk:{punct:'.!?\\n',min:220,max:520},"
+],
+[
+"settings:{get:function(){return ST.tts},save:save}",
+"settings:{get:function(){return ST.ttsen||(ST.ttsen={})},save:save}"
+],
+[
+"[['xc','曉辰'],['tw','雲哲'],['cn','雲帆']]",
+"[['andrew','Andrew'],['ava','Ava'],['ryan','Ryan']]"
+],
+[
+"media:{artist:'國度321空中團契',album:'321世界歷史',",
+"media:{artist:'Kingdom 321 Air Fellowship',album:'321 World History',"
+],
+[
+"語言 · Language",
+"Language"
+],
+[
+"在 321教會歷史 深入學習",
+"Go deeper in 321 Church History"
+],
+[
+"321世界歷史 · 我的畫線",
+"321 World History · My highlights"
+],
+[
+"【321世界歷史】",
+"[321 World History]"
+],
+[
+"321世界歷史",
+"321 World History"
+],
+[
+"321教會歷史",
+"321 Church History"
+],
+[
+"321 亮光",
+"321 Light"
+],
+[
+"LN[t[1]][0]+'線 · '",
+"LN[t[1]][0]+' · '"
+],
+[
+"LN[p[4]][0]+'線 · '",
+"LN[p[4]][0]+' · '"
+],
+[
+"+' 位）</button>",
+"+')</button>"
+],
+[
+"</head>",
+"<style>#read p,.unit p,.one,.card,blockquote{text-align:left!important;hyphens:auto}</style></head>"
+]
+]

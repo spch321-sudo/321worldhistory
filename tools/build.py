@@ -274,7 +274,7 @@ json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensur
 open(ROOT + '/version.json', 'w').write('{"v":"%s"}' % VER)
 tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@', VER)
 ufiles = ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))
-open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGBTN@@', '简').replace('@@LANGURL@@', 'sc/'))
+open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGS@@', '[["繁體中文",null],["简体中文","sc/"],["English","en/"]]'))
 open(ROOT + '/sw.js', 'w', encoding='utf-8').write(open(ROOT + '/tools/sw.js', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ufiles))
 # ── 簡體版：整份資料與介面用 OpenCC（只轉字，見 tools/sc321.py）轉換，放在 sc/ ──
 try:
@@ -300,7 +300,7 @@ try:
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [SCU.get(u['id'], u) for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
         dump(os.path.basename(f), us)
-    h = cc.convert(tpl).replace('@@LANGBTN@@', '繁').replace('@@LANGURL@@', '../')
+    h = cc.convert(tpl).replace('@@LANGS@@', '[["繁體中文","../"],["简体中文",null],["English","../en/"]]')
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
                  ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
@@ -315,6 +315,7 @@ try:
     print('簡體版', len(m2['units']), '篇')
 except ImportError:
     print('!! 沒有 opencc，略過簡體版（pip install opencc-python-reimplemented）')
+exec(open(ROOT + '/tools/en_build.py', encoding='utf-8').read())
 from collections import Counter
 print('版本', VER, '事件', len(events), dict(Counter(e['l'] for e in events)), '經文', len(VERSES))
 print('各時代', sorted(Counter(e['e'] for e in events).items()))

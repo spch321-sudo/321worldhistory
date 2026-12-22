@@ -14,3 +14,11 @@
 ## 歷史地圖
 
 內容在 `src/maps_src.py`。海岸線取自 Natural Earth（公有領域，經 npm 套件 world-atlas），由 `tools/mapland.py` 產生後存成 `src/mapland.json`；只有改了地圖範圍才需要重跑。不使用任何線上地圖服務，離線也能看。
+
+## 英文版（en/）
+
+- 介面：`src/en/ui.tsv`（中文→英文）與 `src/en/patch.json`（語序不同的地方直接換程式片段）。
+- 短文字（時代、年表、人物、今天、帝國、地圖）：`src/en/A–G.zh` 與 `.en` 逐行對照。中文改了，對應的英文那一行也要改。
+- 故事：`src/en/uNN.txt`，譯好一個時代放一個檔；還沒譯的時代，英文版只顯示年表。
+- 經文：World English Bible（公有領域），建置時從 `WEB321` 指定的資料夾讀 `bible.en.*.json`（取自 321互動聖經）；找不到就略過英文版、保留原有的 en/。
+- 英文版的句子切分、畫線紀錄（鍵名加 `en:`）與朗讀聲音都和中文版分開。

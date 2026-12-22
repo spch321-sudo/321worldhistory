@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界歷史">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612220814">
+<link rel="stylesheet" href="spk.css?v=1.0.202612220835">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -101,7 +101,7 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </style>
 </head>
 <body>
-<div id="top"><h1 id="ttl">321世界歷史</h1><button onclick="go('search')" aria-label="搜尋">🔍</button><button onclick="fsz()" aria-label="字級">Aa</button><button onclick="swLang()" aria-label="語言">简</button></div>
+<div id="top"><h1 id="ttl">321世界歷史</h1><button onclick="go('search')" aria-label="搜尋">🔍</button><button onclick="fsz()" aria-label="字級">Aa</button><button onclick="swLang()" aria-label="語言">🌐</button></div>
 <div id="app"></div>
 <div id="nav">
 <button data-t="river" onclick="go('river')"><b>🌊</b>長河</button>
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612220814"></script>
-<script src="bgm321.js?v=1.0.202612220814"></script>
+<script src="tts321.js?v=1.0.202612220835"></script>
+<script src="bgm321.js?v=1.0.202612220835"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220814',KEY='wh321';
+var APPVER='1.0.202612220835',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主軸','聖經與教會'],i:['以色列','以色列民族'],p:['預言','預言與應驗'],w:['世界','近東與西方'],e:['東方','中國與亞洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -159,7 +159,8 @@ function vRiver(){
 var RTGT=null;
 function toRiver(e,y){RTGT={e:e,y:y};ST.zoom=3;LO.split('').forEach(function(l){ST.on[l]=1});save();if(cur==='river')vRiver();else go('river')}
 function toTarget(tg){var el=null,i,ev;for(i=0;i<EV.length;i++){ev=EV[i];if(ev.e===tg.e&&(tg.y==null||(ev.y!=null&&ev.y>=tg.y))){el=$('ev'+ev.id);if(el)break}}if(!el)el=$('era'+tg.e);if(!el)return;var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.3));if(el.classList.contains('ev')){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},7000)}}
-function swLang(){location.href='sc/index.html'+(location.hash||'')}
+var LANGS=[["繁體中文",null],["简体中文","sc/"],["English","en/"]];
+function swLang(){sheet('<button class="x" onclick="shut()">✕</button><h3>語言 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+LANGS.map(function(l){return l[1]==null?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+l[1]+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
 function toJesus(){var ev=null,i;for(i=0;i<EV.length;i++)if(EV[i].t.indexOf('耶穌降生')===0){ev=EV[i];break}
  var el=ev&&$('ev'+ev.id);if(!el)el=$('era7');if(!el)return;
  var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.38));
@@ -423,7 +424,7 @@ function vTheme(){var T=(META.themes||[])[+arg];if(!T){go('eras');return}var us=
 /* ── 從經文進來 ── */
 function vRef(){var a=decodeURIComponent(arg||'').split('.'),bk=a[0]||'',ch=+a[1]||0,B=null,i,bs=META.books||[];
  for(i=0;i<bs.length;i++)if(bs[i][0]===bk)B=bs[i];
- var h='<div class="card"><h3>從經文進來</h3>讀到哪一卷書，就選哪一卷，看它在歷史長河的什麼地方。<div class="yi" style="margin-top:8px"><select id="rbk" style="flex:1"><option value="">選一卷書</option>'+bs.map(function(b,ix){return (ix===0?'<optgroup label="舊約">':'')+(ix===39?'</optgroup><optgroup label="新約">':'')+'<option value="'+b[0]+'"'+(b[0]===bk?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</optgroup></select><input id="rch" type="number" inputmode="numeric" min="1" placeholder="章" style="flex:0 0 4.5em" value="'+(ch||'')+'"><button class="btn g" onclick="refGo()">看</button></div></div>';
+ var h='<div class="card"><h3>從經文進來</h3>讀到哪一卷書，就選哪一卷，看它在歷史長河的什麼地方。<div class="yi" style="margin-top:8px"><select id="rbk" style="flex:1;min-width:0"><option value="">選一卷書</option>'+bs.map(function(b,ix){return (ix===0?'<optgroup label="舊約">':'')+(ix===39?'</optgroup><optgroup label="新約">':'')+'<option value="'+b[0]+'"'+(b[0]===bk?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</optgroup></select><input id="rch" type="number" inputmode="numeric" min="1" placeholder="章" style="flex:0 0 4.5em" value="'+(ch||'')+'"><button class="btn g" onclick="refGo()">看</button></div></div>';
  if(B){var E=META.eras[B[2]-1];
   h+='<div class="eh"><small>'+esc(B[1])+(ch?' 第 '+ch+' 章':'')+' 的背景</small><b>'+esc(E.t)+'</b><span>'+esc(B[4]||E.one)+'</span></div><div class="acts"><button class="btn g" onclick="toRiver('+B[2]+','+(B[3]==null?'null':B[3])+')">在長河上看這個時候</button><button class="btn o" onclick="go(\'era\','+B[2]+')">讀這個時代的故事</button></div>';
   var pre=bk+' ',cn=function(k){return +k.slice(pre.length).split(':')[0]};
