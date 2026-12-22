@@ -90,7 +90,8 @@ def _en_build():
         if os.path.basename(f) not in ufiles: os.remove(f)
     # 人物年代
     def pdate(s):
-        if s == '太初': return 'Primeval'
+        if s == '起初': return 'Creation'
+        if s == '上古': return 'Primeval'
         if s == '士師時代': return 'Time of the Judges'
         pre = ''
         if s.startswith('傳統說'): pre += 'trad. '; s = s[3:]

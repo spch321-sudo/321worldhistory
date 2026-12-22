@@ -32,12 +32,12 @@
   "function y1(y){return y<0?(-y)+' BC':(y<1000?'AD '+y:''+y)}\nfunction eSpan(a,b){return a<0&&b<0?(-a)+'–'+(-b)+' BC':(a<0?(-a)+' BC–AD '+b:(a<1000?'AD ':'')+a+'–'+b)}"
  ],
  [
-  "function yr(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'年代不詳');var s=y1(ev.y);if(ev.z!=null)s+='–'+(ev.z<0?(-ev.z):ev.z);s+=' 年';if(ev.c===1)s='約'+s;return s}",
-  "function yr(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?'Primeval':'Date unknown');var s=ev.z!=null?eSpan(ev.y,ev.z):y1(ev.y);if(ev.c===1)s='c. '+s;return s}"
+  "function yr(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?(ev.o<=3?'起初':'上古'):'年代不詳');var s=y1(ev.y);if(ev.z!=null)s+='–'+(ev.z<0?(-ev.z):ev.z);s+=' 年';if(ev.c===1)s='約'+s;return s}",
+  "function yr(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?(ev.o<=3?'Creation':'Primeval'):'Date unknown');var s=ev.z!=null?eSpan(ev.y,ev.z):y1(ev.y);if(ev.c===1)s='c. '+s;return s}"
  ],
  [
-  "function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?'太初':'？');var s=(ev.c===1?'約':'')+(ev.y<0?'前'+(-ev.y):(ev.y<1000?'後'+ev.y:ev.y));if(ev.z!=null)s+='–'+(ev.z<0?-ev.z:ev.z);return s+(ev.c===2?'？':'')}",
-  "function yshort(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?'Primeval':'?');return yr(ev)+(ev.c===2?'?':'')}"
+  "function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?(ev.o<=3?'起初':'上古'):'？');var s=(ev.c===1?'約':'')+(ev.y<0?'主前'+(-ev.y):(ev.y<1000?'主後'+ev.y:ev.y));if(ev.z!=null)s+='–'+(ev.z<0?-ev.z:ev.z);return s+(ev.c===2?'？':'')}",
+  "function yshort(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?(ev.o<=3?'Creation':'Primeval'):'?');return yr(ev)+(ev.c===2?'?':'')}"
  ],
  [
   "function tdName(k){var a=k.split('-');return (+a[0])+' 月 '+(+a[1])+' 日'}",
