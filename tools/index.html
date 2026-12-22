@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nav button b{font-size:24px;font-weight:400}
 #nav button.on{color:var(--gold);font-weight:700}
 .pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
+.nmt{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:10px 0}.nmt th,.nmt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95em}.nmt th{background:var(--navy);color:#fff;font-size:.85em}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
 .chip.on{background:var(--c,var(--gold));color:#fff}
@@ -136,10 +137,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'將來':(ev.e===1?(ev.o<=3?'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':(cur==='say'?'me':cur));
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':((cur==='say'||cur==='names')?'me':cur));
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay,names:vNames}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -396,6 +397,7 @@ function speak(from){if(!ttsInit()){toast('朗讀模組還沒載入，請稍候�
  var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'。！？；'});if(!us.length)return;
  var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
  try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('朗讀沒有成功：'+e.message)}}
+function vNames(){var L=META.names||[],h='<div class="card"><h3>譯名對照表</h3><p class="sub">App 裡的經文用的是新式譯名。許多弟兄姊妹熟悉的是和合本原來的名字，所以在這些名字後面加了括號註明，例如「塞魯士（古列）」。每一段只在第一次出現時加註。</p></div><table class="nmt"><tr><th>App 裡的名字</th><th>和合本原來的名字</th><th>說明</th></tr>'+L.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[3])+(r[2]==='v'?'（只在經文裡加註）':'')+'</td></tr>'}).join('')+'</table><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>';app.innerHTML=h}
 /* ── 專名發音表（試聽） ── */
 function vSay(){var L=META.say||[],h='<div class="card"><h3>專名發音表</h3><p class="sub">人名、地名和容易唸錯的詞，朗讀時照這張表的讀音。按「▶ 試聽」聽這個詞在句子裡怎麼唸；聽到不對的，請告訴帶領的同工。畫面上的字不會改，改的只是朗讀的聲音。</p></div>',c='',i,r;
  for(i=0;i<L.length;i++){r=L[i];if(r.c!==c){c=r.c;h+='<h3>'+esc(c)+'</h3>'}
@@ -480,7 +482,7 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>我的畫線（'+hs.length+'）</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">匯出我的畫線</button></div>':'<span class="sub">讀故事的時候，點任何一句就可以畫線、寫下領受。</span>')+'</div>';
  h+='<div class="card"><h3>設定</h3><p>字的大小</p><div class="chips">'+['標準','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>畫面</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">淺色</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">深色</button></div><p>朗讀的聲音</p><div class="chips">'+[['xc','曉辰'],['tw','雲哲'],['cn','雲帆']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>朗讀的速度</p><div class="chips">'+[[-2,'慢'],[0,'適中'],[2,'快']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 朗讀背景音樂</button></div></div>';
  h+='<div class="card"><h3>相關的 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321教會歷史</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321互動聖經</a></div></div>';
- h+='<div class="card"><h3>關於</h3>貴格會新埔教會 · 國度321空中團契<br><span class="sub">經文：和合本。年代採學界通用的說法；標「約」的是約略年代，標「？」的是學者有不同看法。發現錯誤，歡迎告訴我們。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手冊</button><button class="btn" onclick="go(\'say\')">🔊 專名發音表</button><button class="btn o" onclick="chkUpd(true)">檢查更新</button></div></div>';
+ h+='<div class="card"><h3>關於</h3>貴格會新埔教會 · 國度321空中團契<br><span class="sub">經文：和合本。年代採學界通用的說法；標「約」的是約略年代，標「？」的是學者有不同看法。發現錯誤，歡迎告訴我們。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手冊</button><button class="btn" onclick="go(\'say\')">🔊 專名發音表</button><button class="btn" onclick="go(\'names\')">📖 譯名對照表</button><button class="btn o" onclick="chkUpd(true)">檢查更新</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321世界歷史 · 我的畫線\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='【'+r.u+'】'+r.t+(r.n?'\n　✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'我的畫線',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('已複製')})}

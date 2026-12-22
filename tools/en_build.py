@@ -15,8 +15,9 @@ def _en_build():
     miss = []
     def tr(s):
         if not isinstance(s, str) or not CJK.search(s): return s
-        s = s.replace('（古列）', '').replace('（推羅）', '')
+        for _g in GLOSS: s = s.replace('（' + _g[1] + '）', '')
         if s in D: return D[s]
+        if s.replace('撒馬利亞', '撒瑪利亞') in D: return D[s.replace('撒馬利亞', '撒瑪利亞')]
         miss.append(s); return s
     # 經文
     wb = {}
@@ -126,7 +127,7 @@ def _en_build():
     m3['proph'] = {'g': [[g[0], g[3], g[4]] for g in PGROUPS], 'l': PROPH_EN}
     for p in m3['people']:
         if CJK.search(p[2]): miss.append('人物年代 ' + p[2])
-    m3.pop('say', None)
+    m3.pop('say', None); m3.pop('names', None)
     dump('meta.json', m3)
     dump('events.json', [dict(ev, t=tr(ev['t']), **({'n': tr(ev['n'])} if ev.get('n') else {})) for ev in events])
     dump('verses.json', VEN)
@@ -138,6 +139,7 @@ def _en_build():
     h = re.sub(r'/\*.*?\*/', '', tpl, flags=re.S)
     h = re.sub(r'WH_SAY=\[.*?\];', 'WH_SAY=[];', h, count=1, flags=re.S)   # 中文專名發音表不進英文版
     h = re.sub(r'function vSay\(\)\{.*?(?=function stopSpeak\(\)\{)', 'function vSay(){}\n', h, flags=re.S)
+    h = re.sub(r'function vNames\(\)\{.*?\n', 'function vNames(){}\n', h, count=1, flags=re.S)
     PATCH = json.load(open(ROOT + '/src/en/patch.json', encoding='utf-8'))
     for a, b in PATCH:
         if a not in h: print('!! 英文版樣板找不到', a[:60])

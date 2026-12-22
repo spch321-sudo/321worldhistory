@@ -104,12 +104,32 @@ def verse(b, c, v):
 REF = re.compile(r'^(\S+?) ?(\d+):(\d+)(?:-(\d+))?$')
 VERSES = {}; BAD = []
 # ── 塞魯士（古列）、泰爾（推羅）：經文資料用新標點和合本的譯名，後面加註傳統和合本的名字（要再加別的名字，加在 GLOSS）。每段文字只註第一次，一篇故事的正文也只註第一次 ──
-GLOSS = [('塞魯士', '古列'), ('泰爾', '推羅')]
-def _gl1(x):
-    for a, b in GLOSS:
-        i = x.find(a)
-        if i < 0 or x[i + len(a):i + len(a) + 1] == '（': continue
-        x = x[:i + len(a)] + '（' + b + '）' + x[i + len(a):]
+GLOSS = []; NAMEROWS = []
+for _ln in open(ROOT + '/src/names.txt', encoding='utf-8'):
+    _ln = _ln.strip()
+    if not _ln or _ln.startswith('#'): continue
+    _p = [x.strip() for x in _ln.split('|')]
+    if len(_p) != 4 or _p[2] not in ('a', 'v'): print('!! 譯名對照表格式', _ln[:30]); continue
+    GLOSS.append((_p[0], _p[1], _p[2])); NAMEROWS.append(_p)
+GLOSS.sort(key=lambda g: -len(g[0]))
+def _glfind(x, a):
+    # 找 a 第一次單獨出現的位置：不是更長名字的一部分
+    i = x.find(a)
+    while i >= 0:
+        if not any(len(g[0]) > len(a) and a in g[0] and any(x.startswith(g[0], j) for j in range(max(0, i - len(g[0])), i + 1) if j + len(g[0]) >= i + len(a)) for g in GLOSS): return i
+        i = x.find(a, i + 1)
+    return -1
+def _glput(x, a, b):
+    i = _glfind(x, a)
+    if i < 0: return x, False
+    j = i + len(a)
+    if x[j:j + 1] == '（': return x, True
+    return x[:j] + '（' + b + '）' + x[j:], True
+def _gl1(x, verse=False):
+    x = x.replace('撒瑪利亞', '撒馬利亞')   # 故事裡兩種寫法都有，統一成經文資料的寫法再加註
+    for a, b, sc in GLOSS:
+        if sc == 'v' and not verse: continue
+        x = _glput(x, a, b)[0]
     return x
 def gulie(o, skip=()):
     if isinstance(o, str): return _gl1(o)
@@ -120,11 +140,11 @@ def gulie(o, skip=()):
 def gulie_unit(u):
     st = u.get('story') or []; done = set(); out = []
     for p in st:
-        for a, b in GLOSS:
-            i = p.find(a)
-            if a in done or i < 0: continue
-            done.add(a)
-            if p[i + len(a):i + len(a) + 1] != '（': p = p[:i + len(a)] + '（' + b + '）' + p[i + len(a):]
+        p = p.replace('撒瑪利亞', '撒馬利亞')
+        for a, b, sc in GLOSS:
+            if sc == 'v' or a in done: continue
+            p, hit = _glput(p, a, b)
+            if hit: done.add(a)
         out.append(p)
     v = gulie(u, skip=('story', 'id', 'refs', 'k'))
     v['story'] = out
@@ -352,11 +372,11 @@ def _say():
     for a, b in rules: re.compile(a)
     return rows, js
 SAYROWS, SAYJS = _say()
-meta = {'say': SAYROWS, 'proph': {'g': [[g[0], g[1], g[2]] for g in PGROUPS], 'l': PROPH}, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+meta = {'say': SAYROWS, 'names': NAMEROWS, 'proph': {'g': [[g[0], g[1], g[2]] for g in PGROUPS], 'l': PROPH}, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
-meta = gulie(meta, skip=('say', 'units', 'v'))
+meta = gulie(meta, skip=('say', 'names', 'units', 'v'))
 events[:] = gulie(events, skip=('r',))
-for _k in list(VERSES): VERSES[_k] = dict(VERSES[_k], t=_gl1(VERSES[_k]['t']))
+for _k in list(VERSES): VERSES[_k] = dict(VERSES[_k], t=_gl1(VERSES[_k]['t'], True))
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

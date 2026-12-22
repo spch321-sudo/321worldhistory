@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 World History">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612222200">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612230438">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nav button b{font-size:24px;font-weight:400}
 #nav button.on{color:var(--gold);font-weight:700}
 .pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
+.nmt{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:10px 0}.nmt th,.nmt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95em}.nmt th{background:var(--navy);color:#fff;font-size:.85em}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
 .chip.on{background:var(--c,var(--gold));color:#fff}
@@ -113,11 +114,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612222200"></script>
-<script src="../bgm321.js?v=1.0.202612222200"></script>
+<script src="../tts321.js?v=1.0.202612230438"></script>
+<script src="../bgm321.js?v=1.0.202612230438"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612222200',KEY='wh321';
+var APPVER='1.0.202612230438',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfillment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -137,10 +138,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?(ev.o<=3?'
 
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':(cur==='say'?'me':cur));
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':((cur==='say'||cur==='names')?'me':cur));
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay,names:vNames}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -395,6 +396,7 @@ function speak(from){if(!ttsInit()){toast('The audio module has not loaded yet. 
  var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'.!?'});if(!us.length)return;
  var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
  try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('Audio failed: '+e.message)}}
+function vNames(){}
 
 function vSay(){}
 function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}

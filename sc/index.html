@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界历史">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612222200">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612230438">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #nav button b{font-size:24px;font-weight:400}
 #nav button.on{color:var(--gold);font-weight:700}
 .pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
+.nmt{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:10px 0}.nmt th,.nmt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95em}.nmt th{background:var(--navy);color:#fff;font-size:.85em}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
 .chip.on{background:var(--c,var(--gold));color:#fff}
@@ -113,11 +114,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612222200"></script>
-<script src="../bgm321.js?v=1.0.202612222200"></script>
+<script src="../tts321.js?v=1.0.202612230438"></script>
+<script src="../bgm321.js?v=1.0.202612230438"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612222200',KEY='wh321';
+var APPVER='1.0.202612230438',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主轴','圣经与教会'],i:['以色列','以色列民族'],p:['预言','预言与应验'],w:['世界','近东与西方'],e:['东方','中国与亚洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -136,10 +137,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'将来':(ev.e===1?(ev.o<=3?'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':(cur==='say'?'me':cur));
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':((cur==='say'||cur==='names')?'me':cur));
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay,names:vNames}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -396,6 +397,7 @@ function speak(from){if(!ttsInit()){toast('朗读模组还没载入，请稍候�
  var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'。！？；'});if(!us.length)return;
  var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
  try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('朗读没有成功：'+e.message)}}
+function vNames(){var L=META.names||[],h='<div class="card"><h3>译名对照表</h3><p class="sub">App 里的经文用的是新式译名。许多弟兄姊妹熟悉的是和合本原来的名字，所以在这些名字后面加了括号注明，例如「塞鲁士（古列）」。每一段只在第一次出现时加注。</p></div><table class="nmt"><tr><th>App 里的名字</th><th>和合本原来的名字</th><th>说明</th></tr>'+L.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[3])+(r[2]==='v'?'（只在经文里加注）':'')+'</td></tr>'}).join('')+'</table><div class="acts"><button class="btn o" onclick="go(\'me\')">‹ 回到我的</button></div>';app.innerHTML=h}
 /* ── 专名发音表（试听） ── */
 function vSay(){var L=META.say||[],h='<div class="card"><h3>专名发音表</h3><p class="sub">人名、地名和容易念错的词，朗读时照这张表的读音。按「▶ 试听」听这个词在句子里怎么念；听到不对的，请告诉带领的同工。画面上的字不会改，改的只是朗读的声音。</p></div>',c='',i,r;
  for(i=0;i<L.length;i++){r=L[i];if(r.c!==c){c=r.c;h+='<h3>'+esc(c)+'</h3>'}
@@ -480,7 +482,7 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>我的画线（'+hs.length+'）</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">汇出我的画线</button></div>':'<span class="sub">读故事的时候，点任何一句就可以画线、写下领受。</span>')+'</div>';
  h+='<div class="card"><h3>设置</h3><p>字的大小</p><div class="chips">'+['标准','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>画面</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">浅色</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">深色</button></div><p>朗读的声音</p><div class="chips">'+[['xc','晓辰'],['tw','云哲'],['cn','云帆']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>朗读的速度</p><div class="chips">'+[[-2,'慢'],[0,'适中'],[2,'快']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 朗读背景音乐</button></div></div>';
  h+='<div class="card"><h3>相关的 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321教会历史</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321互动圣经</a></div></div>';
- h+='<div class="card"><h3>关于</h3>贵格会新埔教会 · 国度321空中团契<br><span class="sub">经文：和合本。年代采学界通用的说法；标「约」的是约略年代，标「？」的是学者有不同看法。发现错误，欢迎告诉我们。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手册</button><button class="btn" onclick="go(\'say\')">🔊 专名发音表</button><button class="btn o" onclick="chkUpd(true)">检查更新</button></div></div>';
+ h+='<div class="card"><h3>关于</h3>贵格会新埔教会 · 国度321空中团契<br><span class="sub">经文：和合本。年代采学界通用的说法；标「约」的是约略年代，标「？」的是学者有不同看法。发现错误，欢迎告诉我们。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手册</button><button class="btn" onclick="go(\'say\')">🔊 专名发音表</button><button class="btn" onclick="go(\'names\')">📖 译名对照表</button><button class="btn o" onclick="chkUpd(true)">检查更新</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321世界历史 · 我的画线\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='【'+r.u+'】'+r.t+(r.n?'\n　✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'我的画线',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('已复制')})}
