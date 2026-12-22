@@ -21,7 +21,7 @@
  ],
  [
   "<button class=\"btn\" onclick=\"location.href=\\'manual.html\\'\">📘 使用手冊</button>",
-  ""
+  "<button class=\"btn\" onclick=\"location.href=\\'manual.html\\'\">📘 User guide</button>"
  ],
  [
   "esc(v.t)+'<small>'",

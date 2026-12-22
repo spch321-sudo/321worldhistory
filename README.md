@@ -21,4 +21,5 @@
 - 短文字（時代、年表、人物、今天、帝國、地圖）：`src/en/A–G.zh` 與 `.en` 逐行對照。中文改了，對應的英文那一行也要改。
 - 故事：`src/en/uNN.txt`，一個時代一個檔，十二個時代 121 篇已全部譯完（美式英文；321 專有名詞照 `src/en/glossary_en.json`）。段數、討論題數要和中文一致，建置時會檢查。
 - 經文：World English Bible（公有領域），建置時從 `WEB321` 指定的資料夾讀 `bible.en.*.json`（取自 321互動聖經）；找不到就略過英文版、保留原有的 en/。
+- 使用手冊：`python3 tools/manual_en.py` 產生 `en/manual.html`；截圖用 `python3 tools/manshots.py en`（先開 http.server 8765）。中文手冊改了，英文手冊要跟著改。
 - 英文版的句子切分、畫線紀錄（鍵名加 `en:`）與朗讀聲音都和中文版分開。

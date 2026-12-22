@@ -1,6 +1,6 @@
 var V='wh321-@@VER@@';
 var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json','data/maps.json',@@UFILES@@'manifest.json','icon-192.png','img/cover-tc.jpg'];
-function NK(u){var p=u.pathname;if(p.slice(-1)==='/')p+='index.html';if(/manual\.html$/.test(p))return /\/sc\/manual\.html$/.test(p)?'sc/manual.html':'manual.html';return /\/sc\/index\.html$/.test(p)?'sc/index.html':'index.html'}
+function NK(u){var p=u.pathname,m;if(p.slice(-1)==='/')p+='index.html';m=p.match(/\/(sc|en)\/(index|manual)\.html$/);if(m)return m[1]+'/'+m[2]+'.html';return /manual\.html$/.test(p)?'manual.html':'index.html'}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 World History">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612221000">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612221004">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612221000"></script>
-<script src="../bgm321.js?v=1.0.202612221000"></script>
+<script src="../tts321.js?v=1.0.202612221004"></script>
+<script src="../bgm321.js?v=1.0.202612221004"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612221000',KEY='wh321';
+var APPVER='1.0.202612221004',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfillment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -453,7 +453,7 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>My highlights ('+hs.length+')</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">Export my highlights</button></div>':'<span class="sub">While reading a story, tap any sentence to highlight it and write a note.</span>')+'</div>';
  h+='<div class="card"><h3>Settings</h3><p>Text size</p><div class="chips">'+['Standard','Large','Extra large'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>Display</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">Light</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">Dark</button></div><p>Voice</p><div class="chips">'+[['andrew','Andrew'],['ava','Ava'],['ryan','Ryan']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>Speed</p><div class="chips">'+[[-2,'Slow'],[0,'Medium'],[2,'Fast']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 Background music for listening</button></div></div>';
  h+='<div class="card"><h3>Related App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321 Church History</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321Interactive Bible</a></div></div>';
- h+='<div class="card"><h3>About</h3>Xinpu Friend Church · Kingdom 321 Air Fellowship<br><span class="sub">Scripture: World English Bible (public domain). Dates follow common scholarly usage; “c.” marks an approximate date and “?” one on which scholars differ. If you find a mistake, please tell us.<br>Version '+APPVER+'</span><div class="acts"><button class="btn o" onclick="chkUpd(true)">Check for updates</button></div></div>';
+ h+='<div class="card"><h3>About</h3>Xinpu Friend Church · Kingdom 321 Air Fellowship<br><span class="sub">Scripture: World English Bible (public domain). Dates follow common scholarly usage; “c.” marks an approximate date and “?” one on which scholars differ. If you find a mistake, please tell us.<br>Version '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 User guide</button><button class="btn o" onclick="chkUpd(true)">Check for updates</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321 World History · My highlights\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='['+r.u+']'+r.t+(r.n?'\n ✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'My highlights',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('Copied')})}
