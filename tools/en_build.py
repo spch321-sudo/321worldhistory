@@ -15,6 +15,7 @@ def _en_build():
     miss = []
     def tr(s):
         if not isinstance(s, str) or not CJK.search(s): return s
+        s = s.replace('（古列）', '')
         if s in D: return D[s]
         miss.append(s); return s
     # 經文

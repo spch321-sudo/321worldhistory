@@ -103,6 +103,25 @@ def verse(b, c, v):
     return clean(''.join(out)) if out else None
 REF = re.compile(r'^(\S+?) ?(\d+):(\d+)(?:-(\d+))?$')
 VERSES = {}; BAD = []
+# ── 塞魯士（古列）：經文資料用新標點和合本的「塞魯士」，後面加註傳統和合本的「古列」。每段文字只註第一次，一篇故事的正文也只註第一次 ──
+def _gl1(x):
+    i = x.find('塞魯士')
+    if i < 0 or x[i + 3:i + 4] == '（': return x
+    return x[:i + 3] + '（古列）' + x[i + 3:]
+def gulie(o, skip=()):
+    if isinstance(o, str): return _gl1(o)
+    if isinstance(o, list): return [gulie(x, skip) for x in o]
+    if isinstance(o, tuple): return tuple(gulie(x, skip) for x in o)
+    if isinstance(o, dict): return dict((k, (v if k in skip else gulie(v, skip))) for k, v in o.items())
+    return o
+def gulie_unit(u):
+    st = u.get('story') or []; done = False; out = []
+    for p in st:
+        if not done and '塞魯士' in p: p = _gl1(p); done = True
+        out.append(p)
+    v = gulie(u, skip=('story', 'id', 'refs', 'k'))
+    v['story'] = out
+    return v
 def getref(r):
     """回傳 (全名出處, 經文)；同時記進 VERSES"""
     m = REF.match(r.strip())
@@ -214,6 +233,7 @@ for f in sorted(glob.glob(ROOT + '/src/u*.json')):
         units_idx.append({'id': u['id'], 'e': en, 'k': u['k'], 't': u['t'], 'one': u['one'], 'r': u['range'], 'rf': u['refs']})
         n = sum(len(x) for x in u['story'])
         print(u['id'], u['t'], '故事', n, '字')
+    us[:] = [gulie_unit(u) for u in us]
     json.dump(us, open(ROOT + '/data/u%02d.json' % en, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 for r in ('太 24:36', '賽 46:10', '但 2:21', '賽 40:15', '啟 11:15', '但 2:44'): getref(r)
@@ -252,6 +272,7 @@ for m in MS.M:
                  'rv': [path(r) for r in m['rivers']], 'lk': [pj(a, b) + [round(rx * c_ * k_, 1), round(ry * k_, 1)] for a, b, rx, ry in m['lakes']],
                  'lb': [[t] + pj(a, b) for t, a, b in m['labels']], 'rt': [[l, nm, path(seq), d] for l, nm, seq, d in m['routes']],
                  'pts': pts, 'us': m['us'], 'tip': m['tip'], 'big': 1 if m['id'] in ('world', 'east') else 0})
+MAPS[:] = gulie(MAPS, skip=('id', 'land', 'rv', 'rt_', 'us'))
 json.dump(MAPS, open(ROOT + '/data/maps.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 EMP = {'s': [], 'e': [], 'l': []}
 for ln in open(ROOT + '/src/empires.txt', encoding='utf-8'):
@@ -326,6 +347,9 @@ def _say():
 SAYROWS, SAYJS = _say()
 meta = {'say': SAYROWS, 'proph': {'g': [[g[0], g[1], g[2]] for g in PGROUPS], 'l': PROPH}, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
+meta = gulie(meta, skip=('say', 'units', 'v'))
+events[:] = gulie(events, skip=('r',))
+for _k in list(VERSES): VERSES[_k] = dict(VERSES[_k], t=_gl1(VERSES[_k]['t']))
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -353,7 +377,7 @@ try:
         SCU[k] = u
     events_sc = [dict(ev, **SCO['events'][ev['t']]) if ev.get('t') in SCO['events'] else ev for ev in events]
     if sum(1 for ev in events if ev.get('t') in SCO['events']) != len(SCO['events']): print('!! 簡體事件對不上')
-    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [p[:5] + [SCO['people'].get(p[0], p[5])] + p[6:] for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
+    m2 = dict(meta); m2['units'] = [u for u in units_idx if u['id'] not in SC_SKIP]; m2['people'] = [gulie(list(p[:5]) + [SCO['people'].get(p[0], p[5])] + list(p[6:])) for p in PEOPLE if p[6] not in SC_SKIP]; m2['today'] = dict((k, [[t[0], t[1], t[2], t[3], '' if t[4] in SC_SKIP else t[4]] for t in v]) for k, v in TODAY.items())
     dump('meta.json', m2); dump('events.json', events_sc); dump('verses.json', VERSES); dump('maps.json', [dict(m, us=[u for u in m['us'] if u not in SC_SKIP]) for m in MAPS])
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [SCU.get(u['id'], u) for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
