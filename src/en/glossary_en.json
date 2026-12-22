@@ -19,5 +19,6 @@
   "用腦靠自己": "using our heads and relying on ourselves",
   "由內而外": "from the inside out",
   "焦點在耶穌": "The focus is on Jesus"
- }
+ },
+ "_style": "英文一律美式拼法與標點（句號、逗號放在引號內；日期寫 October 31）。經文用 World English Bible（公有領域）。譯完新的時代跑一次 python3 tools/en_us.py。"
 }

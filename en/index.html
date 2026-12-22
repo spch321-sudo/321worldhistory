@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 World History">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612220852">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612220931">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -112,13 +112,13 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612220852"></script>
-<script src="../bgm321.js?v=1.0.202612220852"></script>
+<script src="../tts321.js?v=1.0.202612220931"></script>
+<script src="../bgm321.js?v=1.0.202612220931"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612220852',KEY='wh321';
+var APPVER='1.0.202612220931',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
-var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfilment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
+var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfillment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
 var $=function(id){return document.getElementById(id)},app=$('app'),cur='',arg='';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -151,7 +151,7 @@ function togLine(l){ST.on[l]=ST.on[l]?0:1;save();var y=window.pageYOffset;route(
 function setZoom(z){ST.zoom=z;save();route()}
 
 function vRiver(){
- var h='<div class="bar">'+lineChips('togLine')+'<div class="chips">'+[['Major',1],['Key',2],['All',3]].map(function(z){return '<button class="chip'+(ST.zoom===z[1]?' on':'')+'" onclick="setZoom('+z[1]+')">'+z[0]+'</button>'}).join('')+'<button class="chip" onclick="toJesus()">✝ To the centre</button></div></div>';
+ var h='<div class="bar">'+lineChips('togLine')+'<div class="chips">'+[['Major',1],['Key',2],['All',3]].map(function(z){return '<button class="chip'+(ST.zoom===z[1]?' on':'')+'" onclick="setZoom('+z[1]+')">'+z[0]+'</button>'}).join('')+'<button class="chip" onclick="toJesus()">✝ To the center</button></div></div>';
  META.eras.forEach(function(E){
   var list=EV.filter(function(ev){return ev.e===E.n&&ST.on[ev.l]&&ev.i<=ST.zoom});
   h+='<div class="eh" id="era'+E.n+'" onclick="go(\'era\','+E.n+')"><small>'+(E.n<13?'Era '+E.n+' · ':'')+E.yr+'</small><b>'+E.t+' ›</b><span>'+E.one+'</span></div>'+rows(list)});
@@ -267,7 +267,7 @@ function cardMake(kick,title,sub,arr,name){var W=1080,P=64,F='"PingFang TC","Pin
   c.fillStyle='rgba(255,255,255,.7)';c.font='400 26px '+F;c.fillText('Xinpu Friend Church · Kingdom 321 Air Fellowship',P,y+108);break}
  CARD_NAME=name+'.jpg';CARD_BLOB=null;try{CARD_URL=cv.toDataURL('image/jpeg',.9)}catch(e){toast('This phone cannot make the image');return}
  try{var b=atob(CARD_URL.split(',')[1]),n=b.length,u8=new Uint8Array(n);while(n--)u8[n]=b.charCodeAt(n);CARD_BLOB=new Blob([u8],{type:'image/jpeg'})}catch(e2){}
- sheet('<button class="x" onclick="shut()">✕</button><h3>Done</h3><img src="'+CARD_URL+'" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"><div class="acts"><button class="btn g" onclick="cardShare()">Share</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CARD_URL+'" download="'+esc(CARD_NAME)+'">Save to phone</a></div><div class="sub">If nothing happens, press and hold the picture and choose “Save Image” or “Share”.</div>')}
+ sheet('<button class="x" onclick="shut()">✕</button><h3>Done</h3><img src="'+CARD_URL+'" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"><div class="acts"><button class="btn g" onclick="cardShare()">Share</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CARD_URL+'" download="'+esc(CARD_NAME)+'">Save to phone</a></div><div class="sub">If nothing happens, press and hold the picture and choose “Save Image” or “Share.”</div>')}
 function cardShare(){var f=null;try{if(CARD_BLOB&&window.File)f=new File([CARD_BLOB],CARD_NAME,{type:'image/jpeg'})}catch(e){}
  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'321 World History'})['catch'](function(){});return}
  toast('Press and hold the picture and choose “Share” or “Save Image”')}
@@ -278,7 +278,7 @@ function cardT(k){var it=(META.today||{})[k];if(!it)return;cardMake('On this day
 function p2(n){return (n<10?'0':'')+n}
 function tdKey(d){return p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 function tdDate(k){var a=k.split('-');return new Date(2024,+a[0]-1,+a[1])}
-function tdName(k){var a=k.split('-');return (+a[1])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+a[0]-1]}
+function tdName(k){var a=k.split('-');return ['January','February','March','April','May','June','July','August','September','October','November','December'][+a[0]-1]+' '+(+a[1])}
 function tdYl(y){return y1(y)}
 function tdAgo(y){var n=new Date().getFullYear();return y<0?n-y-1:n-y}
 function tdNear(k,dir){var T=META.today||{},d=tdDate(k),i;for(i=0;i<366;i++){d.setDate(d.getDate()+dir);if(T[tdKey(d)])return tdKey(d)}return null}
@@ -366,12 +366,12 @@ function showP(i){var p=META.people[i],u=UIX[p[6]];
 var UNITS=[];
 function wrapMs(){var root=$('read');UNITS=[];if(!root||!window.TTS321)return;enWrap(root);try{UNITS=TTS321.fromDOM(root,{sel:'p,h3',punct:'.!?'})}catch(e){}
  root.onclick=function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ms'))hlPanel(t.getAttribute('data-s'))}}
-function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\s*\d+\.$/.test(buf)||/(^|[\s(“‘])[A-Z]$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}
+function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\s*\d+\.$/.test(buf)||/(^|[\s(“‘])([A-Z]|Dr|St|Mr|Mrs|Ms|Rev|Jr|Sr|vs)$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}
 function hlOf(){var id='en:'+UCUR.id;return ST.hl[id]||(ST.hl[id]={})}
 function paintHl(){var o=hlOf(),els=document.querySelectorAll('#read .ms'),i,s,r;for(i=0;i<els.length;i++){s=els[i].getAttribute('data-s');r=o[s];els[i].className='ms'+(r?(' hl-'+r.c+(r.n?' hasn':'')):'')}}
 function msText(s){var el=document.querySelector('#read .ms[data-s="'+s+'"]');return el?el.textContent:''}
 function hlPanel(s){var o=hlOf(),r=o[s]||{},i,h='<button class="x" onclick="shut()">✕</button><h3>This sentence</h3><blockquote>'+esc(msText(s))+'</blockquote><div>';
- for(i=0;i<8;i++)h+='<button class="sw hl-'+i+'" aria-label="Colour'+(i+1)+'" onclick="hlSet(\''+s+'\','+i+')"></button>';
+ for(i=0;i<8;i++)h+='<button class="sw hl-'+i+'" aria-label="Color'+(i+1)+'" onclick="hlSet(\''+s+'\','+i+')"></button>';
  h+='</div><p class="sub">My notes</p><textarea id="hln" rows="3" placeholder="What is this sentence saying to me…">'+esc(r.n||'')+'</textarea><div class="acts"><button class="btn g" onclick="hlSet(\''+s+'\','+(r.c!=null?r.c:(ST.hlc||0))+')">Save</button><button class="btn" onclick="shut();speak('+(+s)+')">Listen from here</button>'+(o[s]?'<button class="btn o" onclick="hlDel(\''+s+'\')">Remove highlight</button>':'')+'</div>';
  sheet(h)}
 function hlSet(s,c){var o=hlOf(),n=$('hln')?$('hln').value.replace(/^\s+|\s+$/g,''):'';o[s]={c:c,n:n,t:msText(s),u:UCUR.t,at:Date.now()};ST.hlc=c;save();paintHl();shut();toast('Highlighted')}
@@ -411,7 +411,7 @@ function yGo(){var v=parseInt($('yin').value,10);if(!v||v<1){toast('Please enter
 
 function vProph(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
  ps.forEach(function(ev){if(ev.e===13)g[2].push(ev);else if(ev.t.indexOf('Being fulfilled')===0)g[1].push(ev);else g[0].push(ev)});
- var T=[['Past: he spoke, and it was done','When the prophets spoke, these things had not yet happened. Listed here are fulfilments that Scripture itself points out, or that history plainly shows.'],['Present: being fulfilled','We are living while these words are being fulfilled.'],['Future: still to be fulfilled','What Scripture plainly says. The day and the order are not ours to fix for God.']];
+ var T=[['Past: he spoke, and it was done','When the prophets spoke, these things had not yet happened. Listed here are fulfillments that Scripture itself points out, or that history plainly shows.'],['Present: being fulfilled','We are living while these words are being fulfilled.'],['Future: still to be fulfilled','What Scripture plainly says. The day and the order are not ours to fix for God.']];
  var h='<div class="card"><h3>The prophecy line</h3>God says it before it happens, so that when it happens we may believe.'+verseBox('賽 46:10')+'</div>';
  g.forEach(function(li,k){h+='<div class="eh"><b>'+T[k][0]+'</b><span>'+T[k][1]+'</span></div>'+rows(li)});
  app.innerHTML=h}
@@ -443,7 +443,7 @@ function doSearch(){var q=$('q').value.replace(/^\s+|\s+$/g,''),h='';if(!q){$('s
  us.forEach(function(u){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>Story</em><b>'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'});
  (META.people||[]).forEach(function(p,i){if((p[0]+p[1]).toLowerCase().indexOf(q.toLowerCase())>=0)h+=pBtn(p,i)});
  var es=EV.filter(function(ev){return (ev.t+(ev.n||'')+(ev.r&&VS[ev.r]?VS[ev.r].n:'')).indexOf(q)>=0}).slice(0,80);
- h+=es.length?rows(es):((us.length||h)?'':'<div class="card sub">Nothing found for “'+esc(q)+'”. Try another word.</div>');$('sr').innerHTML=h}
+ h+=es.length?rows(es):((us.length||h)?'':'<div class="card sub">Nothing found for “'+esc(q)+'.” Try another word.</div>');$('sr').innerHTML=h}
 
 function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return ST.done[u.id]}).length,hs=[],id,s;
  for(id in ST.hl)for(s in ST.hl[id])hs.push({id:id,s:s,r:ST.hl[id][s]});hs.sort(function(a,b){return b.r.at-a.r.at});

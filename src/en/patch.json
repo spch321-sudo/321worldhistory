@@ -1,7 +1,7 @@
 [
 [
 "function hlOf(){var id=UCUR.id;",
-"function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\\s*\\d+\\.$/.test(buf)||/(^|[\\s(“‘])[A-Z]$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}\nfunction hlOf(){var id=UCUR.id;"
+"function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if(ch==='.'&&(/^\\s*\\d+\\.$/.test(buf)||/(^|[\\s(“‘])([A-Z]|Dr|St|Mr|Mrs|Ms|Rev|Jr|Sr|vs)$/.test(buf.slice(0,-1))||(nx&&/[a-z]/.test(nx))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}\nfunction hlOf(){var id=UCUR.id;"
 ],
 [
 "UNITS=[];if(!root||!window.TTS321)return;try{",
@@ -41,7 +41,7 @@
 ],
 [
 "function tdName(k){var a=k.split('-');return (+a[0])+' 月 '+(+a[1])+' 日'}",
-"function tdName(k){var a=k.split('-');return (+a[1])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+a[0]-1]}"
+"function tdName(k){var a=k.split('-');return ['January','February','March','April','May','June','July','August','September','October','November','December'][+a[0]-1]+' '+(+a[1])}"
 ],
 [
 "function tdYl(y){return y<0?'主前 '+(-y)+' 年':'主後 '+y+' 年'}",
