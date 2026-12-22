@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界历史">
 <meta property="og:image" content="../img/cover-sc.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612221004">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612221021">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -98,7 +98,7 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 .mst{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--line);background:none;color:inherit;padding:10px 2px}.mst i{flex:0 0 30px;height:30px;line-height:30px;border-radius:50%;background:#0f1c4d;color:#fff;text-align:center;font-style:normal;font-weight:700}.mst.on i{background:var(--gold)}.mst.on b{color:var(--gold)}
 .medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.74em}.medals div{padding:8px 2px;border-radius:12px;background:var(--bg);opacity:.45}.medals div.on{opacity:1;background:#fff3cf;color:#5a4300}.medals b{display:block;font-size:2em;font-weight:400}
 @media(min-width:700px){.cs{grid-template-columns:repeat(5,1fr)}.cs .ev.lm{grid-column:1}.cs .ev.li{grid-column:2}.cs .ev.lp{grid-column:3}.cs .ev.lw{grid-column:4}.cs .ev.le{grid-column:5}}
-</style>
+.sayw{font-size:1.35em;font-weight:700}.sayz{font-size:1.15em;color:var(--gold,#b8860b);margin:4px 0}.sayx p{margin:8px 0}.tag{font-size:.6em;background:#0f1c4d;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle}</style>
 </head>
 <body>
 <div id="top"><h1 id="ttl">321世界历史</h1><button onclick="go('search')" aria-label="搜寻">🔍</button><button onclick="fsz()" aria-label="字级">Aa</button><button onclick="swLang()" aria-label="语言">🌐</button></div>
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612221004"></script>
-<script src="../bgm321.js?v=1.0.202612221004"></script>
+<script src="../tts321.js?v=1.0.202612221021"></script>
+<script src="../bgm321.js?v=1.0.202612221021"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612221004',KEY='wh321';
+var APPVER='1.0.202612221021',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主轴','圣经与教会'],i:['以色列','以色列民族'],p:['预言','预言与应验'],w:['世界','近东与西方'],e:['东方','中国与亚洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -135,10 +135,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'将来':(ev.e===1?'太初':'
 /* ── 路由 ── */
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':cur);
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':(cur==='say'?'me':cur));
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 /* ── 事件卡 ── */
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -375,25 +375,34 @@ function hlPanel(s){var o=hlOf(),r=o[s]||{},i,h='<button class="x" onclick="shut
 function hlSet(s,c){var o=hlOf(),n=$('hln')?$('hln').value.replace(/^\s+|\s+$/g,''):'';o[s]={c:c,n:n,t:msText(s),u:UCUR.t,at:Date.now()};ST.hlc=c;save();paintHl();shut();toast('已画线')}
 function hlDel(s){delete hlOf()[s];save();paintHl();shut()}
 /* ── 朗读 ── */
-var TTSOK=false,WH_SAY=[/* 本 App 专属读音：听过真人朗读、确认念错再补；格式 [/整词/g,'同音替代字'] */];
+var TTSOK=false,STD321='cn',VN321={xc:'zh-CN',cn:'zh-CN',tw:'zh-TW'},WH_SAY=[[/奥古斯都/g,'奥古斯督'],[/塞鲁士/g,'赛鲁士'],[/塞特/g,'赛特'],[/兰塞/g,'兰赛'],[/帖撒罗尼迦/g,'贴撒罗尼迦'],[/帖次勒/g,'贴次勒'],[/塞尔维特/g,'赛尔维特'],[/薄伽丘/g,'博加丘'],[/伽利略/g,'加利略'],[/刻卜勒/g,'刻补勒'],[/倪柝声/g,'倪唾声'],[/马偕/g,'马皆'],[/龟兹/g,'丘词'],[/月氏/g,'月支'],[/鸠摩罗什/g,'鸠摩罗时'],[/成吉思汗/g,'成吉思寒'],[/(^|[^头身])大汗/g,'$1大寒'],[/十三行/g,'十三航'],[/吉尔伽美什/g,'吉尔加美时'],[/同行(?=的学者|们)/g,'同航'],[/一行(?=大字|拉丁文|字)/g,'一航'],[/行家/g,'航家'],[/背着/g,'揹着'],[/背过鸭绿江/g,'揹过鸭绿江'],[/背上了恶名/g,'揹上了恶名'],[/(^|[^一这那几各某每种])种(?=地|田|甘蔗|植)/g,'$1众'],[/栽种/g,'栽众'],[/(挪亚|庄稼|拿去|话|印度)种(?=了|在|的)/g,'$1众'],[/看(?=管|门)/g,'刊'],[/([归偿退送交])还/g,'$1环'],[/(又|不动|钱|也|服，|服)还给/g,'$1环给'],[/可以还债/g,'可以环债'],[/去还钱/g,'去环钱'],[/(有的|罗马人|一队，)还给/g,'$1孩给'],[/曾(?=孙|祖)/g,'增'],[/星宿/g,'星秀'],[/(哀|哭)号/g,'$1豪'],[/大夫开的药方/g,'代夫开的药方'],[/重(?=抄|画|开了)/g,'虫'],[/归降/g,'归祥'],[/([经皮残古整全那几一四七多万])卷(?![起进入走])/g,'$1倦']];/* 本 App 的专名发音表，由 src/say.txt 产生，不要手改 */
 function ttsClean(t){t=String(t==null?'':t);try{t=TTS321.stripOriginal(t)}catch(e){}
  t=t.replace(/[「」『』《》【】]/g,'').replace(/321/g,'三二一').replace(/主前 ?(\d+)/g,'主前$1').replace(/[—─–]+/g,'，');
- try{t=REF321.speak(t)}catch(e){}return t}
+ try{t=REF321.speak(t)}catch(e){}
+ try{t=PRON321.fixDiff(t,STD321,VN321[ST.tts.voice]||'')}catch(e){}return t}
 function ttsInit(){if(TTSOK)return true;if(!window.TTS321)return false;
  try{REF321.init({lang:'sc'})}catch(e){}
- var say=[];try{say=PRON321.SHARED.concat(SAY321.rules({extra:WH_SAY}))}catch(e){try{say=SAY321.rules({extra:WH_SAY})}catch(e2){say=WH_SAY}}
+ var say=WH_SAY;try{say=WH_SAY.concat(PRON321.SHARED,SAY321.rules())}catch(e){try{say=WH_SAY.concat(SAY321.rules())}catch(e2){say=WH_SAY}}
  TTS321.init({worker:CFG.tts,db:'wh321_tts',
   voices:{xc:{name:'zh-CN-Xiaochen:DragonHDLatestNeural',label:'晓辰'},tw:{name:'zh-TW-YunJheNeural',label:'云哲'},cn:{name:'zh-CN-Yunfan:DragonHDLatestNeural',label:'云帆'}},
   defaultVoice:'xc',lang:'zh-CN',say:say,script:'sc',
   media:{artist:'国度321空中团契',album:'321世界历史',icon:'../icon-512.png'},
   settings:{get:function(){return ST.tts},save:save},clean:ttsClean,
   elFor:function(u){return u&&u.el?u.el:null},keyFor:function(u){return u&&u.key||''},bookmarkKey:'',
-  stillHere:function(sc){return cur==='u'&&(!sc||sc===arg)},toast:toast});
+  stillHere:function(sc){return cur==='say'||(cur==='u'&&(!sc||sc===arg))},toast:toast});
  TTSOK=true;return true}
 function speak(from){if(!ttsInit()){toast('朗读模组还没载入，请稍候再试');return}
  var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'。！？；'});if(!us.length)return;
  var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
  try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('朗读没有成功：'+e.message)}}
+/* ── 专名发音表（试听） ── */
+function vSay(){var L=META.say||[],h='<div class="card"><h3>专名发音表</h3><p class="sub">人名、地名和容易念错的词，朗读时照这张表的读音。按「▶ 试听」听这个词在句子里怎么念；听到不对的，请告诉带领的同工。画面上的字不会改，改的只是朗读的声音。</p></div>',c='',i,r;
+ for(i=0;i<L.length;i++){r=L[i];if(r.c!==c){c=r.c;h+='<h3>'+esc(c)+'</h3>'}
+  h+='<div class="card say"><div class="sayw">'+esc(r.w)+(r.to?' <span class="tag">已设置</span>':'')+'</div><div class="sayz">'+esc(r.z)+'</div><div class="sub">'+esc(r.p)+(r.n?'　'+esc(r.n):'')+'</div>'+(r.ex?'<div id="say'+i+'" class="sayx"><p>'+esc(r.ex)+'</p></div><div class="acts"><button class="btn o" onclick="sayTry('+i+')">▶ 试听</button></div>':'')+'</div>'}
+ $('app').innerHTML=h}
+function sayTry(i){if(!ttsInit()){toast('朗读模组还没载入，请稍候再试');return}var el=$('say'+i);if(!el)return;
+ try{TTS321.stop()}catch(e){}
+ try{var us=TTS321.fromDOM(el,{sel:'p',punct:'。！？；'});if(us.length)TTS321.play(us,{title:'专名发音表',scope:'say'})}catch(e){toast('朗读没有成功：'+e.message)}}
 function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}
 /* ── 那一年 ── */
 var QUICK=[['大卫作王',-1010],['但以理',-600],['孔子',-551],['亚历山大',-333],['秦始皇',-221],['耶稣降生',-5],['保罗',50],['尼西亚会议',325],['唐太宗',635],['马丁路德',1517],['马礼逊来华',1807],['和合本',1919]];
@@ -453,7 +462,7 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>我的画线（'+hs.length+'）</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">汇出我的画线</button></div>':'<span class="sub">读故事的时候，点任何一句就可以画线、写下领受。</span>')+'</div>';
  h+='<div class="card"><h3>设置</h3><p>字的大小</p><div class="chips">'+['标准','大','特大'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>画面</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">浅色</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">深色</button></div><p>朗读的声音</p><div class="chips">'+[['xc','晓辰'],['tw','云哲'],['cn','云帆']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>朗读的速度</p><div class="chips">'+[[-2,'慢'],[0,'适中'],[2,'快']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 朗读背景音乐</button></div></div>';
  h+='<div class="card"><h3>相关的 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321教会历史</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321互动圣经</a></div></div>';
- h+='<div class="card"><h3>关于</h3>贵格会新埔教会 · 国度321空中团契<br><span class="sub">经文：和合本。年代采学界通用的说法；标「约」的是约略年代，标「？」的是学者有不同看法。发现错误，欢迎告诉我们。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手册</button><button class="btn o" onclick="chkUpd(true)">检查更新</button></div></div>';
+ h+='<div class="card"><h3>关于</h3>贵格会新埔教会 · 国度321空中团契<br><span class="sub">经文：和合本。年代采学界通用的说法；标「约」的是约略年代，标「？」的是学者有不同看法。发现错误，欢迎告诉我们。<br>版本 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 使用手册</button><button class="btn" onclick="go(\'say\')">🔊 专名发音表</button><button class="btn o" onclick="chkUpd(true)">检查更新</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321世界历史 · 我的画线\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='【'+r.u+'】'+r.t+(r.n?'\n　✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'我的画线',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('已复制')})}

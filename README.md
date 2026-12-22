@@ -23,3 +23,10 @@
 - 經文：World English Bible（公有領域），建置時從 `WEB321` 指定的資料夾讀 `bible.en.*.json`（取自 321互動聖經）；找不到就略過英文版、保留原有的 en/。
 - 使用手冊：`python3 tools/manual_en.py` 產生 `en/manual.html`；截圖用 `python3 tools/manshots.py en`（先開 http.server 8765）。中文手冊改了，英文手冊要跟著改。
 - 英文版的句子切分、畫線紀錄（鍵名加 `en:`）與朗讀聲音都和中文版分開。
+
+## 專名發音表
+
+- 來源：`src/say.txt`。`T` 行是表（詞、注音、拼音、類、替代字、備註），`R` 行是要看上下文的規則。建置時產生 `WH_SAY`（朗讀規則）和 `meta.say`（App 裡「我的 → 專名發音表」的試聽頁）。
+- 順序：本 App 的專名表 → 共用的 `PRON321.SHARED` → `SAY321`。共用模組不要改。
+- 繁體版選了大陸口音的聲音（曉辰、雲帆），或簡體版選了臺灣口音的聲音（雲哲），會另外套兩岸讀音差異表（`PRON321.fixDiff`）。
+- 使用者回報唸錯：在 `src/say.txt` 加一行，重跑 `python3 tools/build.py`。英文版不用這張表。

@@ -100,7 +100,7 @@
   "punct:'.!?'"
  ],
  [
-  "function ttsClean(t){t=String(t==null?'':t);try{t=TTS321.stripOriginal(t)}catch(e){}\n t=t.replace(/[「」『』《》【】]/g,'').replace(/321/g,'三二一').replace(/主前 ?(\\d+)/g,'主前$1').replace(/[—─–]+/g,'，');\n try{t=REF321.speak(t)}catch(e){}return t}",
+  "function ttsClean(t){t=String(t==null?'':t);try{t=TTS321.stripOriginal(t)}catch(e){}\n t=t.replace(/[「」『』《》【】]/g,'').replace(/321/g,'三二一').replace(/主前 ?(\\d+)/g,'主前$1').replace(/[—─–]+/g,'，');\n try{t=REF321.speak(t)}catch(e){}\n try{t=PRON321.fixDiff(t,STD321,VN321[ST.tts.voice]||'')}catch(e){}return t}",
   "function ttsClean(t){t=String(t==null?'':t).replace(/[“”‘’]/g,'').replace(/\\s*[—–]\\s*/g,', ');try{t=REF321.speak(t)}catch(e){}return t}"
  ],
  [
@@ -166,5 +166,9 @@
  [
   "</head>",
   "<style>#read p,.unit p,.one,.card,blockquote{text-align:left!important;hyphens:auto}</style></head>"
+ ],
+ [
+  "<button class=\"btn\" onclick=\"go(\\'say\\')\">🔊 專名發音表</button>",
+  ""
  ]
 ]

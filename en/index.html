@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 World History">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612221004">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612221021">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -98,7 +98,7 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 .mst{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--line);background:none;color:inherit;padding:10px 2px}.mst i{flex:0 0 30px;height:30px;line-height:30px;border-radius:50%;background:#0f1c4d;color:#fff;text-align:center;font-style:normal;font-weight:700}.mst.on i{background:var(--gold)}.mst.on b{color:var(--gold)}
 .medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.74em}.medals div{padding:8px 2px;border-radius:12px;background:var(--bg);opacity:.45}.medals div.on{opacity:1;background:#fff3cf;color:#5a4300}.medals b{display:block;font-size:2em;font-weight:400}
 @media(min-width:700px){.cs{grid-template-columns:repeat(5,1fr)}.cs .ev.lm{grid-column:1}.cs .ev.li{grid-column:2}.cs .ev.lp{grid-column:3}.cs .ev.lw{grid-column:4}.cs .ev.le{grid-column:5}}
-</style>
+.sayw{font-size:1.35em;font-weight:700}.sayz{font-size:1.15em;color:var(--gold,#b8860b);margin:4px 0}.sayx p{margin:8px 0}.tag{font-size:.6em;background:#0f1c4d;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle}</style>
 <style>#read p,.unit p,.one,.card,blockquote{text-align:left!important;hyphens:auto}</style></head>
 <body>
 <div id="top"><h1 id="ttl">321 World History</h1><button onclick="go('search')" aria-label="Search">🔍</button><button onclick="fsz()" aria-label="Text size">Aa</button><button onclick="swLang()" aria-label="Language">🌐</button></div>
@@ -112,11 +112,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612221004"></script>
-<script src="../bgm321.js?v=1.0.202612221004"></script>
+<script src="../tts321.js?v=1.0.202612221021"></script>
+<script src="../bgm321.js?v=1.0.202612221021"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612221004',KEY='wh321';
+var APPVER='1.0.202612221021',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['Salvation','Bible and church'],i:['Israel','The people of Israel'],p:['Prophecy','Prophecy and fulfillment'],w:['World','Near East and the West'],e:['East','China and Asia']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -136,10 +136,10 @@ function yshort(ev){if(ev.y==null)return ev.e===13?'Future':(ev.e===1?'Primeval'
 
 function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
 function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
- var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':cur);
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':(cur==='say'?'me':cur));
  for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
  shut();window.scrollTo(0,0);
- ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap}[cur]||vRiver)()}
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay}[cur]||vRiver)()}
 window.addEventListener('hashchange',route);
 
 function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
@@ -377,23 +377,25 @@ function hlPanel(s){var o=hlOf(),r=o[s]||{},i,h='<button class="x" onclick="shut
 function hlSet(s,c){var o=hlOf(),n=$('hln')?$('hln').value.replace(/^\s+|\s+$/g,''):'';o[s]={c:c,n:n,t:msText(s),u:UCUR.t,at:Date.now()};ST.hlc=c;save();paintHl();shut();toast('Highlighted')}
 function hlDel(s){delete hlOf()[s];save();paintHl();shut()}
 
-var TTSOK=false,WH_SAY=[];
+var TTSOK=false,STD321='tw',VN321={xc:'zh-CN',cn:'zh-CN',tw:'zh-TW'},WH_SAY=[];
 function ttsClean(t){t=String(t==null?'':t).replace(/[“”‘’]/g,'').replace(/\s*[—–]\s*/g,', ');try{t=REF321.speak(t)}catch(e){}return t}
 function ttsInit(){if(TTSOK)return true;if(!window.TTS321)return false;
  try{REF321.init({lang:'en'})}catch(e){}
- var say=[];try{say=PRON321.SHARED.concat(SAY321.rules({extra:WH_SAY}))}catch(e){try{say=SAY321.rules({extra:WH_SAY})}catch(e2){say=WH_SAY}}
+ var say=WH_SAY;try{say=WH_SAY.concat(PRON321.SHARED,SAY321.rules())}catch(e){try{say=WH_SAY.concat(SAY321.rules())}catch(e2){say=WH_SAY}}
  TTS321.init({worker:CFG.tts,db:'wh321_tts',
   voices:{andrew:{name:'en-US-AndrewMultilingualNeural',label:'Andrew'},ava:{name:'en-US-AvaMultilingualNeural',label:'Ava'},ryan:{name:'en-GB-RyanNeural',label:'Ryan'}},
   defaultVoice:'andrew',lang:'en-US',say:[],chunk:{punct:'.!?\n',min:220,max:520},
   media:{artist:'Kingdom 321 Air Fellowship',album:'321 World History',icon:'../icon-512.png'},
   settings:{get:function(){return ST.ttsen||(ST.ttsen={})},save:save},clean:ttsClean,
   elFor:function(u){return u&&u.el?u.el:null},keyFor:function(u){return u&&u.key||''},bookmarkKey:'',
-  stillHere:function(sc){return cur==='u'&&(!sc||sc===arg)},toast:toast});
+  stillHere:function(sc){return cur==='say'||(cur==='u'&&(!sc||sc===arg))},toast:toast});
  TTSOK=true;return true}
 function speak(from){if(!ttsInit()){toast('The audio module has not loaded yet. Please try again in a moment.');return}
  var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'.!?'});if(!us.length)return;
  var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
  try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('Audio failed: '+e.message)}}
+
+function vSay(){}
 function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}
 
 var QUICK=[['David’s reign',-1010],['Daniel',-600],['Confucius',-551],['Alexander',-333],['Qin Shi Huang',-221],['Birth of Jesus',-5],['Paul',50],['Nicaea',325],['Tang Taizong',635],['Luther',1517],['Morrison',1807],['Union Version',1919]];

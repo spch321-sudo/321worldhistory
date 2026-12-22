@@ -266,13 +266,43 @@ for ln in open(ROOT + '/src/empires.txt', encoding='utf-8'):
     elif p[0] == 'L' and len(p) == 6:
         EMP['l'].append([p[1], int(p[2]), int(p[3]), p[4], p[5]])
     else: print('!! 帝國格式', ln)
-meta = {'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
+# ── 專名發音表：src/say.txt → 朗讀規則（WH_SAY）與試聽頁資料（meta.say） ──
+def _say():
+    rows, rules = [], []
+    alltxt = []
+    for fn in sorted(glob.glob(ROOT + '/src/u[0-9][0-9].json')):
+        for u in json.load(open(fn, encoding='utf-8')):
+            for k in ('story', 'discuss'): alltxt += u.get(k) or []
+            for k in ('one', 'god', 'light', 'ask', 'pray'): alltxt.append(u.get(k) or '')
+    sents = [x for p in alltxt for x in re.findall(r'[^。！？]+[。！？]?', re.sub(r'\{\{.*?\}\}', '', p)) if x.strip()]
+    def jsre(p): return '/' + p.replace('/', '\\/') + '/g'
+    def jss(t): return "'" + t.replace('\\', '\\\\').replace("'", "\\'") + "'"
+    for l in open(ROOT + '/src/say.txt', encoding='utf-8'):
+        l = l.rstrip('\n')
+        if not l or l[0] == '#': continue
+        p = l.split('|')
+        if p[0] == 'T':
+            w, zy, py, cat, to, note = (p[1:] + [''] * 6)[:6]
+            ex = next((x.strip() for x in sents if w in x and len(x) < 70), '') or next((x.strip() for x in sents if w in x), '')
+            rows.append({'w': w, 'z': zy, 'p': py, 'c': cat, 'to': to, 'n': note, 'ex': ex})
+            if len(p) > 8 and p[7]: rules.append(('|'.join(p[7:-1]), p[-1]))   # 自訂規則裡可以有 |
+            elif to: rules.append((re.escape(w), to))
+        elif p[0] == 'R':
+            # 規則裡的 | 是正規表示式的「或」，所以從右邊切
+            body = l[2:]; pat, to, why = body.rsplit('|', 2)
+            rules.append((pat, to))
+    rules.sort(key=lambda x: 0)   # 保留檔案裡的順序
+    js = '[' + ','.join('[%s,%s]' % (jsre(a), jss(b)) for a, b in rules) + ']'
+    for a, b in rules: re.compile(a)
+    return rows, js
+SAYROWS, SAYJS = _say()
+meta = {'say': SAYROWS, 'emp': EMP, 'today': TODAY, 'people': PEOPLE, 'themes': themes, 'books': books, 'v': VER, 'eras': [{'n': n, 't': t, 'yr': yr, 'one': one, 'open': OPEN[n]} for n, t, yr, one, a, z in ERAS], 'units': units_idx}
 os.makedirs(ROOT + '/data', exist_ok=True)
 json.dump(meta, open(ROOT + '/data/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(events, open(ROOT + '/data/events.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 open(ROOT + '/version.json', 'w').write('{"v":"%s"}' % VER)
-tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@', VER)
+tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@WHSAY@@', SAYJS)
 ufiles = ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))
 open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGS@@', '[["繁體中文",null],["简体中文","sc/"],["English","en/"]]'))
 open(ROOT + '/sw.js', 'w', encoding='utf-8').write(open(ROOT + '/tools/sw.js', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ufiles))
@@ -304,7 +334,7 @@ try:
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
                  ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
-                 ("register('sw.js')", "register('../sw.js')"), ("REF321.init({lang:'tc'})", "REF321.init({lang:'sc'})"), ("script:'tc'", "script:'sc'"), ("lang:'zh-TW'", "lang:'zh-CN'")]:
+                 ("register('sw.js')", "register('../sw.js')"), ("REF321.init({lang:'tc'})", "REF321.init({lang:'sc'})"), ("script:'tc'", "script:'sc'"), ("STD321='tw'", "STD321='cn'"), ("lang:'zh-TW'", "lang:'zh-CN'")]:
         if x not in h: print('!! 簡體版樣板找不到', x)
         h = h.replace(x, y)
     open(ROOT + '/sc/index.html', 'w', encoding='utf-8').write(h)

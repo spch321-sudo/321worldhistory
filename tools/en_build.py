@@ -123,6 +123,7 @@ def _en_build():
                  'l': [[tr(l[0]), l[1], l[2], l[3], tr(l[4])] for l in EMP['l']]}
     for p in m3['people']:
         if CJK.search(p[2]): miss.append('人物年代 ' + p[2])
+    m3.pop('say', None)
     dump('meta.json', m3)
     dump('events.json', [dict(ev, t=tr(ev['t']), **({'n': tr(ev['n'])} if ev.get('n') else {})) for ev in events])
     dump('verses.json', VEN)
@@ -132,6 +133,8 @@ def _en_build():
     if miss: print('!! 英文版還沒翻的短文字', len(miss), miss[:12])
     # 介面
     h = re.sub(r'/\*.*?\*/', '', tpl, flags=re.S)
+    h = re.sub(r'WH_SAY=\[.*?\];', 'WH_SAY=[];', h, count=1, flags=re.S)   # 中文專名發音表不進英文版
+    h = re.sub(r'function vSay\(\)\{.*?(?=function stopSpeak\(\)\{)', 'function vSay(){}\n', h, flags=re.S)
     PATCH = json.load(open(ROOT + '/src/en/patch.json', encoding='utf-8'))
     for a, b in PATCH:
         if a not in h: print('!! 英文版樣板找不到', a[:60])
