@@ -397,7 +397,20 @@ json.dump(VERSES, open(ROOT + '/data/verses.json', 'w', encoding='utf-8'), ensur
 open(ROOT + '/version.json', 'w').write('{"v":"%s"}' % VER)
 tpl = open(ROOT + '/tools/index.html', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@WHSAY@@', SAYJS)
 ufiles = ''.join("'data/u%02d.json'," % n for n in sorted(set(u['e'] for u in units_idx)))
-open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGS@@', '[["繁體中文",null],["简体中文","sc/"],["English","en/"]]'))
+# 語言選單：有翻譯好的語言才列出來（判斷方式見 tools/lang_build.py 的 _lang_ready）
+def _xready(L):
+    d = ROOT + '/src/' + L + '/'
+    return all(os.path.exists(d + f) for f in ['ui.tsv', 'books.tsv', 'proph.tsv'] + [g + '.txt' for g in 'ABCDEFG']) and len(glob.glob(d + 'parts/*.txt')) > 0
+def langs_json(cur):
+    ALL = [('繁體中文', ''), ('简体中文', 'sc'), ('English', 'en')] + [(n, c) for n, c in [('日本語', 'ja'), ('한국어', 'ko'), ('Bahasa Indonesia', 'id'), ('Cebuano', 'ceb')] if _xready(c)]
+    out = []
+    for n, c in ALL:
+        if c == cur: p = None
+        elif cur == '': p = c + '/'
+        else: p = '../' + (c + '/' if c else '')
+        out.append([n, p])
+    return json.dumps(out, ensure_ascii=False, separators=(',', ':'))
+open(ROOT + '/index.html', 'w', encoding='utf-8').write(tpl.replace('@@LANGS@@', langs_json('')))
 open(ROOT + '/sw.js', 'w', encoding='utf-8').write(open(ROOT + '/tools/sw.js', encoding='utf-8').read().replace('@@VER@@', VER).replace('@@UFILES@@', ufiles))
 # ── 簡體版：整份資料與介面用 OpenCC（只轉字，見 tools/sc321.py）轉換，放在 sc/ ──
 try:
@@ -423,7 +436,7 @@ try:
     for f in sorted(glob.glob(ROOT + '/data/u*.json')):
         us = [SCU.get(u['id'], u) for u in json.load(open(f, encoding='utf-8')) if u['id'] not in SC_SKIP]
         dump(os.path.basename(f), us)
-    h = cc.convert(tpl).replace('@@LANGS@@', '[["繁體中文","../"],["简体中文",null],["English","../en/"]]')
+    h = cc.convert(tpl).replace('@@LANGS@@', langs_json('sc'))
     for x, y in [('lang="zh-TW"', 'lang="zh-CN"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
                  ('img/cover-tc.jpg', '../img/cover-sc.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),
@@ -439,6 +452,7 @@ try:
 except ImportError:
     print('!! 沒有 opencc，略過簡體版（pip install opencc-python-reimplemented）')
 exec(open(ROOT + '/tools/en_build.py', encoding='utf-8').read())
+exec(open(ROOT + '/tools/lang_build.py', encoding='utf-8').read())
 from collections import Counter
 print('版本', VER, '事件', len(events), dict(Counter(e['l'] for e in events)), '經文', len(VERSES))
 print('各時代', sorted(Counter(e['e'] for e in events).items()))

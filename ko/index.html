@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>321 세계사</title>
+<meta name="description" content="성경과 교회사를 주축으로 이스라엘, 예언, 세계, 동방과 나란히 놓고, 인류 역사 속에서 일하신 하나님을 봅니다.">
+<meta name="theme-color" content="#0c1a46">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="321 세계사">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="321 세계사">
+<meta property="og:image" content="../img/cover-en.jpg">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612251710">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
+--m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
+--spk-bar-bottom:calc(66px + env(safe-area-inset-bottom));--spk-bar-bg:#0c1a46;--spk-bar-on:#f0c462;--spk-now:#ffe9a8;--spk-bar-z:55;--spk-bar-gap-right:60px}
+body.dark{--bg:#12141c;--card:#1c2030;--ink:#ece6da;--sub:#a79e90;--line:#2e3448;--m:#e0b64a;--i:#b08ae0;--p:#e57288;--w:#6fb1ea;--e:#5fc796;--spk-now:#6b5a22}
+body.fs1{--fs:22px}body.fs2{--fs:25px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer}
+#top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#top h1{font-size:20px;margin:0;flex:1;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;min-width:44px;height:44px;font-size:19px}
+#app{max-width:860px;margin:0 auto;padding:10px 12px calc(150px + env(safe-area-inset-bottom))}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;border:0;background:none;padding:7px 0 6px;font-size:13px;color:var(--sub);display:flex;flex-direction:column;align-items:center;line-height:1.3}
+#nav button b{font-size:24px;font-weight:400}
+#nav button.on{color:var(--gold);font-weight:700}
+.pst{display:flex;gap:8px;margin:10px 0}.pst span{flex:1;text-align:center;background:var(--bg);border-radius:12px;padding:8px 4px;font-size:.85em}.pst b{display:block;font-size:1.7em;color:var(--gold)}.ec.pf.s1{border-left-color:#2e7d32}.ec.pf.s3{border-left-color:#7a5cc0}.pfl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px;padding:6px 12px;border-radius:10px;background:var(--navy);color:#fff}.pfl.g{background:#2e7d32}.pfl i{font-style:normal;font-size:.85em;opacity:.9}
+.nmt{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;margin:10px 0}.nmt th,.nmt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.95em}.nmt th{background:var(--navy);color:#fff;font-size:.85em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{border:2px solid var(--c,var(--line));background:var(--card);border-radius:22px;padding:6px 14px;font-size:.84em;color:var(--c,var(--ink));min-height:42px}
+.chip.on{background:var(--c,var(--gold));color:#fff}
+.bar{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:30;background:var(--bg);padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.eh{margin:22px 0 8px;padding:10px 14px;border-radius:14px;background:var(--navy);color:#fff}
+.eh small{display:block;opacity:.8;font-size:.76em}
+.eh b{font-size:1.12em}
+.eh span{display:block;font-size:.86em;color:#f0d68a}
+.row{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);content-visibility:auto;contain-intrinsic-size:80px}
+.yr{flex:0 0 5.2em;font-size:.8em;color:var(--sub);font-weight:700;padding-top:8px;line-height:1.35}
+.cs{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ev{text-align:left;border:0;border-left:6px solid var(--c);background:var(--card);border-radius:10px;padding:8px 10px;font-size:.9em;line-height:1.45;box-shadow:0 1px 3px rgba(0,0,0,.08);width:100%}
+.ev i{display:block;font-style:normal;font-size:.72em;color:var(--c);font-weight:700}
+.ev.i1{font-weight:700}
+.ev.glow{animation:glow 1.6s ease-in-out 4;box-shadow:0 0 0 3px #f0c462,0 0 22px #f0c462}
+@keyframes glow{50%{box-shadow:0 0 0 6px #ffe9a8,0 0 34px #f0c462}}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h3{margin:0 0 6px;font-size:1.08em;color:var(--gold)}
+.ec{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:8px solid var(--gold)}
+.ec small{color:var(--sub);display:block;font-size:.78em}
+.ec b{font-size:1.1em}
+.ec span{display:block;font-size:.88em;color:var(--sub)}
+.ec em{float:right;font-style:normal;font-size:.76em;color:var(--gold);font-weight:700}
+.cmp{display:grid;gap:6px;margin:8px 0}
+.cmp div{border-left:6px solid var(--c);padding:4px 10px;background:var(--bg);border-radius:8px;font-size:.9em}
+.cmp div i{font-style:normal;font-weight:700;color:var(--c);font-size:.8em;display:block}
+.unit h2{font-size:1.4em;margin:8px 0 4px;line-height:1.35}
+.unit .one{font-size:1.06em;color:var(--gold);font-weight:700;margin:0 0 10px}
+.unit p{margin:.75em 0;text-align:justify}
+.unit h3{margin:1.5em 0 .2em;font-size:1.08em;color:var(--navy);border-left:6px solid var(--gold);padding-left:10px}
+body.dark .unit h3{color:#f0d68a}
+.unit .vs{border:0;background:none;color:var(--w);text-decoration:underline;padding:4px 0;margin-right:14px;font-size:.92em}
+.ms{cursor:pointer;border-radius:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{border:0;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;min-height:48px;font-size:.92em}
+.btn.g{background:var(--gold)}.btn.o{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+#ov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+#ov.on{display:flex}
+#sheet{background:var(--card);width:100%;max-width:640px;max-height:84vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{margin:0 0 4px;font-size:1.15em}
+#sheet .x{float:right;border:0;background:var(--line);border-radius:50%;width:40px;height:40px}
+#sheet blockquote{margin:10px 0;padding:8px 12px;border-left:5px solid var(--gold);background:var(--bg);border-radius:8px}
+#sheet blockquote small{display:block;color:var(--sub)}
+.sw{display:inline-block;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #999;margin:4px 6px 4px 0}
+textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.yi{display:flex;gap:8px;align-items:center}.yi select{width:auto}.yi input{flex:1;min-width:0}
+#toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:15px;z-index:99;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86vw}
+#toast.on{opacity:.94}
+#splash{position:fixed;inset:0;z-index:95;background:#0c1a46;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#fff;text-align:center}
+#splash img{width:min(78vw,420px);border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+#splash p{max-width:26em;font-size:18px;line-height:1.7}
+.sub{color:var(--sub);font-size:.86em}
+.hl-0{background:#ffe08a}.hl-1{background:#bfe8c8}.hl-2{background:#bcdcf7}.hl-3{background:#f9c9da}.hl-4{background:#dccbf5}.hl-5{background:#f3c0c0}.hl-6{background:#e4d3b8}.hl-7{background:#d5d5d5}
+body.dark .ms[class*=hl-]{color:#1a1a1a}
+.hasn{border-bottom:2px dashed var(--gold)}
+.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;min-height:52px}
+.qo.ok{border-color:#1e8a5a;background:#d9f2e4;color:#123}.qo.no{border-color:#b3324a;background:#f9dfe4;color:#123}
+.stt{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:3px 0;text-align:left;color:inherit}.stt i{flex:0 0 96px;display:flex;justify-content:center;gap:10px}.stt i u{display:block;text-decoration:none;box-shadow:inset 0 -6px 10px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.25)}.stt span{flex:1;border-bottom:1px dashed var(--line);padding:6px 0}.stt span b{display:block}.stt span small{color:var(--sub,#777)}
+.eb{position:relative;height:12px;background:var(--bg);border-radius:6px;margin:8px 0 2px;overflow:hidden}.eb u{position:absolute;top:0;bottom:0;border-radius:6px;min-width:4px}.eb s{position:absolute;top:0;bottom:0;left:44.44%;width:2px;background:var(--gold)}
+.mapw{border:2px solid var(--line);border-radius:14px;overflow:auto;-webkit-overflow-scrolling:touch;background:#cfe3ee}.mapw svg{display:block;width:100%;height:auto}.mapw.zm svg{width:220%}
+.mapw text{font-family:inherit;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.mapw .pn{font-size:16px;font-weight:700;fill:#1b2140}.mapw .ar{font-size:14px;fill:#6b7f8f;stroke-width:3px;font-style:italic}.mapw .nb{font-size:12px;font-weight:700;fill:#fff;stroke:none}.mapw g.pt{cursor:pointer}.mapw g.pt circle{fill:#0f1c4d;stroke:#fff;stroke-width:2}.mapw g.pt.on circle{fill:#b8860b;stroke:#fff;stroke-width:3}
+.mst{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--line);background:none;color:inherit;padding:10px 2px}.mst i{flex:0 0 30px;height:30px;line-height:30px;border-radius:50%;background:#0f1c4d;color:#fff;text-align:center;font-style:normal;font-weight:700}.mst.on i{background:var(--gold)}.mst.on b{color:var(--gold)}
+.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.74em}.medals div{padding:8px 2px;border-radius:12px;background:var(--bg);opacity:.45}.medals div.on{opacity:1;background:#fff3cf;color:#5a4300}.medals b{display:block;font-size:2em;font-weight:400}
+@media(min-width:700px){.cs{grid-template-columns:repeat(5,1fr)}.cs .ev.lm{grid-column:1}.cs .ev.li{grid-column:2}.cs .ev.lp{grid-column:3}.cs .ev.lw{grid-column:4}.cs .ev.le{grid-column:5}}
+.sayw{font-size:1.35em;font-weight:700}.sayz{font-size:1.15em;color:var(--gold,#b8860b);margin:4px 0}.sayx p{margin:8px 0}.tag{font-size:.6em;background:#0f1c4d;color:#fff;border-radius:8px;padding:2px 8px;vertical-align:middle}</style>
+<style>html,body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}.yr{flex:0 0 6.6em}#read p,.unit p,.one,.card,blockquote{text-align:left!important}</style></head>
+<body>
+<div id="top"><h1 id="ttl">321 세계사</h1><button onclick="go('search')" aria-label="검색">🔍</button><button onclick="fsz()" aria-label="글자 크기">Aa</button><button onclick="swLang()" aria-label="언어">🌐</button></div>
+<div id="app"></div>
+<div id="nav">
+<button data-t="river" onclick="go('river')"><b>🌊</b>긴 강</button>
+<button data-t="eras" onclick="go('eras')"><b>📜</b>시대</button>
+<button data-t="year" onclick="go('year')"><b>🗓</b>그해</button>
+<button data-t="proph" onclick="go('proph')"><b>🕊</b>예언</button>
+<button data-t="me" onclick="go('me')"><b>👤</b>나의</button>
+</div>
+<div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
+<div id="toast"></div>
+<script src="../tts321.js?v=1.0.202612251710"></script>
+<script src="../bgm321.js?v=1.0.202612251710"></script>
+<script>
+"use strict";
+var APPVER='1.0.202612251710',KEY='wh321';
+var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
+var LN={m:['구원','성경과 교회'],i:['이스라엘','이스라엘 민족'],p:['예언','예언과 성취'],w:['세계','근동과 서양'],e:['동방','중국과 아시아']},LO='mipwe';
+var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
+var $=function(id){return document.getElementById(id)},app=$('app'),cur='',arg='';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in o)ST[k]=o[k]}catch(e){}if(!ST.tts)ST.tts={human:1,voice:'xc',rate:0,follow:1};if(!ST.on)ST.on={m:1,i:1,p:1,w:1,e:1}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},2600)}
+function getj(u,cb){var x=new XMLHttpRequest();x.open('GET',u+'?v='+APPVER);x.onload=function(){try{cb(JSON.parse(x.responseText))}catch(e){cb(null)}};x.onerror=function(){cb(null)};x.send()}
+function skin(){document.body.className=(ST.dark?'dark ':'')+'fs'+(ST.fs||0);document.documentElement.setAttribute('data-dark',ST.dark?'1':'0')}
+function fsz(){ST.fs=((ST.fs||0)+1)%3;save();skin();toast(['표준 글씨','큰 글씨','아주 큰 글씨'][ST.fs])}
+
+function y1(y){return y<0?'주전 '+(-y)+'년':(y<1000?'주후 '+y+'년':y+'년')}
+function eSpan(a,b){return a<0&&b<0?'주전 '+(-a)+'–'+(-b)+'년':(a<0?'주전 '+(-a)+'년–주후 '+b+'년':(a<1000?'주후 ':'')+a+'–'+b+'년')}
+function yr(ev){if(ev.y==null)return ev.e===13?'미래':(ev.e===1?(ev.o<=3?'태초':'상고'):'연대 미상');var s=ev.z!=null?eSpan(ev.y,ev.z):y1(ev.y);if(ev.c===1)s='약 '+s;return s}
+function yshort(ev){if(ev.y==null)return ev.e===13?'미래':(ev.e===1?(ev.o<=3?'태초':'상고'):'?');return yr(ev)+(ev.c===2?'?':'')}
+
+function go(t,a){stopSpeak();location.hash='#/'+t+(a!=null?'/'+a:'')}
+function route(){var h=(location.hash||'#/river').replace(/^#\//,'').split('/');cur=h[0]||'river';arg=h[1]||'';
+ var bs=$('nav').getElementsByTagName('button'),i,tab=(cur==='era'||cur==='u'||cur==='theme'||cur==='people'||cur==='today'||cur==='emp'||cur==='maps'||cur==='map')?'eras':(cur==='ref'?'year':((cur==='say'||cur==='names')?'me':cur));
+ for(i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute('data-t')===tab?'on':'';
+ shut();window.scrollTo(0,0);
+ ({river:vRiver,eras:vEras,era:vEra,u:vUnit,year:vYear,proph:vProph,me:vMe,search:vSearch,theme:vTheme,ref:vRef,people:vPeople,today:vToday,emp:vEmp,maps:vMaps,map:vMap,say:vSay,names:vNames}[cur]||vRiver)()}
+window.addEventListener('hashchange',route);
+
+function evBtn(ev){return '<button class="ev l'+ev.l+' i'+ev.i+'" style="--c:var(--'+ev.l+')" id="ev'+ev.id+'" onclick="showEv('+ev.id+')"><i>'+LN[ev.l][0]+'</i>'+esc(ev.t)+'</button>'}
+function rows(list){var h='',k=null,buf='',i,ev,key;
+ function flush(){if(buf)h+='<div class="row"><div class="yr">'+k+'</div><div class="cs">'+buf+'</div></div>';buf=''}
+ for(i=0;i<list.length;i++){ev=list[i];key=yshort(ev);if(key!==k){flush();k=key}buf+=evBtn(ev)}flush();return h}
+function lineChips(fn){var h='<div class="chips">',i,l;for(i=0;i<LO.length;i++){l=LO[i];h+='<button class="chip'+(ST.on[l]?' on':'')+'" style="--c:var(--'+l+')" onclick="'+fn+'(\''+l+'\')">'+LN[l][0]+'</button>'}return h+'</div>'}
+function togLine(l){ST.on[l]=ST.on[l]?0:1;save();var y=window.pageYOffset;route();window.scrollTo(0,y)}
+function setZoom(z){ST.zoom=z;save();route()}
+
+function vRiver(){
+ var h='<div class="bar">'+lineChips('togLine')+'<div class="chips">'+[['큰일',1],['주요',2],['전체',3]].map(function(z){return '<button class="chip'+(ST.zoom===z[1]?' on':'')+'" onclick="setZoom('+z[1]+')">'+z[0]+'</button>'}).join('')+'<button class="chip" onclick="toJesus()">✝ 가운데로</button></div></div>';
+ META.eras.forEach(function(E){
+  var list=EV.filter(function(ev){return ev.e===E.n&&ST.on[ev.l]&&ev.i<=ST.zoom});
+  h+='<div class="eh" id="era'+E.n+'" onclick="go(\'era\','+E.n+')"><small>'+(E.n<13?'제 '+E.n+' 시대 · ':'')+E.yr+'</small><b>'+E.t+' ›</b><span>'+E.one+'</span></div>'+rows(list)});
+ app.innerHTML=h;
+ if(RTGT){vRiver.first=1;var tg=RTGT;RTGT=null;setTimeout(function(){toTarget(tg)},120)}else if(!vRiver.first){vRiver.first=1;setTimeout(toJesus,120)}}
+var RTGT=null;
+function toRiver(e,y){RTGT={e:e,y:y};ST.zoom=3;LO.split('').forEach(function(l){ST.on[l]=1});save();if(cur==='river')vRiver();else go('river')}
+function toTarget(tg){var el=null,i,ev;for(i=0;i<EV.length;i++){ev=EV[i];if(ev.e===tg.e&&(tg.y==null||(ev.y!=null&&ev.y>=tg.y))){el=$('ev'+ev.id);if(el)break}}if(!el)el=$('era'+tg.e);if(!el)return;var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.3));if(el.classList.contains('ev')){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},7000)}}
+var LANGS=[["繁體中文","../"],["简体中文","../sc/"],["English","../en/"],["日本語","../ja/"],["한국어",null],["Bahasa Indonesia","../id/"],["Cebuano","../ceb/"]];
+function swLang(){sheet('<button class="x" onclick="shut()">✕</button><h3>언어 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+LANGS.map(function(l){return l[1]==null?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+l[1]+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
+function toJesus(){var ev=null,i;for(i=0;i<EV.length;i++)if(EV[i].t.indexOf('예수님 탄생')===0){ev=EV[i];break}
+ var el=ev&&$('ev'+ev.id);if(!el)el=$('era7');if(!el)return;
+ var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.38));
+ if(el.classList.contains('ev')){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},7000)}
+ if(!ST.seen){ST.seen=1;save();toast('위로 밀면 오시기 전, 아래로 밀면 오신 후를 봅니다')}}
+
+function verseBox(k){var v=VS[k];if(!v)return '';return '<blockquote>'+esc(v.t)+' <small>'+esc(v.n)+'(개역한글)　<a href="'+CFG.bible+'#/books/'+v.b+'" target="_blank" rel="noopener">인터랙티브 성경에서 이 책 읽기 ›</a></small></blockquote>'}
+function unitFor(ev){var best=null;(META.units||[]).forEach(function(u){var d=UNR[u.id];if(u.e===ev.e&&d&&ev.y!=null&&ev.y>=d[0]&&ev.y<=d[1]&&u.k===ev.l&&!best)best=u});return best}
+var UNR={};
+function showEv(id){var ev=EV[id],u=unitFor(ev);
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub" style="color:var(--'+ev.l+');font-weight:700">'+LN[ev.l][0]+' 라인 · '+yr(ev)+'</div><h3>'+esc(ev.t)+'</h3>';
+ if(ev.n)h+='<p>'+esc(ev.n)+'</p>';
+ if(ev.c===2)h+='<p class="sub">이 연대는 학자마다 견해가 다릅니다.</p>';
+ if(ev.r)h+=verseBox(ev.r);
+ h+='<div class="acts">';
+ if(ev.y!=null)h+='<button class="btn" onclick="go(\'year\','+ev.y+')">그해의 세계 보기</button>';
+ if(u)h+='<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">이야기 읽기: '+esc(u.t)+'</button>';
+ h+='<button class="btn o" onclick="go(\'era\','+ev.e+')">'+esc(META.eras[ev.e-1].t)+'</button></div>';
+ sheet(h)}
+function sheet(h){$('sheet').innerHTML=h;$('ov').className='on'}
+function shut(){$('ov').className=''}
+
+function vEras(){var h='<div class="card"><h3>열두 시대, 하나의 이야기</h3>역사는 연대의 더미가 아니라 “그분의 이야기”입니다. 시대마다 그때 하나님이 하신 일을 말해 주는 한마디가 있습니다.</div>';
+ h=tdCard()+h;
+ h+='<div class="acts"><button class="btn" onclick="go(\'people\')">👤 인물 카드('+(META.people||[]).length+')</button><button class="btn" onclick="go(\'emp\')">🏛 제국의 흥망</button><button class="btn" onclick="go(\'maps\')">🗺 역사 지도</button></div>';
+ h+='<h3>다섯 가지 주제</h3><div class="sub">시대를 넘어 같은 주제의 이야기를 이어서 읽습니다.</div>';(META.themes||[]).forEach(function(T,i){var us=T.u.filter(function(id){return UIX[id]}),dn=us.filter(function(id){return ST.done[id]}).length;h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'theme\','+i+')"><em>'+dn+' / '+us.length+' </em><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></button>'});h+='<h3>열두 시대</h3>';
+ META.eras.forEach(function(E){var us=META.units.filter(function(u){return u.e===E.n}),dn=us.filter(function(u){return ST.done[u.id]}).length;
+  h+='<button class="ec" onclick="go(\'era\','+E.n+')"><em>'+(us.length?dn+' / '+us.length+' ':(E.n<13?'이야기 준비 중':''))+'</em><small>'+(E.n<13?'제 '+E.n+' 시대 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></button>'});
+ app.innerHTML=h}
+function cmpBox(arr){return '<div class="cmp">'+arr.map(function(a){return '<div style="--c:var(--'+a[0]+')"><i>'+LN[a[0]][0]+'</i>'+esc(a[1])+'</div>'}).join('')+'</div>'}
+function vEra(){var n=+arg||1,E=META.eras[n-1],us=META.units.filter(function(u){return u.e===n});
+ var KN={o:'개요',m:'주축',i:'이스라엘',w:'세계',e:'동방',g:'하나님의 손',p:'예언'};
+ var h='<div class="eh"><small>'+(n<13?'제 '+n+' 시대 · ':'')+E.yr+'</small><b>'+E.t+'</b><span>'+E.one+'</span></div>';
+ h+='<div class="card"><h3>같은 때</h3>'+cmpBox(E.open)+'<div class="acts"><button class="btn o" onclick="cardE('+n+')">🖼 이미지로 만들어 나누기</button></div></div>';
+ if(us.length){h+='<h3>이야기</h3>';us.forEach(function(u,i){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>'+(ST.done[u.id]?'✓ 읽음':KN[u.k])+'</em><b>'+(i+1)+' '+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'})}
+ else if(n<13)h+='<div class="card sub">이 시대의 이야기는 지금 쓰는 중이며, 업데이트를 통해 차례로 올라옵니다. 아래의 주요 연표는 지금 보실 수 있습니다.</div>';
+ else h+='<div class="card">성경은 주님이 반드시 다시 오신다고 분명히 말씀하지만, 그날은 알려 주지 않습니다. 여기에는 성경이 분명히 말씀한, 앞으로 이루어질 일만 실었고 순서를 정한 시간표는 두지 않았습니다. 일들의 차례에 대해서는 역대의 경건한 성도들이 서로 다르게 이해해 왔습니다.'+verseBox('太 24:36')+'</div>';
+ h+='<h3>주요 연표</h3>'+lineChips('togLine')+rows(EV.filter(function(ev){return ev.e===n&&ST.on[ev.l]}));
+ h+='<div class="acts">'+(n>1?'<button class="btn o" onclick="go(\'era\','+(n-1)+')">‹ 이전 시대</button>':'')+(n<13?'<button class="btn o" onclick="go(\'era\','+(n+1)+')">다음 시대 ›</button>':'')+'</div>';
+ app.innerHTML=h}
+
+var UCUR=null;
+function vUnit(){var id=arg,en=+id.split('-')[0];
+ if(!UN[en]){app.innerHTML='<p class="sub">불러오는 중…</p>';getj('data/u'+(en<10?'0':'')+en+'.json',function(d){if(!d){app.innerHTML='<div class="card">이 이야기는 아직 내려받지 않았습니다. 인터넷에 연결한 뒤 다시 해 보세요.</div>';return}UN[en]=d;vUnit()});return}
+ var us=UN[en],ix=-1,i;for(i=0;i<us.length;i++)if(us[i].id===id)ix=i;if(ix<0){go('era',en);return}
+ var u=us[ix];UCUR=u;
+ var near=EV.filter(function(ev){return ev.y!=null&&ev.y>=u.range[0]&&ev.y<=u.range[1]&&ev.i<=2&&ev.e===en}),by={},arr=[];
+ near.forEach(function(ev){(by[ev.l]=by[ev.l]||[]).push(ev)});
+ LO.split('').forEach(function(l){var b=by[l]||[],n=b.length;(n>3?[b[0],b[Math.floor((n-1)/2)],b[n-1]]:b).forEach(function(ev){arr.push([l,yshort(ev)+' '+ev.t])})});
+ var h='<div class="unit" id="unit"><div class="sub">'+esc(META.eras[en-1].t)+' · 제 '+(ix+1)+' </div><h2>'+esc(u.t)+'</h2><p class="one">'+esc(u.one)+'</p>';
+ h+='<div class="acts" data-noread><button class="btn g" onclick="speak()">▶ 이 이야기 듣기</button><button class="btn o" onclick="BGM321.open()">🎵 배경 음악</button></div>';
+ h+='<div class="card" data-noread><h3>같은 때</h3>'+cmpBox(arr)+'<div class="acts"><button class="btn o" onclick="cardU()">🖼 이미지로 만들어 나누기</button></div></div>';CARD_ARR=arr;
+ h+='<div id="read"><h3>이야기</h3>'+u.story.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
+ h+='<h3>하나님이 하신 일</h3><p>'+esc(u.god)+'</p>';
+ h+='<h3>321 빛</h3><p>'+esc(u.light)+'</p>';
+ h+='<h3>묵상</h3><p>'+esc(u.ask)+'</p>';
+ h+='<h3>소그룹 나눔</h3>'+u.discuss.map(function(q,i){return '<p>'+(i+1)+'. '+esc(q)+'</p>'}).join('');
+ h+='<h3>기도</h3><p>'+esc(u.pray)+'</p></div>';
+ h+='<h3>성경 말씀</h3><div>'+u.refs.map(function(k){return VS[k]?'<button class="vs" onclick="showVs(\''+k+'\')">'+esc(VS[k].n)+'</button>':''}).join('')+'</div>';
+ h+='<div class="acts"><button class="btn'+(ST.done[u.id]?' o':' g')+'" onclick="done1(\''+u.id+'\')">'+(ST.done[u.id]?'✓ 이미 읽음':'다 읽었어요, 체크하기')+'</button><button class="btn o" onclick="shareU()">나눔 질문 공유</button>'+(u.q&&u.q.length?'<button class="btn" onclick="quiz()">'+((ST.quiz||{})[u.id]!=null?'🏅 퀴즈 '+ST.quiz[u.id]+' / '+u.q.length+' · 다시 풀기':'✎ 퀴즈('+u.q.length+' 문제)')+'</button>':'')+'</div>';
+ h+='<div class="acts">'+(ix>0?'<button class="btn o" onclick="go(\'u\',\''+us[ix-1].id+'\')">‹ 이전 편</button>':'')+(ix<us.length-1?'<button class="btn" onclick="go(\'u\',\''+us[ix+1].id+'\')">다음 편: '+esc(us[ix+1].t)+' ›</button>':'<button class="btn" onclick="go(\'era\','+en+')">이 시대로 돌아가기</button>');
+ if(en>=7&&en<=12)h+='<a class="btn o" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CFG.hist+'" target="_blank" rel="noopener">321 교회사에서 더 깊이 배우기 ›</a>';
+ h+='</div></div>';
+ app.innerHTML=h;wrapMs();paintHl()}
+function done1(id){ST.done[id]=ST.done[id]?0:Date.now();save();var y=window.pageYOffset;vUnit();window.scrollTo(0,y)}
+function showVs(k){sheet('<button class="x" onclick="shut()">✕</button><h3>'+esc(VS[k].n)+'</h3>'+verseBox(k))}
+function shareU(){var u=UCUR,t='[321 세계사]'+u.t+'\n'+u.one+'\n\n소그룹 나눔:\n'+u.discuss.map(function(q,i){return (i+1)+'. '+q}).join('\n')+'\n\n'+location.href;
+ if(navigator.share){navigator.share({title:'321 세계사',text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('복사했습니다. 소그룹 대화방에 붙여 넣으세요')})}else toast('이 기기에서는 공유할 수 없습니다')}
+
+var QZ=null;
+function quiz(){var u=UCUR;if(!u||!u.q||!u.q.length)return;stopSpeak();QZ={i:0,ok:0,n:u.q.length};qShow()}
+function qShow(){var u=UCUR,q=u.q[QZ.i],o=[[q[1],1],[q[2],0],[q[3],0]],j,k,t;
+ for(j=o.length-1;j>0;j--){k=Math.floor(Math.random()*(j+1));t=o[j];o[j]=o[k];o[k]=t}
+ QZ.o=o;QZ.done=0;
+ sheet('<button class="x" onclick="shut()">✕</button><div class="sub">퀴즈 · 제 '+(QZ.i+1)+' / '+QZ.n+' </div><h3 style="margin:8px 0 12px">'+esc(q[0])+'</h3>'+o.map(function(x,ix){return '<button class="qo" id="qo'+ix+'" onclick="qPick('+ix+')">'+esc(x[0])+'</button>'}).join('')+'<div id="qnx"></div>')}
+function qPick(ix){if(QZ.done)return;QZ.done=1;var i,good=QZ.o[ix][1];if(good)QZ.ok++;
+ for(i=0;i<QZ.o.length;i++){if(QZ.o[i][1])$('qo'+i).className='qo ok';else if(i===ix)$('qo'+i).className='qo no'}
+ $('qnx').innerHTML='<p style="font-weight:700;color:'+(good?'#1e8a5a':'#b3324a')+'">'+(good?'정답입니다!':'정답은 초록색으로 표시했습니다.')+'</p><div class="acts"><button class="btn g" onclick="qNext()">'+(QZ.i+1<QZ.n?'다음 문제':'결과 보기')+'</button></div>'}
+function qNext(){QZ.i++;if(QZ.i<QZ.n){qShow();return}
+ var u=UCUR,pass=QZ.ok>=QZ.n-1;if(!ST.quiz)ST.quiz={};if(ST.quiz[u.id]==null||QZ.ok>ST.quiz[u.id])ST.quiz[u.id]=QZ.ok;if(pass&&!ST.done[u.id])ST.done[u.id]=Date.now();save();
+ var en=+u.id.split('-')[0],all=eraPassed(en);
+ sheet('<button class="x" onclick="shut();vUnit()">✕</button><div style="text-align:center"><div style="font-size:64px">'+(pass?'🏅':'📖')+'</div><h3>정답 '+QZ.ok+' / '+QZ.n+' </h3><p>'+(pass?'통과했습니다! 이 이야기를 잘 읽으셨습니다.':'이야기를 한 번 더 읽고 다시 해 보세요. 꼭 할 수 있습니다.')+'</p>'+(pass&&all?'<p style="font-weight:700;color:var(--gold)">You passed every story in “'+esc(META.eras[en-1].t)+'” 시대의 이야기를 모두 통과하여 시대 메달을 받았습니다!</p>':'')+'<div class="acts" style="justify-content:center">'+(pass?'':'<button class="btn" onclick="quiz()">다시 풀기</button>')+'<button class="btn g" onclick="shut();vUnit()">확인</button></div></div>')}
+function qPassed(id){var u=UIX[id],n=5;return (ST.quiz||{})[id]!=null&&ST.quiz[id]>=n-1}
+function eraPassed(en){var us=META.units.filter(function(u){return u.e===en});return us.length>0&&us.every(function(u){return qPassed(u.id)})}
+
+var CARD_ARR=[],CARD_URL='',CARD_BLOB=null,CARD_NAME='',LCOL={m:'#b8860b',i:'#7b4bb3',p:'#b3324a',w:'#1f6fb5',e:'#1e8a5a'};
+function cWrap(c,t,w){var out=[],ln='',ws=String(t).split(' '),i,x;for(i=0;i<ws.length;i++){x=ln?ln+' '+ws[i]:ws[i];if(c.measureText(x).width>w&&ln){out.push(ln);ln=ws[i]}else ln=x}if(ln)out.push(ln);return out}
+function cRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
+function cardMake(kick,title,sub,arr,name){var W=1080,P=64,F='"PingFang TC","PingFang SC","Noto Sans TC","Noto Sans SC","Microsoft JhengHei","Microsoft YaHei",sans-serif',cv=document.createElement('canvas'),c,pass,y,H=1080,FH=250,i,ls,g,bh,rows,nr;
+ for(pass=0;pass<2;pass++){cv.width=W;cv.height=H;c=cv.getContext('2d');c.textBaseline='top';
+  g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1640');g.addColorStop(1,'#1c2f78');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#f0d68a';c.font='700 38px '+F;c.fillText(kick,P,P);c.fillRect(P,P+58,96,6);y=P+92;
+  c.fillStyle='#fff';c.font='700 68px '+F;ls=cWrap(c,title,W-P*2);for(i=0;i<ls.length;i++){c.fillText(ls[i],P,y);y+=88}
+  if(sub){y+=6;c.fillStyle='#f0d68a';c.font='400 38px '+F;ls=cWrap(c,sub,W-P*2);for(i=0;i<ls.length&&i<4;i++){c.fillText(ls[i],P,y);y+=56}}
+  y+=30;
+  arr.forEach(function(r){c.font='500 42px '+F;rows=cWrap(c,r[1],W-P*2-76);c.font='400 32px '+F;nr=r[2]?cWrap(c,r[2],W-P*2-76):[];bh=70+rows.length*60+nr.length*46+(nr.length?10:0)+22;
+   c.fillStyle='#fbf7ee';cRR(c,P,y,W-P*2,bh,22);c.fill();c.fillStyle=LCOL[r[0]]||'#b8860b';cRR(c,P,y,16,bh,8);c.fill();
+   c.font='700 32px '+F;c.fillText(LN[r[0]]?LN[r[0]][0]:'',P+44,y+22);
+   c.fillStyle='#1b2140';c.font='500 42px '+F;for(i=0;i<rows.length;i++)c.fillText(rows[i],P+44,y+70+i*60);c.fillStyle='#5b6078';c.font='400 32px '+F;for(i=0;i<nr.length;i++)c.fillText(nr[i],P+44,y+70+rows.length*60+8+i*46);y+=bh+20});
+  if(pass===0&&y+FH>H){H=y+FH;continue}
+  y=H-FH+24;c.fillStyle='rgba(255,255,255,.25)';c.fillRect(P,y,W-P*2,2);y+=28;
+  c.fillStyle='#fff';c.font='700 40px '+F;c.fillText('321 세계사',P,y);c.fillStyle='#f0d68a';c.font='400 30px '+F;c.fillText('역사는 연대의 더미가 아니라 “그분의 이야기”입니다.',P,y+58);
+  c.fillStyle='rgba(255,255,255,.7)';c.font='400 26px '+F;c.fillText('퀘이커 신푸교회 · 킹덤321 에어 펠로우십',P,y+108);break}
+ CARD_NAME=name+'.jpg';CARD_BLOB=null;try{CARD_URL=cv.toDataURL('image/jpeg',.9)}catch(e){toast('이 휴대전화에서는 이미지를 만들 수 없습니다');return}
+ try{var b=atob(CARD_URL.split(',')[1]),n=b.length,u8=new Uint8Array(n);while(n--)u8[n]=b.charCodeAt(n);CARD_BLOB=new Blob([u8],{type:'image/jpeg'})}catch(e2){}
+ sheet('<button class="x" onclick="shut()">✕</button><h3>완성했습니다</h3><img src="'+CARD_URL+'" alt="" style="width:100%;border-radius:12px;border:1px solid var(--line)"><div class="acts"><button class="btn g" onclick="cardShare()">그룹에 공유</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="'+CARD_URL+'" download="'+esc(CARD_NAME)+'">휴대전화에 저장</a></div><div class="sub">눌러도 반응이 없으면 그림을 손가락으로 길게 누른 뒤 “이미지 저장”이나 “공유”를 고르세요.</div>')}
+function cardShare(){var f=null;try{if(CARD_BLOB&&window.File)f=new File([CARD_BLOB],CARD_NAME,{type:'image/jpeg'})}catch(e){}
+ if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'321 세계사'})['catch'](function(){});return}
+ toast('그림을 손가락으로 길게 누른 뒤 “공유”나 “이미지 저장”을 고르세요')}
+function cardU(){var u=UCUR;if(!u)return;if(!CARD_ARR.length){toast('이 이야기에는 함께 볼 사건이 없습니다');return}cardMake('같은 때',u.t,u.one,CARD_ARR,'321 세계사-'+u.id)}
+function cardE(n){var E=META.eras[n-1];cardMake('같은 때 · '+E.yr,E.t,E.one,E.open,'321 세계사-시대'+n)}
+function cardT(k){var it=(META.today||{})[k];if(!it)return;cardMake('역사 속 오늘',tdName(k),'같은 날짜, 다른 시대에 하나님이 일하셨습니다.',it.map(function(t){return [t[1],tdYl(t[0])+' '+t[2],t[3]]}),'321 세계사-'+k)}
+
+function p2(n){return (n<10?'0':'')+n}
+function tdKey(d){return p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function tdDate(k){var a=k.split('-');return new Date(2024,+a[0]-1,+a[1])}
+function tdName(k){var a=k.split('-');return (+a[0])+'월 '+(+a[1])+'일'}
+function tdYl(y){return y1(y)}
+function tdAgo(y){var n=new Date().getFullYear();return y<0?n-y-1:n-y}
+function tdNear(k,dir){var T=META.today||{},d=tdDate(k),i;for(i=0;i<366;i++){d.setDate(d.getDate()+dir);if(T[tdKey(d)])return tdKey(d)}return null}
+function tdCard(){var T=META.today||{},k=tdKey(new Date()),it=T[k],nk;
+ if(it)return '<button class="ec" style="border-left-color:var(--gold)" onclick="go(\'today\')"><em>역사 속 오늘 · '+tdName(k)+'</em><b>'+esc(it[0][2])+'</b><span>'+tdYl(it[0][0])+(it.length>1?' · 이날 다른 사건 '+(it.length-1)+' 건':'')+'</span></button>';
+ nk=tdNear(k,1);if(!nk)return '';
+ return '<button class="ec" style="border-left-color:var(--gold)" onclick="go(\'today\',\''+nk+'\')"><em>역사 속 요 며칠 · '+tdName(nk)+'</em><b>'+esc(T[nk][0][2])+'</b><span>'+tdYl(T[nk][0][0])+'</span></button>'}
+function vToday(){var T=META.today||{},now=tdKey(new Date()),k=/^\d\d-\d\d$/.test(arg)?arg:now,it=T[k],pv=tdNear(k,-1),nx=tdNear(k,1),h;
+ h='<div class="card"><h3>역사 속 오늘</h3><div style="font-size:1.5em;font-weight:700;color:var(--gold)">'+tdName(k)+(k===now?'(오늘)':'')+'</div><div class="sub">같은 날짜, 다른 시대에 하나님이 일하셨습니다.</div></div>';
+ if(!it)h+='<div class="card">이 날짜에는 날짜가 확실한 사건이 아직 없습니다. 앞뒤 가까운 날을 살펴보세요.</div>';
+ else it.forEach(function(t){var u=t[4]?UIX[t[4]]:null;
+  h+='<div class="card" style="border-left:5px solid var(--'+t[1]+')"><div class="sub" style="color:var(--'+t[1]+');font-weight:700">'+LN[t[1]][0]+' · '+tdYl(t[0])+' · '+tdAgo(t[0])+'년 전</div><h3>'+esc(t[2])+'</h3>'+(t[3]?'<p>'+esc(t[3])+'</p>':'')+'<div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">이야기 읽기: '+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+t[0]+')">그해의 세계 보기</button></div></div>'});
+ if(it)h+='<div class="acts"><button class="btn o" onclick="cardT(\''+k+'\')">🖼 이미지로 만들어 나누기</button></div>';
+ h+='<div class="acts">'+(pv?'<button class="btn o" onclick="go(\'today\',\''+pv+'\')">‹ '+tdName(pv)+'</button>':'')+(k!==now?'<button class="btn" onclick="go(\'today\')">오늘로 돌아가기</button>':'')+(nx?'<button class="btn o" onclick="go(\'today\',\''+nx+'\')">'+tdName(nx)+' ›</button>':'')+'</div>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+
+var SCOL={head:'#d4a017',chest:'#b9c0c9',belly:'#b0703a',legs:'#5f6670',feet:'repeating-linear-gradient(45deg,#5f6670 0 6px,#b58d6a 6px 12px)',stone:'#8d8d86'};
+function sShape(k){var c='background:'+SCOL[k]+';';
+ if(k==='head')return '<u style="'+c+'width:50px;height:50px;border-radius:50%"></u>';
+ if(k==='chest')return '<u style="'+c+'width:96px;height:58px;border-radius:14px 14px 6px 6px"></u>';
+ if(k==='belly')return '<u style="'+c+'width:66px;height:50px;border-radius:4px 4px 12px 12px"></u>';
+ if(k==='legs')return '<u style="'+c+'width:24px;height:70px;border-radius:4px"></u><u style="'+c+'width:24px;height:70px;border-radius:4px"></u>';
+ if(k==='feet')return '<u style="'+c+'width:36px;height:20px;border-radius:4px 10px 4px 4px"></u><u style="'+c+'width:36px;height:20px;border-radius:10px 4px 4px 4px"></u>';
+ return '<u style="'+c+'width:58px;height:44px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%"></u>'}
+function eDur(a,b){return b-a-(a<0&&b>0?1:0)}
+function eBar(a,b,l){var x=(a+1600)/36,w=(b-a)/36;return '<div class="eb"><u style="left:'+x.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background:var(--'+l+')"></u><s></s></div>'}
+function vsBox(k){return VS[k]?'<blockquote style="margin:10px 0;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:8px">'+esc(VS[k].t)+'<br><small> ('+esc(VS[k].n)+')</small></blockquote>':''}
+function vEmp(){var E=META.emp||{s:[],e:[],l:[]},h;
+ h='<div class="card"><h3>제국의 흥망</h3>제국마다 영원히 갈 것이라 생각했습니다. 한 줄에 늘어놓아 보면 한 가지가 보입니다: <b>오늘까지 남은 제국은 하나도 없습니다.</b>'+vsBox('但 2:21')+'</div>';
+ h+='<div class="card"><h3>왕이 꿈에 본 큰 신상</h3><div class="sub" style="margin-bottom:8px">주전 600년경, 바벨론 왕 느부갓네살이 꿈을 꾸었습니다. 하나님은 다니엘을 통해 이것이 “후일에 될 일”이라고 알려 주셨습니다(다니엘 2장). 각 부분을 눌러 성경이 어떻게 말씀하는지 보세요.</div>';
+ E.s.forEach(function(p,i){if(p[0]==='stone')h+='<div class="sub" style="text-align:center;margin:8px 0 2px">⬇ 그리고 한 돌이 발을 쳤습니다</div>';
+  h+='<button class="stt" onclick="showSt('+i+')"><i>'+sShape(p[0])+'</i><span><b>'+esc(p[1])+' · '+esc(p[2])+'</b><small>'+(p[3]?esc(p[3]):(p[0]==='stone'?'하나님이 세우시는 나라, 영원히 섭니다':'성경에 이름이 없음'))+' ›</small></span></button>'});
+ h+='</div>';
+ h+='<h3>성경 속의 여섯 제국</h3><div class="sub">하나님의 백성은 차례로 이 여섯 제국 아래에서 살았습니다. 가로 막대는 제국이 있었던 기간이고, 금색 선은 주 예수님의 탄생입니다.</div>';
+ E.e.forEach(function(e,i){h+='<button class="ec" style="border-left-color:var(--'+e[4]+')" onclick="showEm('+i+')"><em>'+eDur(e[2],e[3])+'년간 존속</em><b>'+esc(e[0])+'</b><small>'+eSpan(e[2],e[3])+'</small>'+eBar(e[2],e[3],e[4])+'<span>'+esc(e[7])+'</span></button>'});
+ h+='<h3>그 후의 제국들</h3><div class="sub">성경이 다 기록된 뒤에도 제국은 하나씩 일어나고 하나씩 지나갔습니다.</div><div class="card">';
+ E.l.forEach(function(e){h+='<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(e[0])+'</b> <small class="sub">'+eSpan(e[1],e[2])+' · '+eDur(e[1],e[2])+'년</small>'+eBar(e[1],e[2],e[3])+'<div>'+esc(e[4])+'</div><div class="acts" style="margin-top:4px"><button class="btn o" onclick="go(\'year\','+e[1]+')">그때의 세계 보기</button></div></div>'});
+ h+='</div><div class="card" style="border-left:5px solid var(--gold)"><h3>영원히 서는 나라</h3>'+vsBox('賽 40:15')+vsBox('但 2:44')+vsBox('啟 11:15')+'<p>제국은 칼과 높은 성벽으로 사람들이 그 이름을 기억하게 합니다. 하나님의 나라는 구유와 십자가에서 시작하여 오늘까지 자라 왔습니다. 우리의 소망은 어느 나라가 일어나는 데 있지 않고, 영원무궁토록 왕 노릇 하시는 주님께 있습니다.</p><div class="acts"><button class="btn g" onclick="go(\'proph\')">예언 연표 보기</button><button class="btn o" onclick="go(\'eras\')">‹ 시대로 돌아가기</button></div></div>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+function showSt(i){var p=META.emp.s[i];sheet('<button class="x" onclick="shut()">✕</button><div style="display:flex;gap:10px;justify-content:center;margin-bottom:6px">'+sShape(p[0])+'</div><div class="sub">'+esc(p[1])+' · '+esc(p[2])+'</div><h3>'+(p[3]?esc(p[3]):(p[0]==='stone'?'하나님이 세우시는 나라':'그 나라는 나누일 것입니다'))+'</h3><p>'+esc(p[4])+'</p>'+p[5].map(vsBox).join(''))}
+function showEm(i){var e=META.emp.e[i],u=UIX[e[9]];
+ sheet('<button class="x" onclick="shut()">✕</button><div class="sub">'+eSpan(e[2],e[3])+' · '+eDur(e[2],e[3])+'년간 존속</div><h3>'+esc(e[0])+'</h3><p><b>제국이 한 말: </b>'+esc(e[5])+'</p>'+vsBox(e[8])+'<p><b>하나님의 백성을 만났을 때: </b>'+esc(e[6])+'</p><p><b>제국의 마지막: </b>'+esc(e[7])+'</p><div class="acts">'+(u?'<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">이야기 읽기: '+esc(u.t)+'</button>':'')+'<button class="btn" onclick="go(\'year\','+e[2]+')">그때의 세계 보기</button></div>')}
+
+var MAPS=null,MCUR=null,MSEL=0;
+function mapsLoad(cb){if(MAPS){cb();return}app.innerHTML='<p class="sub">불러오는 중…</p>';getj('data/maps.json',function(d){if(!d){app.innerHTML='<div class="card">지도를 아직 내려받지 않았습니다. 인터넷에 연결한 뒤 다시 해 보세요.</div>';return}MAPS=d;cb()})}
+function vMaps(){mapsLoad(function(){var h='<div class="card"><h3>역사 지도</h3>이야기는 실제 장소에서 일어났습니다. 길을 따라가 보면 얼마나 멀리 걸었는지 알게 됩니다.</div>',g='';
+ MAPS.forEach(function(m){if(m.g!==g){g=m.g;h+='<h3>'+esc(g)+'</h3>'}h+='<button class="ec" style="border-left-color:var(--gold)" onclick="go(\'map\',\''+m.id+'\')"><em>'+m.pts.length+'곳</em><b>'+esc(m.t)+'</b><span>'+esc(m.one)+'</span></button>'});
+ app.innerHTML=h+'<div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 시대로 돌아가기</button></div>';window.scrollTo(0,0)})}
+function mapSvg(m){var o='<svg viewBox="0 0 600 '+m.h+'" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1,1L9,5L1,9z" fill="#333"/></marker></defs><rect width="600" height="'+m.h+'" fill="#cfe3ee"/><path d="'+m.land+'" fill="#f3ead2" stroke="#c4b48a" stroke-width="1" fill-rule="evenodd"/>';
+ m.rv.forEach(function(d){o+='<path d="'+d+'" fill="none" stroke="#7fb2d6" stroke-width="2.5" stroke-linejoin="round"/>'});
+ m.lk.forEach(function(k){o+='<ellipse cx="'+k[0]+'" cy="'+k[1]+'" rx="'+k[2]+'" ry="'+k[3]+'" fill="#cfe3ee" stroke="#7fb2d6"/>'});
+ m.lb.forEach(function(b){o+='<text class="ar" text-anchor="middle" x="'+b[1]+'" y="'+b[2]+'">'+esc(b[0])+'</text>'});
+ m.rt.forEach(function(r){o+='<path d="'+r[2]+'" fill="none" style="stroke:var(--'+r[0]+')" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" marker-mid="url(#arw)"'+(r[3]?' stroke-dasharray="9 7"':'')+' opacity=".9"/>'});
+ m.pts.forEach(function(p,i){var a=p[3],dx=a==='r'?15:a==='l'?-15:0,dy=a==='t'?-16:a==='b'?27:5,an=a==='r'?'start':a==='l'?'end':'middle';
+  o+='<g class="pt" id="mp'+i+'" onclick="mapSel('+i+')"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="11"/><text class="nb" text-anchor="middle" x="'+p[0]+'" y="'+(p[1]+4.5)+'">'+(i+1)+'</text>'+(m.big&&m.id==='world'?'':'<text class="pn" text-anchor="'+an+'" x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'">'+esc(p[2])+'</text>')+'</g>'});
+ return o+'</svg>'}
+function vMap(){mapsLoad(function(){var m=null,i;for(i=0;i<MAPS.length;i++)if(MAPS[i].id===arg)m=MAPS[i];if(!m){go('maps');return}MCUR=m;MSEL=0;
+ var h='<div class="sub">역사 지도 · '+esc(m.g)+'</div><h2 style="margin:4px 0">'+esc(m.t)+'</h2><p style="color:var(--gold);font-weight:700;margin:0 0 10px">'+esc(m.one)+'</p>';
+ h+='<div class="mapw" id="mapw">'+mapSvg(m)+'</div><div class="acts"><button class="btn o" id="mzb" onclick="mapZoom()">🔍 지도 확대</button><button class="btn o" onclick="mapSel(MSEL-1)">‹ 이전 장소</button><button class="btn g" onclick="mapSel(MSEL+1)">다음 장소 ›</button></div>';
+ var lg=m.rt.filter(function(r){return r[1]});if(lg.length>1)h+='<div class="sub">'+lg.map(function(r){return '<span style="display:inline-block;margin-right:12px"><span style="display:inline-block;width:22px;height:0;border-top:4px '+(r[3]?'dashed':'solid')+' var(--'+r[0]+');vertical-align:middle"></span> '+esc(r[1])+'</span>'}).join('')+'</div>';
+ h+='<div class="card" id="mdet"></div><div class="card"><h3>모든 장소</h3>'+m.pts.map(function(p,i){return '<button class="mst" id="ms'+i+'" onclick="mapSel('+i+',1)"><i>'+(i+1)+'</i><span><b>'+esc(p[2])+'</b>'+(p[6]!=null?' <small class="sub">'+tdYl(p[6])+'</small>':'')+'</span></button>'}).join('')+'</div>';
+ if(m.tip)h+='<div class="card sub">💡 '+esc(m.tip)+'</div>';
+ if(m.us.length)h+='<h3>관련 이야기</h3>'+m.us.map(function(id){var u=UIX[id];return u?'<button class="ec" onclick="go(\'u\',\''+id+'\')"><b>'+esc(u.t)+'</b></button>':''}).join('');
+ app.innerHTML=h+'<div class="acts"><button class="btn o" onclick="go(\'maps\')">‹ 전체 지도</button></div>';window.scrollTo(0,0);mapSel(0)})}
+function mapZoom(){var w=$('mapw'),z=w.className.indexOf('zm')<0;w.className='mapw'+(z?' zm':'');$('mzb').innerHTML=z?'🔍 지도 축소':'🔍 지도 확대';mapCenter()}
+function mapCenter(){var w=$('mapw'),p=MCUR.pts[MSEL];if(w.className.indexOf('zm')<0)return;var sc=w.scrollWidth/600;w.scrollLeft=p[0]*sc-w.clientWidth/2;w.scrollTop=p[1]*sc-w.clientHeight/2}
+function mapSel(i,up){var m=MCUR,n=m.pts.length,j,p;if(i<0)i=n-1;if(i>=n)i=0;MSEL=i;p=m.pts[i];
+ for(j=0;j<n;j++){$('mp'+j).setAttribute('class','pt'+(j===i?' on':''));$('ms'+j).className='mst'+(j===i?' on':'')}
+ $('mdet').innerHTML='<div class="sub" style="font-weight:700;color:var(--gold)">'+(i+1)+'번째 지점 (전체 '+n+'곳)'+(p[6]!=null?' · '+(Math.abs(p[6])<100||p[6]<0?'약 ':'')+tdYl(p[6]):'')+'</div><h3>'+esc(p[2])+'</h3>'+(p[4]?'<p>'+esc(p[4])+'</p>':'')+(p[5]?vsBox(p[5]):'')+(p[6]!=null?'<div class="acts"><button class="btn" onclick="go(\'year\','+p[6]+')">그때의 세계 보기</button></div>':'');
+ mapCenter();if(up){var e=$('mapw');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'});window.scrollBy(0,-70)}}
+
+function vPeople(){var ps=META.people||[];vPeople.l=vPeople.l||'';
+ var h='<div class="card"><h3>인물 카드</h3>'+ps.length+' 명이 이 긴 강에 등장합니다. 눌러서 누구이며 언제 살았는지 보세요.<input id="pq" type="search" placeholder="인물 찾기 (예: 바울, 공자)" style="margin-top:8px" oninput="pList()"><div class="chips"><button class="chip'+(vPeople.l===''?' on':'')+'" onclick="vPeople.l=\'\';vPeople()">전체</button>'+LO.split('').filter(function(l){return l!=='p'}).map(function(l){return '<button class="chip'+(vPeople.l===l?' on':'')+'" style="--c:var(--'+l+')" onclick="vPeople.l=\''+l+'\';vPeople()">'+LN[l][0]+'</button>'}).join('')+'</div></div><div id="pl"></div><div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 시대로 돌아가기</button></div>';
+ app.innerHTML=h;pList()}
+function pList(){var ps=META.people||[],q=($('pq')?$('pq').value:'').replace(/^\s+|\s+$/g,'').toLowerCase(),h='';
+ ps.forEach(function(p,i){if(vPeople.l&&p[4]!==vPeople.l)return;if(q&&(p[0]+p[1]+p[5]).toLowerCase().indexOf(q)<0)return;h+=pBtn(p,i)});
+ $('pl').innerHTML=h||'<div class="card sub">찾는 인물이 없습니다.</div>'}
+function pBtn(p,i){return '<button class="ec" style="border-left-color:var(--'+p[4]+')" onclick="showP('+i+')"><em>'+esc(p[2])+'</em><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small><span>'+esc(p[5])+'</span></button>'}
+function showP(i){var p=META.people[i],u=UIX[p[6]];
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub" style="color:var(--'+p[4]+');font-weight:700">'+LN[p[4]][0]+' · '+esc(p[2])+'</div><h3>'+esc(p[0])+'</h3><div class="sub">'+esc(p[1])+'</div><p>'+esc(p[5])+'</p><div class="acts">';
+ if(u)h+='<button class="btn g" onclick="go(\'u\',\''+u.id+'\')">이야기 읽기: '+esc(u.t)+'</button>';
+ if(p[3]!=null)h+='<button class="btn" onclick="go(\'year\','+p[3]+')">그 사람이 살던 때의 세계 보기</button>';
+ sheet(h+'</div>')}
+
+var UNITS=[];
+function wrapMs(){var root=$('read');UNITS=[];if(!root||!window.TTS321)return;enWrap(root);try{UNITS=TTS321.fromDOM(root,{sel:'p,h3',punct:'.!?'})}catch(e){}
+ root.onclick=function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('ms'))hlPanel(t.getAttribute('data-s'))}}
+function enWrap(root){var bs=root.querySelectorAll('p,h3'),seq=0,b,el,t,parts,buf,i,ch,j,nx,k,sp;for(b=0;b<bs.length;b++){el=bs[b];if(el.querySelector('span.ms'))return;t=el.textContent;if(!t||!t.replace(/\s+/g,''))continue;parts=[];buf='';for(i=0;i<t.length;i++){ch=t.charAt(i);buf+=ch;if('.!?'.indexOf(ch)<0)continue;j=i+1;while(j<t.length&&'.!?”’)]'.indexOf(t.charAt(j))>=0)j++;if(j<t.length&&!/\s/.test(t.charAt(j)))continue;k=j;while(k<t.length&&/\s/.test(t.charAt(k)))k++;nx=t.charAt(k);if((nx&&/[a-z]/.test(nx))||(ch==='.'&&(/^\s*\d+\.$/.test(buf)||/(^|[\s(“‘])([A-Z]|Dr|St|Mr|Mrs|Ms|Rev|Jr|Sr|vs)$/.test(buf.slice(0,-1)))))continue;buf+=t.slice(i+1,k);i=k-1;parts.push(buf);buf=''}if(buf.replace(/\s+/g,''))parts.push(buf);el.textContent='';for(i=0;i<parts.length;i++){sp=document.createElement('span');sp.className='ms';sp.setAttribute('data-s',String(seq++));sp.textContent=parts[i];el.appendChild(sp)}}}
+function hlOf(){var id='ko:'+UCUR.id;return ST.hl[id]||(ST.hl[id]={})}
+function paintHl(){var o=hlOf(),els=document.querySelectorAll('#read .ms'),i,s,r;for(i=0;i<els.length;i++){s=els[i].getAttribute('data-s');r=o[s];els[i].className='ms'+(r?(' hl-'+r.c+(r.n?' hasn':'')):'')}}
+function msText(s){var el=document.querySelector('#read .ms[data-s="'+s+'"]');return el?el.textContent:''}
+function hlPanel(s){var o=hlOf(),r=o[s]||{},i,h='<button class="x" onclick="shut()">✕</button><h3>이 문장</h3><blockquote>'+esc(msText(s))+'</blockquote><div>';
+ for(i=0;i<8;i++)h+='<button class="sw hl-'+i+'" aria-label="색'+(i+1)+'" onclick="hlSet(\''+s+'\','+i+')"></button>';
+ h+='</div><p class="sub">나의 받은 말씀</p><textarea id="hln" rows="3" placeholder="이 문장이 내게 하는 말을 적어 보세요…">'+esc(r.n||'')+'</textarea><div class="acts"><button class="btn g" onclick="hlSet(\''+s+'\','+(r.c!=null?r.c:(ST.hlc||0))+')">저장</button><button class="btn" onclick="shut();speak('+(+s)+')">이 문장부터 듣기</button>'+(o[s]?'<button class="btn o" onclick="hlDel(\''+s+'\')">밑줄 지우기</button>':'')+'</div>';
+ sheet(h)}
+function hlSet(s,c){var o=hlOf(),n=$('hln')?$('hln').value.replace(/^\s+|\s+$/g,''):'';o[s]={c:c,n:n,t:msText(s),u:UCUR.t,at:Date.now()};ST.hlc=c;save();paintHl();shut();toast('밑줄을 그었습니다')}
+function hlDel(s){delete hlOf()[s];save();paintHl();shut()}
+
+var TTSOK=false,STD321='tw',VN321={xc:'zh-CN',cn:'zh-CN',tw:'zh-TW'},WH_SAY=[];
+function ttsClean(t){t=String(t==null?'':t).replace(/[“”‘’「」『』]/g,'').replace(/\s*[—–]\s*/g,', ');return t}
+function ttsInit(){if(TTSOK)return true;if(!window.TTS321)return false;
+ try{REF321.init({lang:'en'})}catch(e){}
+ var say=WH_SAY;try{say=WH_SAY.concat(PRON321.SHARED,SAY321.rules())}catch(e){try{say=WH_SAY.concat(SAY321.rules())}catch(e2){say=WH_SAY}}
+ TTS321.init({worker:CFG.tts,db:'wh321_tts',
+  voices:{sunhi:{name:'ko-KR-SunHiNeural',label:'SunHi'},injoon:{name:'ko-KR-InJoonNeural',label:'InJoon'}},
+  defaultVoice:'sunhi',lang:'ko-KR',say:[],chunk:{punct:'.!?\n',min:220,max:520},
+  media:{artist:'킹덤321 에어 펠로우십',album:'321 세계사',icon:'../icon-512.png'},
+  settings:{get:function(){return ST.ttsko||(ST.ttsko={})},save:save},clean:ttsClean,
+  elFor:function(u){return u&&u.el?u.el:null},keyFor:function(u){return u&&u.key||''},bookmarkKey:'',
+  stillHere:function(sc){return cur==='say'||(cur==='u'&&(!sc||sc===arg))},toast:toast});
+ TTSOK=true;return true}
+function speak(from){if(!ttsInit()){toast('음성 기능을 아직 불러오지 못했습니다. 잠시 후 다시 해 보세요');return}
+ var us=TTS321.fromDOM($('read'),{sel:'p,h3',punct:'.!?'});if(!us.length)return;
+ var st=0,i;if(from!=null)for(i=0;i<us.length;i++)if(+us[i].key===from){st=i;break}
+ try{TTS321.play(st?us.slice(st):us,{title:UCUR.t,scope:arg})}catch(e){toast('읽어 주기에 실패했습니다: '+e.message)}}
+function vNames(){}
+
+function vSay(){}
+function stopSpeak(){try{if(window.TTS321&&TTSOK)TTS321.stop()}catch(e){}}
+
+var QUICK=[['다윗의 통치',-1010],['다니엘',-600],['공자',-551],['알렉산더',-333],['진시황',-221],['예수님 탄생',-5],['바울',50],['니케아 공의회',325],['당 태종',635],['루터',1517],['모리슨 중국 도착',1807],['중국어 화합본',1919]];
+function vYear(){var y=arg!==''?+arg:null,span=+(vYear.span||25);
+ var h='<div class="acts"><button class="btn o" onclick="go(\'ref\')">📖 성경에서 시작하기: 이 책은 역사의 어디에 있을까요?</button></div><div class="card"><h3>그해에 세계에서는 무슨 일이 있었을까요?</h3><div class="yi"><select id="ybc"><option value="-1"'+(y!=null&&y<0?' selected':'')+'>주전</option><option value="1"'+(y==null||y>=0?' selected':'')+'>주후</option></select><input id="yin" type="number" inputmode="numeric" min="1" max="4000" placeholder="연도 입력" value="'+(y!=null?Math.abs(y):'')+'"><button class="btn g" onclick="yGo()">보기</button></div><div class="chips">'+QUICK.map(function(q){return '<button class="chip" onclick="go(\'year\','+q[1]+')">'+q[0]+'</button>'}).join('')+'</div></div>';
+ if(y!=null&&!isNaN(y)){
+  h+='<div class="chips">'+[10,25,50,100].map(function(s){return '<button class="chip'+(span===s?' on':'')+'" onclick="vYear.span='+s+';vYear()">± '+s+'년</button>'}).join('')+'</div>';
+  var hit=EV.filter(function(ev){if(ev.y==null)return false;var a=ev.y,z=ev.z!=null?ev.z:ev.y;return a<=y+span&&z>=y-span});
+  h+='<h3>'+y1(y)+' 무렵</h3>';
+  if(!hit.length)h+='<div class="card sub">이 기간에는 연표에 사건이 아직 없습니다. 범위를 넓혀 보세요.</div>';
+  LO.split('').forEach(function(l){var li=hit.filter(function(ev){return ev.l===l});if(!li.length)return;
+   h+='<div class="card" style="border-left:8px solid var(--'+l+')"><h3 style="color:var(--'+l+')">'+LN[l][0]+' <span class="sub">'+LN[l][1]+'</span></h3>'+li.map(function(ev){return '<button class="ev i'+ev.i+'" style="--c:var(--'+l+');margin:5px 0" onclick="showEv('+ev.id+')"><i>'+yr(ev)+'</i>'+esc(ev.t)+'</button>'}).join('')+'</div>'})}
+ app.innerHTML=h}
+function yGo(){var v=parseInt($('yin').value,10);if(!v||v<1){toast('연도를 입력하세요');return}go('year',v*(+$('ybc').value))}
+
+function vProphLine(){var ps=EV.filter(function(ev){return ev.l==='p'||(ev.e===13)}),g=[[],[],[]];
+ ps.forEach(function(ev){if(ev.e===13)g[2].push(ev);else if(ev.t.indexOf('성취되는 중')===0)g[1].push(ev);else g[0].push(ev)});
+ var T=[['과거: 말씀하신 대로 이루어졌습니다','선지자가 말할 때에는 아직 일어나지 않은 일이었습니다. 여기에는 성경이 직접 밝혔거나 역사에서 분명히 볼 수 있는 성취를 실었습니다.'],['현재: 이루어지고 있습니다','우리는 이 말씀이 이루어지는 과정 속에 살고 있습니다.'],['장래: 앞으로 이루어집니다','성경이 분명히 말씀한 일입니다. 날짜와 순서는 우리가 하나님 대신 정하지 않습니다.']];
+ var h='<div class="card"><h3>예언의 흐름</h3>하나님은 일이 일어나기 전에 먼저 말씀하십니다. 그 일이 이루어질 때에 우리가 믿게 하려는 것입니다.'+verseBox('賽 46:10')+'</div>';
+ g.forEach(function(li,k){h+='<div class="eh"><b>'+T[k][0]+'</b><span>'+T[k][1]+'</span></div>'+rows(li)});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\')">‹ 예언과 성취로 돌아가기</button></div>';app.innerHTML=h}
+var PF='all';
+function pyr(y,c){return y==null?'':yshort({y:y,c:c,e:0})}
+function pfSet(g){PF=g;vProph();window.scrollTo(0,0)}
+function vProph(){if(arg==='line'){vProphLine();return}var P=META.proph||{g:[],l:[]},n=[0,0,0,0],h,ST3=['','✓ 성취됨','◐ 성취되는 중','○ 앞으로 이루어짐'];
+ P.l.forEach(function(p){n[p.s]++});
+ h='<div class="card"><h3>예언과 성취</h3>하나님은 일이 일어나기 전에 먼저 말씀하십니다. 그 일이 이루어질 때에 우리가 믿게 하려는 것입니다.'+verseBox('賽 46:10')+'<div class="pst"><span><b>'+n[1]+'</b>성취됨</span><span><b>'+n[2]+'</b>성취되는 중</span><span><b>'+n[3]+'</b>앞으로 이루어짐</span></div><div class="sub">여기에는 성경이 직접 성취를 밝혔거나 역사에서 분명히 볼 수 있는 것만 실었습니다. 항목을 열면 예언과 성취의 말씀을 함께 볼 수 있습니다.</div></div>';
+ h+='<div class="chips"><button class="chip'+(PF==='all'?' on':'')+'" onclick="pfSet(\'all\')">전체</button>'+P.g.map(function(g){return '<button class="chip'+(PF===g[0]?' on':'')+'" onclick="pfSet(\''+g[0]+'\')">'+esc(g[1])+'</button>'}).join('')+'</div>';
+ P.g.forEach(function(g){if(PF!=='all'&&PF!==g[0])return;var li=[];P.l.forEach(function(p,i){if(p.g===g[0])li.push(i)});if(!li.length)return;
+  h+='<div class="eh"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></div>';
+  li.forEach(function(i){var p=P.l[i];h+='<button class="ec pf s'+p.s+'" onclick="showPf('+i+')"><em>'+ST3[p.s]+(p.fy!=null&&p.s===1?' · '+pyr(p.fy,p.fc):'')+'</em><b>'+esc(p.t)+'</b><span>'+esc(VS[p.p[0]]?VS[p.p[0]].n:'')+(p.f&&VS[p.f]?' → '+esc(VS[p.f].n):'')+'</span></button>'})});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'proph\',\'line\')">연표에서 예언의 흐름 보기 ›</button></div>';app.innerHTML=h}
+function showPf(i){var L=(META.proph||{l:[]}).l,p=L[i];if(!p)return;
+ var h='<button class="x" onclick="shut()">✕</button><div class="sub">'+['','✓ 성취됨','◐ 성취되는 중','○ 앞으로 이루어짐'][p.s]+'</div><h3>'+esc(p.t)+'</h3>';
+ h+='<div class="pfl"><b>먼저 하신 말씀</b>'+(p.py!=null?'<i>'+pyr(p.py,p.pc)+'</i>':'')+'</div>'+p.p.map(vsBox).join('');
+ h+='<div class="pfl g"><b>'+(p.s===1?'후에 이루어진 일':(p.s===2?'지금 이루어지는 일':'우리가 기다리는 일'))+'</b>'+(p.fy!=null&&p.s===1?'<i>'+pyr(p.fy,p.fc)+'</i>':'')+'</div>'+(p.f?vsBox(p.f):'')+'<p>'+esc(p.n)+'</p>';
+ h+='<div class="acts">'+(i>0?'<button class="btn o" onclick="showPf('+(i-1)+')">‹ 이전</button>':'')+(p.fy!=null&&p.s===1?'<button class="btn g" onclick="shut();go(\'year\','+p.fy+')">그해 보기</button>':'')+(i<L.length-1?'<button class="btn o" onclick="showPf('+(i+1)+')">다음 ›</button>':'')+'</div>';
+ sheet(h);try{$('sheet').scrollTop=0}catch(e){}}
+
+var UIX={};
+function vTheme(){var T=(META.themes||[])[+arg];if(!T){go('eras');return}var us=T.u.filter(function(id){return UIX[id]});
+ var h='<div class="eh"><small>주제</small><b>'+esc(T.t)+'</b><span>'+esc(T.d)+'</span></div><div class="card sub">차례대로 읽으면 옛날부터 오늘까지 하나의 선이 됩니다. 읽은 이야기에는 표시가 됩니다.</div>';
+ us.forEach(function(id,i){var u=UIX[id];h+='<button class="ec" style="border-left-color:var(--'+T.c+')" onclick="go(\'u\',\''+id+'\')"><em>'+(ST.done[id]?'✓ 읽음':esc(META.eras[u.e-1].t))+'</em><b>'+(i+1)+' '+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'});
+ h+='<div class="acts"><button class="btn o" onclick="go(\'eras\')">‹ 시대로 돌아가기</button></div>';app.innerHTML=h}
+
+function vRef(){var a=decodeURIComponent(arg||'').split('.'),bk=a[0]||'',ch=+a[1]||0,B=null,i,bs=META.books||[];
+ for(i=0;i<bs.length;i++)if(bs[i][0]===bk)B=bs[i];
+ var h='<div class="card"><h3>성경에서 시작하기</h3>지금 읽는 성경책을 고르면, 그 책이 역사의 긴 강 어디에 있는지 볼 수 있습니다.<div class="yi" style="margin-top:8px"><select id="rbk" style="flex:1;min-width:0"><option value="">성경책 고르기</option>'+bs.map(function(b,ix){return (ix===0?'<optgroup label="구약">':'')+(ix===39?'</optgroup><optgroup label="신약">':'')+'<option value="'+b[0]+'"'+(b[0]===bk?' selected':'')+'>'+b[1]+'</option>'}).join('')+'</optgroup></select><input id="rch" type="number" inputmode="numeric" min="1" placeholder="장" style="flex:0 0 4.5em" value="'+(ch||'')+'"><button class="btn g" onclick="refGo()">보기</button></div></div>';
+ if(B){var E=META.eras[B[2]-1];
+  h+='<div class="eh"><small>'+esc(B[1])+(ch?' '+ch+'장':'')+' 배경</small><b>'+esc(E.t)+'</b><span>'+esc(B[4]||E.one)+'</span></div><div class="acts"><button class="btn g" onclick="toRiver('+B[2]+','+(B[3]==null?'null':B[3])+')">긴 강에서 이때 보기</button><button class="btn o" onclick="go(\'era\','+B[2]+')">이 시대의 이야기 읽기</button></div>';
+  var pre=bk+' ',cn=function(k){return +k.slice(pre.length).split(':')[0]};
+  var es=EV.filter(function(ev){return ev.r&&ev.r.indexOf(pre)===0});
+  if(ch)es.sort(function(x,y){return Math.abs(cn(x.r)-ch)-Math.abs(cn(y.r)-ch)});
+  if(es.length){h+='<h3>연표에서 이 책을 인용한 사건</h3>'+es.slice(0,24).map(function(ev){return '<button class="ev i'+ev.i+'" style="--c:var(--'+ev.l+');margin:5px 0" onclick="showEv('+ev.id+')"><i>'+esc(VS[ev.r]?VS[ev.r].n:'')+' · '+yr(ev)+'</i>'+esc(ev.t)+'</button>'}).join('')}
+  var us=META.units.filter(function(u){return (u.rf||[]).some(function(k){return k.indexOf(pre)===0})});
+  if(us.length){h+='<h3>이 책을 인용한 이야기</h3>';us.slice(0,30).forEach(function(u){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>'+esc(META.eras[u.e-1].t)+'</em><b>'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'})}
+  if(!es.length&&!us.length)h+='<div class="card sub">연표와 이야기에 이 책을 직접 인용한 곳이 아직 없습니다. 위의 시대부터 살펴보세요.</div>'}
+ app.innerHTML=h}
+function refGo(){var b=$('rbk').value,c=parseInt($('rch').value,10);if(!b){toast('먼저 성경책을 골라 주세요');return}go('ref',encodeURIComponent(b+(c>0?'.'+c:'')))}
+
+function vSearch(){app.innerHTML='<div class="card"><input id="q" type="search" placeholder="인물, 사건, 성경 검색 (예: 다윗, 로마, 다니엘)" oninput="doSearch()"></div><div id="sr"></div>';setTimeout(function(){try{$('q').focus()}catch(e){}},50)}
+function doSearch(){var q=$('q').value.replace(/^\s+|\s+$/g,''),h='';if(!q){$('sr').innerHTML='';return}
+ var us=META.units.filter(function(u){return (u.t+u.one).indexOf(q)>=0});
+ us.forEach(function(u){h+='<button class="ec" onclick="go(\'u\',\''+u.id+'\')"><em>이야기</em><b>'+esc(u.t)+'</b><span>'+esc(u.one)+'</span></button>'});
+ (META.people||[]).forEach(function(p,i){if((p[0]+p[1]).toLowerCase().indexOf(q.toLowerCase())>=0)h+=pBtn(p,i)});
+ var es=EV.filter(function(ev){return (ev.t+(ev.n||'')+(ev.r&&VS[ev.r]?VS[ev.r].n:'')).indexOf(q)>=0}).slice(0,80);
+ h+=es.length?rows(es):((us.length||h)?'':'<div class="card sub">“'+esc(q)+'” 검색 결과가 없습니다. 다른 말로 찾아 보세요.</div>');$('sr').innerHTML=h}
+
+function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return ST.done[u.id]}).length,hs=[],id,s;
+ for(id in ST.hl)for(s in ST.hl[id])hs.push({id:id,s:s,r:ST.hl[id][s]});hs.sort(function(a,b){return b.r.at-a.r.at});
+ var h='<div class="card" style="text-align:center"><img src="../img/cover-en.jpg" alt="321 세계사" style="width:min(70%,300px);border-radius:16px"><div class="sub">인류 역사 속에서 일하신 하나님을 봅니다</div></div>';
+ h+='<div class="card"><h3>나의 진도</h3>읽은 이야기 '+dn+' / '+tot+' 편 · 퀴즈 통과 '+META.units.filter(function(u){return qPassed(u.id)}).length+' / '+tot+' 편 · 연표 사건 '+EV.length+' 건.</div>';
+ h+='<div class="card"><h3>시대 메달</h3><div class="sub" style="margin-bottom:8px">한 시대의 퀴즈를 모두 통과하면(편마다 네 문제 이상 정답) 그 시대의 메달을 받습니다.</div><div class="medals">'+META.eras.filter(function(E){return E.n<13}).map(function(E){var ok=eraPassed(E.n),us=META.units.filter(function(u){return u.e===E.n}),k=us.filter(function(u){return qPassed(u.id)}).length;return '<div class="'+(ok?'on':'')+'" onclick="go(\'era\','+E.n+')"><b>'+(ok?'🏅':'○')+'</b>'+esc(E.t)+'<br>'+k+' / '+us.length+'</div>'}).join('')+'</div></div>';
+ h+='<div class="card"><h3>나의 밑줄('+hs.length+')</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">나의 밑줄 내보내기</button></div>':'<span class="sub">이야기를 읽을 때 아무 문장이나 누르면 밑줄을 긋고 받은 말씀을 적을 수 있습니다.</span>')+'</div>';
+ h+='<div class="card"><h3>설정</h3><p>글자 크기</p><div class="chips">'+['표준','크게','아주 크게'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>화면</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">밝게</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">어둡게</button></div><p>읽어 주는 목소리</p><div class="chips">'+[['sunhi','SunHi'],['injoon','InJoon']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>읽는 속도</p><div class="chips">'+[[-2,'느리게'],[0,'보통'],[2,'빠르게']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 읽을 때 배경 음악</button></div></div>';
+ h+='<div class="card"><h3>관련 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321 교회사</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321 인터랙티브 성경</a></div></div>';
+ h+='<div class="card"><h3>앱 소개</h3>퀘이커 신푸교회 · 킹덤321 에어 펠로우십<br><span class="sub">성경: 개역한글. 연대는 학계에서 널리 쓰는 견해를 따랐습니다. “약”은 대략의 연대이고, “？”는 학자마다 견해가 다른 연대입니다. 잘못된 곳을 발견하시면 알려 주세요.<br>버전 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 사용 안내</button><button class="btn o" onclick="chkUpd(true)">업데이트 확인</button></div></div>';
+ app.innerHTML=h}
+function expHl(){var out='321 세계사 · 내 밑줄\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='['+r.u+']'+r.t+(r.n?'\n ✎ '+r.n:'')+'\n\n'}
+ if(navigator.share)navigator.share({title:'나의 밑줄',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('복사했습니다')})}
+
+function chkUpd(manual){var x=new XMLHttpRequest();x.open('GET','../version.json?t='+Date.now());x.onload=function(){var v='';try{v=JSON.parse(x.responseText).v}catch(e){}
+ if(!v){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요');return}
+ if(v===APPVER){if(manual)toast('이미 최신 버전입니다');return}
+ var tried='';try{tried=sessionStorage.getItem('wh_upd')||''}catch(e){}
+ if(tried===v&&!manual)return;try{sessionStorage.setItem('wh_upd',v)}catch(e){}
+ if(window.TTS321&&TTSOK&&TTS321.isOn()&&!manual)return;
+ var fin=function(){location.reload()};
+ if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(fin,fin);else fin()};
+ x.onerror=function(){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요')};x.send()}
+
+function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML='<img src="../img/cover-en.jpg" alt="321 세계사"><p>역사는 연대의 더미가 아니라 “그분의 이야기”입니다.<br>다섯 줄을 나란히: 구원, 이스라엘, 예언, 세계, 동방.</p><button class="btn g" style="font-size:20px;padding:12px 40px">들어가기</button>';d.onclick=function(){d.parentNode.removeChild(d)};document.body.appendChild(d)}
+load();skin();
+var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=u.r||null;UIX[u.id]=u});
+ if(!ST.seen&&!location.hash)splash();route();setTimeout(chkUpd,3000)}
+getj('data/meta.json',function(d){META=d||{eras:[],units:[]};ready()});
+getj('data/events.json',function(d){EV=d||[];ready()});
+getj('data/verses.json',function(d){VS=d||{};ready()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpd()});
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})});
+</script>
+</body>
+</html>

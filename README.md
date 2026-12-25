@@ -30,3 +30,14 @@
 - 順序：本 App 的專名表 → 共用的 `PRON321.SHARED` → `SAY321`。共用模組不要改。
 - 繁體版選了大陸口音的聲音（曉辰、雲帆），或簡體版選了臺灣口音的聲音（雲哲），會另外套兩岸讀音差異表（`PRON321.fixDiff`）。
 - 使用者回報唸錯：在 `src/say.txt` 加一行，重跑 `python3 tools/build.py`。英文版不用這張表。
+
+## 多語版（日本語、한국어、Bahasa Indonesia、Cebuano）
+
+- 產生方式：`python3 tools/build.py` 最後會執行 `tools/lang_build.py`，產生 `ja/`、`ko/`、`id/`、`ceb/`。
+- 翻譯來源放在 `src/<語言>/`：`A–G.txt`（短文字，與 `src/en/A–G.zh` 逐行對照）、`ui.tsv`（介面）、`books.tsv`（書卷名）、`proph.tsv`（預言與應驗）、`manual.txt`（使用說明書，與 `src/en/manual.strings.txt` 逐行對照）、`parts/<篇號>.txt`（故事，一篇一檔，格式同 `src/en/uNN.txt`）。
+- 經文取自 321互動聖經的各語聖經檔（`bible.<語言>.*.json`），放在 `/home/claude/bibx`（或用環境變數 `BIBX321` 指定）。故事裡的 `{{創 1:1}}` 會換成該語言的經文。
+- 檢查翻譯檔：`python3 tools/lang_tool.py check ja unit 5-1`、`check ja short A`、`check ja ui|proph|books|manual`；查經文：`python3 tools/lang_tool.py bv ja "耶 29:11"`。
+- 說明書截圖：`python3 tools/manshots.py ja ko id ceb`（要先在 repo 目錄開 `python3 -m http.server 8765`）。
+- 中文內容有修改時：改對應的 `src/<語言>/` 檔案（短文字的 key 在 `src/en/*.zh`），重新建置。
+- 朗讀語音：日 Nanami／Keita、韓 SunHi／InJoon、印尼 Gadis／Ardi；宿霧語沒有專屬語音，暫用菲律賓語的 Blessica／Angelo。
+- 這四種語言的譯文由 AI 翻譯，尚未經母語者審稿。

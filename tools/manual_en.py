@@ -92,7 +92,7 @@ sec('k', 'Prophecy and fulfillment',
 
 sec('l', 'Searching, text size and language',
  ('p', 'At the top right of the screen are three buttons:'),
- ('s', ['🔍 Search: type a name, an event or a Scripture reference, for example “David.” Stories, people and timeline events are all found.', 'Aa: text size. Each tap goes up one step: Standard, Large, Extra large.', '🌐: language. Choose Traditional Chinese, Simplified Chinese or English.']),
+ ('s', ['🔍 Search: type a name, an event or a Scripture reference, for example “David.” Stories, people and timeline events are all found.', 'Aa: text size. Each tap goes up one step: Standard, Large, Extra large.', '🌐: language. Choose from Traditional Chinese, Simplified Chinese, English, Japanese, Korean, Indonesian and Cebuano.']),
  ('p', 'Under “Settings” on the “Me” page you can also choose a Light or Dark display.'))
 
 sec('l2', 'Turning “At the same time” into an image',

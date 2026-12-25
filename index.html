@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<script>/* xc321-native：裝置語音，中文優先曉辰 */(function(){try{var ss=window.speechSynthesis;if(!ss||ss.__xc)return;var sp=ss.speak.bind(ss);ss.__xc=1;ss.speak=function(u){try{if(u&&!u.voice&&/^zh/i.test(u.lang||'')){var vs=ss.getVoices()||[];for(var i=0;i<vs.length;i++){if(/曉辰|晓辰|Xiaochen/i.test(vs[i].name||'')){u.voice=vs[i];u.lang=vs[i].lang||u.lang;break;}}}}catch(e){}return sp(u);};}catch(e){}})();</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>321世界歷史</title>
@@ -18,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321世界歷史">
 <meta property="og:image" content="img/cover-tc.jpg">
-<link rel="stylesheet" href="spk.css?v=1.0.202612230449-xc1224">
+<link rel="stylesheet" href="spk.css?v=1.0.202612251710">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -116,11 +114,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="tts321.js?v=1.0.202612230449-xc1224"></script>
-<script src="bgm321.js?v=1.0.202612230449-xc1224"></script>
+<script src="tts321.js?v=1.0.202612251710"></script>
+<script src="bgm321.js?v=1.0.202612251710"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612230449-xc1224',KEY='wh321';
+var APPVER='1.0.202612251710',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['救恩主軸','聖經與教會'],i:['以色列','以色列民族'],p:['預言','預言與應驗'],w:['世界','近東與西方'],e:['東方','中國與亞洲']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -163,7 +161,7 @@ function vRiver(){
 var RTGT=null;
 function toRiver(e,y){RTGT={e:e,y:y};ST.zoom=3;LO.split('').forEach(function(l){ST.on[l]=1});save();if(cur==='river')vRiver();else go('river')}
 function toTarget(tg){var el=null,i,ev;for(i=0;i<EV.length;i++){ev=EV[i];if(ev.e===tg.e&&(tg.y==null||(ev.y!=null&&ev.y>=tg.y))){el=$('ev'+ev.id);if(el)break}}if(!el)el=$('era'+tg.e);if(!el)return;var r=el.getBoundingClientRect();window.scrollTo(0,window.pageYOffset+r.top-(window.innerHeight*0.3));if(el.classList.contains('ev')){el.classList.add('glow');setTimeout(function(){el.classList.remove('glow')},7000)}}
-var LANGS=[["繁體中文",null],["简体中文","sc/"],["English","en/"]];
+var LANGS=[["繁體中文",null],["简体中文","sc/"],["English","en/"],["日本語","ja/"],["한국어","ko/"],["Bahasa Indonesia","id/"],["Cebuano","ceb/"]];
 function swLang(){sheet('<button class="x" onclick="shut()">✕</button><h3>語言 · Language</h3><div class="acts" style="flex-direction:column;align-items:stretch">'+LANGS.map(function(l){return l[1]==null?'<button class="btn g" onclick="shut()">✓ '+l[0]+'</button>':'<button class="btn o" onclick="location.href=\''+l[1]+'index.html\'+(location.hash||\'\')">'+l[0]+'</button>'}).join('')+'</div>')}
 function toJesus(){var ev=null,i;for(i=0;i<EV.length;i++)if(EV[i].t.indexOf('耶穌降生')===0){ev=EV[i];break}
  var el=ev&&$('ev'+ev.id);if(!el)el=$('era7');if(!el)return;

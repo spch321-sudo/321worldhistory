@@ -153,7 +153,7 @@ def _en_build():
         left.append(s); return s
     h = R.sub(ru, h)
     if left: print('!! 英文介面還沒翻', len(left), left[:15])
-    h = h.replace('@@LANGS@@', '[["繁體中文","../"],["简体中文","../sc/"],["English",null]]')
+    h = h.replace('@@LANGS@@', langs_json('en'))
     for x, y in [('lang="zh-TW"', 'lang="en"'), ('href="favicon.png"', 'href="../favicon.png"'), ('href="apple-touch-icon.png"', 'href="../apple-touch-icon.png"'),
                  ('href="spk.css', 'href="../spk.css'), ('src="tts321.js', 'src="../tts321.js'), ('src="bgm321.js', 'src="../bgm321.js'),
                  ('img/cover-tc.jpg', '../img/cover-en.jpg'), ("icon:'icon-512.png'", "icon:'../icon-512.png'"), ("'version.json?t='", "'../version.json?t='"),

@@ -19,7 +19,7 @@ W = {'centre': 'center', 'centres': 'centers', 'centred': 'centered', 'favour': 
      'learnt': 'learned', 'dreamt': 'dreamed', 'spelt': 'spelled', 'leant': 'leaned', 'ageing': 'aging', 'catalogue': 'catalog', 'programme': 'program', 'cheque': 'check',
      'recognise': 'recognize', 'recognised': 'recognized', 'realise': 'realize', 'realised': 'realized', 'organise': 'organize', 'organised': 'organized', 'organisation': 'organization',
      'baptise': 'baptize', 'baptised': 'baptized', 'civilisation': 'civilization', 'civilisations': 'civilizations', 'criticise': 'criticize', 'emphasise': 'emphasize', 'apologise': 'apologize',
-     'symbolise': 'symbolize', 'analyse': 'analyze', 'paralysed': 'paralyzed', 'mummy': 'mommy', 'manoeuvre': 'maneuver', 'mediaeval': 'medieval', 'judgement': 'judgment', 'sceptical': 'skeptical',
+     'symbolise': 'symbolize', 'analyse': 'analyze', 'paralysed': 'paralyzed', 'manoeuvre': 'maneuver', 'mediaeval': 'medieval', 'judgement': 'judgment', 'sceptical': 'skeptical',
      'draught': 'draft', 'kerb': 'curb', 'tyre': 'tire', 'pyjamas': 'pajamas', 'aluminium': 'aluminum', 'cosy': 'cozy', 'moustache': 'mustache', 'sulphur': 'sulfur', 'axe': 'ax', 'storeyed': 'storied'}
 PHR = [('about a football pitch and a half', 'about a football field and a half'), ('three-storey', 'three-story'), ('Dr James', 'Dr. James'), ('St Bartholomew', 'St. Bartholomew'), ('St Martin', 'St. Martin')]
 MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
