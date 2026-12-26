@@ -1,8 +1,10 @@
-var V='wh321-1.0.202612251710';
+var V='wh321-1.0.202612260909';
+var VER='1.0.202612260909';
 var CORE=['./','index.html','spk.css','tts321.js','bgm321.js','data/meta.json','data/events.json','data/verses.json','data/maps.json','data/u01.json','data/u02.json','data/u03.json','data/u04.json','data/u05.json','data/u06.json','data/u07.json','data/u08.json','data/u09.json','data/u10.json','data/u11.json','data/u12.json','manifest.json','icon-192.png','img/cover-tc.jpg'];
 function NK(u){var p=u.pathname,m;if(p.slice(-1)==='/')p+='index.html';m=p.match(/\/(sc|en|ja|ko|id|ceb)\/(index|manual)\.html$/);if(m)return m[1]+'/'+m[2]+'.html';return /manual\.html$/.test(p)?'manual.html':'index.html'}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V&&k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}).then(function(){return self.clients.matchAll({type:'window',includeUncontrolled:true})}).then(function(cs){cs.forEach(function(c){try{c.postMessage({t:'sw-updated',v:VER})}catch(x){}})}))});
+self.addEventListener('message',function(e){if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',function(e){
  var r=e.request;if(r.method!=='GET')return;
  var u=new URL(r.url);if(u.origin!==location.origin)return;

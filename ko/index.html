@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="321 세계사">
 <meta property="og:image" content="../img/cover-en.jpg">
-<link rel="stylesheet" href="../spk.css?v=1.0.202612251710">
+<link rel="stylesheet" href="../spk.css?v=1.0.202612260909">
 <style>
 :root{--bg:#faf6ee;--card:#fff;--ink:#2b2118;--sub:#7a6a58;--line:#e6dcc8;--navy:#0c1a46;--gold:#b8860b;
 --m:#b8860b;--i:#7b4bb3;--p:#b3324a;--w:#1f6fb5;--e:#1e8a5a;--fs:19px;
@@ -114,11 +114,11 @@ body.dark .ms[class*=hl-]{color:#1a1a1a}
 </div>
 <div id="ov" onclick="if(event.target===this)shut()"><div id="sheet"></div></div>
 <div id="toast"></div>
-<script src="../tts321.js?v=1.0.202612251710"></script>
-<script src="../bgm321.js?v=1.0.202612251710"></script>
+<script src="../tts321.js?v=1.0.202612260909"></script>
+<script src="../bgm321.js?v=1.0.202612260909"></script>
 <script>
 "use strict";
-var APPVER='1.0.202612251710',KEY='wh321';
+var APPVER='1.0.202612260909',KEY='wh321';
 var CFG={tts:'https://azure-tts.spch321.workers.dev',bible:'https://spch321-sudo.github.io/bible/',hist:'https://spch321-sudo.github.io/321history/'};
 var LN={m:['구원','성경과 교회'],i:['이스라엘','이스라엘 민족'],p:['예언','예언과 성취'],w:['세계','근동과 서양'],e:['동방','중국과 아시아']},LO='mipwe';
 var META=null,EV=[],VS={},UN={},ST={on:{m:1,i:1,p:1,w:1,e:1},zoom:2,fs:0,dark:0,done:{},hl:{},seen:0,tts:{human:1,voice:'xc',rate:0,follow:1}};
@@ -475,30 +475,68 @@ function vMe(){var tot=META.units.length,dn=META.units.filter(function(u){return
  h+='<div class="card"><h3>나의 밑줄('+hs.length+')</h3>'+(hs.length?hs.slice(0,60).map(function(x){return '<blockquote onclick="go(\'u\',\''+x.id+'\')"><span class="hl-'+x.r.c+'" style="color:#222">'+esc(x.r.t)+'</span>'+(x.r.n?'<br>✎ '+esc(x.r.n):'')+'<small>'+esc(x.r.u)+'</small></blockquote>'}).join('')+'<div class="acts"><button class="btn o" onclick="expHl()">나의 밑줄 내보내기</button></div>':'<span class="sub">이야기를 읽을 때 아무 문장이나 누르면 밑줄을 긋고 받은 말씀을 적을 수 있습니다.</span>')+'</div>';
  h+='<div class="card"><h3>설정</h3><p>글자 크기</p><div class="chips">'+['표준','크게','아주 크게'].map(function(t,i){return '<button class="chip'+((ST.fs||0)===i?' on':'')+'" onclick="ST.fs='+i+';save();skin();vMe()">'+t+'</button>'}).join('')+'</div><p>화면</p><div class="chips"><button class="chip'+(!ST.dark?' on':'')+'" onclick="ST.dark=0;save();skin();vMe()">밝게</button><button class="chip'+(ST.dark?' on':'')+'" onclick="ST.dark=1;save();skin();vMe()">어둡게</button></div><p>읽어 주는 목소리</p><div class="chips">'+[['sunhi','SunHi'],['injoon','InJoon']].map(function(v){return '<button class="chip'+(ST.tts.voice===v[0]?' on':'')+'" onclick="stopSpeak();ST.tts.voice=\''+v[0]+'\';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><p>읽는 속도</p><div class="chips">'+[[-2,'느리게'],[0,'보통'],[2,'빠르게']].map(function(v){return '<button class="chip'+(ST.tts.rate===v[0]?' on':'')+'" onclick="ST.tts.rate='+v[0]+';save();vMe()">'+v[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn o" onclick="BGM321.open()">🎵 읽을 때 배경 음악</button></div></div>';
  h+='<div class="card"><h3>관련 App</h3><div class="acts"><a class="btn o" style="text-decoration:none" href="'+CFG.hist+'" target="_blank" rel="noopener">321 교회사</a><a class="btn o" style="text-decoration:none" href="'+CFG.bible+'" target="_blank" rel="noopener">321 인터랙티브 성경</a></div></div>';
- h+='<div class="card"><h3>앱 소개</h3>퀘이커 신푸교회 · 킹덤321 에어 펠로우십<br><span class="sub">성경: 개역한글. 연대는 학계에서 널리 쓰는 견해를 따랐습니다. “약”은 대략의 연대이고, “？”는 학자마다 견해가 다른 연대입니다. 잘못된 곳을 발견하시면 알려 주세요.<br>버전 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 사용 안내</button><button class="btn o" onclick="chkUpd(true)">업데이트 확인</button></div></div>';
+ h+='<div class="card"><h3>앱 소개</h3>퀘이커 신푸교회 · 킹덤321 에어 펠로우십<br><span class="sub">성경: 개역한글. 연대는 학계에서 널리 쓰는 견해를 따랐습니다. “약”은 대략의 연대이고, “？”는 학자마다 견해가 다른 연대입니다. 잘못된 곳을 발견하시면 알려 주세요.<br>버전 '+APPVER+'</span><div class="acts"><button class="btn" onclick="location.href=\'manual.html\'">📘 사용 안내</button><button class="btn o" onclick="chkUpd(true)">업데이트 확인</button><button class="btn o" onclick="forceUpd()">강제 업데이트</button></div></div>';
  app.innerHTML=h}
 function expHl(){var out='321 세계사 · 내 밑줄\n\n',id,s,r;for(id in ST.hl)for(s in ST.hl[id]){r=ST.hl[id][s];out+='['+r.u+']'+r.t+(r.n?'\n ✎ '+r.n:'')+'\n\n'}
  if(navigator.share)navigator.share({title:'나의 밑줄',text:out}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(out).then(function(){toast('복사했습니다')})}
 
-function chkUpd(manual){var x=new XMLHttpRequest();x.open('GET','../version.json?t='+Date.now());x.onload=function(){var v='';try{v=JSON.parse(x.responseText).v}catch(e){}
- if(!v){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요');return}
- if(v===APPVER){if(manual)toast('이미 최신 버전입니다');return}
- var tried='';try{tried=sessionStorage.getItem('wh_upd')||''}catch(e){}
- if(tried===v&&!manual)return;try{sessionStorage.setItem('wh_upd',v)}catch(e){}
- if(window.TTS321&&TTSOK&&TTS321.isOn()&&!manual)return;
- var fin=function(){location.reload()};
- if(window.caches&&caches.keys)caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('wh321-')===0}).map(function(k){return caches.delete(k)}))}).then(fin,fin);else fin()};
- x.onerror=function(){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요')};x.send()}
+var UPD={reg:null,target:'',pending:false,tm:0,pfx:'wh321-',k:'wh_upd'};
+function ssG(k){try{return sessionStorage.getItem(k)||''}catch(e){return ''}}
+function ssS(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function updBusy(){try{
+ if(window.TTS321&&TTSOK&&TTS321.isOn())return 1;
+ if(typeof LV!=='undefined'&&LV&&LV.on)return 1;
+ if(typeof SO!=='undefined'&&SO&&SO.play)return 1;
+ var a=document.activeElement;if(a&&a.value&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|search|)$/.test(a.type||''))))return 1;
+ var m=document.querySelectorAll('audio,video'),i;for(i=0;i<m.length;i++)if(!m[i].paused&&!m[i].ended)return 1;
+}catch(e){}return 0}
+function verFetch(ok,fail){var x=new XMLHttpRequest();x.open('GET','../version.json?t='+Date.now(),true);try{x.setRequestHeader('Cache-Control','no-cache')}catch(e){}x.timeout=15000;
+ x.onload=function(){var v='';try{v=JSON.parse(x.responseText).v||''}catch(e){}if(v)ok(v);else if(fail)fail()};
+ x.onerror=x.ontimeout=function(){if(fail)fail()};x.send()}
+function updBar(on){var b=$('updbar');if(!on){if(b)b.parentNode.removeChild(b);return}
+ if(!b){b=document.createElement('div');b.id='updbar';b.setAttribute('role','button');b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:98;background:#b8860b;color:#fff;font-weight:700;text-align:center;padding:14px 12px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer';b.onclick=function(){applyUpdate(ssG(UPD.k)===UPD.target)};document.body.appendChild(b)}
+ b.textContent='새 버전이 있습니다. 여기를 눌러 업데이트하세요'}
+function reloadFresh(){if(window.__reloading)return;window.__reloading=1;location.replace(location.pathname+'?u='+Date.now()+location.hash)}
+function applyUpdate(hard){updBar(false);toast('새 버전으로 업데이트하는 중…');ssS(UPD.k,UPD.target||'x');
+ if(!hard&&UPD.reg){try{if(UPD.reg.waiting)UPD.reg.waiting.postMessage('skip');UPD.reg.update()}catch(e){}setTimeout(reloadFresh,900);return}
+ ssS(UPD.k+'H',UPD.target||'x');
+ var done=0,fin=function(){if(!done){done=1;reloadFresh()}};
+ try{var p=[];
+  if(window.caches&&caches.keys)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf(UPD.pfx)===0}).map(function(k){return caches['delete'](k)}))}));
+  if(UPD.reg)p.push(UPD.reg.unregister());
+  Promise.all(p).then(fin,fin)}catch(e){}
+ setTimeout(fin,1500)}
+function onNewVersion(v){if(!v||v===APPVER)return;UPD.target=v;
+ if(updBusy()){UPD.pending=true;updBar(true);if(!UPD.tm)UPD.tm=setInterval(updIdle,20000);return}
+ if(ssG(UPD.k+'H')===v){updBar(true);return}
+ applyUpdate(ssG(UPD.k)===v)}
+function updIdle(){if(UPD.pending&&!updBusy()){UPD.pending=false;if(UPD.tm){clearInterval(UPD.tm);UPD.tm=0}onNewVersion(UPD.target)}}
+function chkUpd(manual){if(navigator.onLine===false){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요');return}
+ try{if(UPD.reg)UPD.reg.update()}catch(e){}
+ verFetch(function(v){if(v===APPVER){if(manual)toast('이미 최신 버전입니다');return}
+  if(manual){UPD.target=v;applyUpdate(true)}else onNewVersion(v)},function(){if(manual)toast('지금은 연결할 수 없습니다. 나중에 다시 해 보세요')})}
+function forceUpd(){UPD.target=UPD.target||APPVER;applyUpdate(true)}
+function initUpd(){if(!/^https?:/.test(location.protocol))return;
+ if(/[?&]u=\d+/.test(location.search)&&history.replaceState){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+ if('serviceWorker' in navigator){var sw=navigator.serviceWorker;
+  sw.register('../sw.js',{updateViaCache:'none'}).then(function(reg){UPD.reg=reg;
+   var track=function(w){if(w)w.addEventListener('statechange',function(){if(w.state==='installed'&&sw.controller)chkUpd()})};
+   track(reg.installing);track(reg.waiting);reg.addEventListener('updatefound',function(){track(reg.installing)})})['catch'](function(){});
+  sw.addEventListener('message',function(e){var d=e.data||{};if(d.t==='sw-updated'&&d.v&&d.v!==APPVER)onNewVersion(d.v)});
+  sw.addEventListener('controllerchange',function(){if(UPD.target&&UPD.target!==APPVER&&!updBusy())reloadFresh()})}
+ setTimeout(chkUpd,2500);setInterval(chkUpd,30*60*1000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpd()});
+ window.addEventListener('pageshow',function(e){if(e.persisted)chkUpd()});
+ window.addEventListener('online',function(){chkUpd()})}
+
 
 function splash(){var d=document.createElement('div');d.id='splash';d.innerHTML='<img src="../img/cover-en.jpg" alt="321 세계사"><p>역사는 연대의 더미가 아니라 “그분의 이야기”입니다.<br>다섯 줄을 나란히: 구원, 이스라엘, 예언, 세계, 동방.</p><button class="btn g" style="font-size:20px;padding:12px 40px">들어가기</button>';d.onclick=function(){d.parentNode.removeChild(d)};document.body.appendChild(d)}
 load();skin();
 var need=3;function ready(){if(--need)return;(META.units||[]).forEach(function(u){UNR[u.id]=u.r||null;UIX[u.id]=u});
- if(!ST.seen&&!location.hash)splash();route();setTimeout(chkUpd,3000)}
+ if(!ST.seen&&!location.hash)splash();route();initUpd()}
 getj('data/meta.json',function(d){META=d||{eras:[],units:[]};ready()});
 getj('data/events.json',function(d){EV=d||[];ready()});
 getj('data/verses.json',function(d){VS=d||{};ready()});
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chkUpd()});
-if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})});
 </script>
 </body>
 </html>
